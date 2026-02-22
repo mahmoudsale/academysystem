@@ -1,0 +1,124 @@
+﻿/* Cairo Regular */
+@font-face {
+    font-family: 'Cairo';
+    src: url('../../fonts/Cairo/Cairo-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Cairo Bold */
+@font-face {
+    font-family: 'Cairo';
+    src: url('../../fonts/Cairo/Cairo-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+/* Cairo SemiBold */
+@font-face {
+    font-family: 'Cairo';
+    src: url('../../fonts/Cairo/Cairo-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+}
+
+/* Cairo Medium */
+@font-face {
+    font-family: 'Cairo';
+    src: url('../../fonts/Cairo/Cairo-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+/* Cairo Light */
+@font-face {
+    font-family: 'Cairo';
+    src: url('../../fonts/Cairo/Cairo-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+/* Cairo ExtraBold */
+@font-face {
+    font-family: 'Cairo';
+    src: url('../../fonts/Cairo/Cairo-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+}
+
+/* Cairo Black */
+@font-face {
+    font-family: 'Cairo';
+    src: url('../../fonts/Cairo/Cairo-Black.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+
+
+
+/* Manrope ExtraLight */
+@font-face {
+    font-family: 'Manrope';
+    src: url('../../fonts/manrope/Manrope-ExtraLight.ttf') format('truetype');
+    font-weight: 200;
+    font-style: normal;
+}
+
+/* Manrope Light */
+@font-face {
+    font-family: 'Manrope';
+    src: url('../../fonts/manrope/Manrope-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+/* Manrope Regular */
+@font-face {
+    font-family: 'Manrope';
+    src: url('../../fonts/manrope/Manrope-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Manrope Medium */
+@font-face {
+    font-family: 'Manrope';
+    src: url('../../fonts/manrope/Manrope-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+/* Manrope SemiBold */
+@font-face {
+    font-family: 'Manrope';
+    src: url('../../fonts/manrope/Manrope-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+}
+
+/* Manrope Bold */
+@font-face {
+    font-family: 'Manrope';
+    src: url('../../fonts/manrope/Manrope-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+/* Manrope ExtraBold */
+@font-face {
+    font-family: 'Manrope';
+    src: url('../../fonts/manrope/Manrope-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+}
+
+/* Manrope Black */
+@font-face {
+    font-family: 'Manrope';
+    src: url('../../fonts/manrope/Manrope-Black.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+ 

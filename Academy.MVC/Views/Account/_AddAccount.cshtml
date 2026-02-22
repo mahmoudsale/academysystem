@@ -1,0 +1,12 @@
+﻿@model AddAccountDto
+
+
+<form id="addAccountForm" asp-action="AddAccount" asp-controller="Account">
+    <input type="hidden" name="Id" asp-for="@Model.Id" />
+    <input type="hidden" name="Type" asp-for="@Model.Type" />
+
+    <div class="text-center p-3">
+        <h4>@myLocalizer.GetLocalizedString("AddAccountConfirmation")</h4>
+    </div>
+
+</form>

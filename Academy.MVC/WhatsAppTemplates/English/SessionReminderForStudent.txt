@@ -1,0 +1,15 @@
+Hello {StudentName},
+
+This is a friendly reminder about your upcoming session at {AcademyName}.
+
+**Session Details:**
+📚 Course: {CourseName}
+👨‍🏫 Teacher: {TeacherName}
+📅 Date: {SessionDate}
+⏰ Time: {SessionTime}
+⏱️ Duration: {SessionDuration} minutes
+
+Please make sure you are ready and connected at least 5 minutes before the session starts.
+
+Best regards,
+**{AcademyName} Team**

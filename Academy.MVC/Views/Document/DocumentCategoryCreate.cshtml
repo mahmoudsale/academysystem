@@ -1,0 +1,42 @@
+@model Academy.Model.Dto.Document.DocumentCategoryDto
+@{
+    ViewData["Title"] = myLocalizer.GetLocalizedString("Create Document Category");
+}
+<form asp-controller="Document" asp-action="DocumentCategoryCreate" method="post">
+    <div class="card bg-white border rounded shadow-sm h-50">
+        <div class="card-body">
+            <div asp-validation-summary="ModelOnly" id="validationSummary"
+                 class="alert alert-warning border-start border-4 border-warning"
+                 role="alert">
+            </div>
+            <div class="row">
+                <!-- Section Header -->
+                <div class="col-md-12 mb-3">
+                    <h5 class="font-weight-bold border-bottom pb-2">@myLocalizer.GetLocalizedString("Category Information")</h5>
+                </div>
+
+                <!-- Title Arabic -->
+                <div class="form-group col-md-6">
+                    <label asp-for="TitleAr"></label>
+                    <input asp-for="TitleAr" class="form-control" />
+                    <span asp-validation-for="TitleAr" class="text-danger"></span>
+                </div>
+
+                <!-- Title English -->
+                <div class="form-group col-md-6">
+                    <label asp-for="TitleEng"></label>
+                    <input asp-for="TitleEng" class="form-control" />
+                    <span asp-validation-for="TitleEng" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <button type="submit" class="btn btn-success btn-sm">@myLocalizer.GetLocalizedString("Save")</button>
+            <a asp-action="DocumentCategoryIndex" asp-controller="Document" class="btn btn-default btn-sm">@myLocalizer.GetLocalizedString("BackToList")</a>
+        </div>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

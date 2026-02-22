@@ -1,0 +1,109 @@
+﻿@model List<Academy.Model.Dto.Session.SessionResponseDto>
+@{
+    CurrentUser user = (CurrentUser)ViewBag.CurrentUser;
+}
+
+
+<div class="card">
+    <div class="card-header">
+        <div class="row g-2 align-items-center">
+
+            @if (user.IsAdmin)
+            {
+                <div class="col-12 col-md-3 mb-2">
+                    <select id="TeacherId" class="form-control select2">
+                        <option value="">@myLocalizer.GetLocalizedString("Select Teacher")</option>
+                        @foreach (var teacher in ViewBag.Teachers as List<SelectListItem>)
+                        {
+                            <option value="@teacher.Value">@teacher.Text</option>
+                        }
+                    </select>
+                </div>
+            }
+
+            @if (user.IsAdmin || user.IsTeacher)
+            {
+                <div class="col-12 col-md-3 mb-2">
+                    <select id="StudentId" class="form-control select2">
+                        <option value="">@myLocalizer.GetLocalizedString("Select Student")</option>
+                        @foreach (var student in ViewBag.Students as List<SelectListItem>)
+                        {
+                            <option value="@student.Value">@student.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-3 mb-2">
+                    <select id="AttendenceStatusId" class="form-control select2">
+                        <option value="">@myLocalizer.GetLocalizedString("Select Status")</option>
+                        @foreach (var status in ViewBag.AttendenceStatus as List<SelectListItem>)
+                        {
+                            <option value="@status.Value">@status.Text</option>
+                        }
+                    </select>
+                </div>
+            }
+
+            <div class="col-12 col-md-3 mb-2">
+                <select id="MonthId" class="form-control select2">
+                    <option value="">@myLocalizer.GetLocalizedString("Select Month")</option>
+                    @foreach (var status in ViewBag.Months as List<SelectListItem>)
+                    {
+                        <option value="@status.Value">@status.Text</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-12 col-md-3 mb-2">
+                <select id="YearId" class="form-control select2">
+                    <option value="">@myLocalizer.GetLocalizedString("Select Year")</option>
+                    @foreach (var status in ViewBag.Years as List<SelectListItem>)
+                    {
+                        <option value="@status.Value">@status.Text</option>
+                    }
+                </select>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card-body">
+        <table id="sessionTable" class="table table-bordered table-striped align-middle mb-0">
+            <thead class="thead-light">
+                <tr>
+                    <th>#</th>
+                    <th>@myLocalizer.GetLocalizedString("SessionDate")</th>
+
+                    @if (user.IsAdmin)
+                    {
+                        <th>@myLocalizer.GetLocalizedString("Teacher")</th>
+                        <th>@myLocalizer.GetLocalizedString("Student")</th>
+                    }
+
+
+                    @if (user.IsTeacher)
+                    {
+                        <th>@myLocalizer.GetLocalizedString("Student")</th>
+                    }
+
+
+                    @if (user.IsStudent)
+                    {
+                        <th>@myLocalizer.GetLocalizedString("Teacher")</th>
+                    }
+
+                    <th>@myLocalizer.GetLocalizedString("Duration")</th>
+                    <th>@myLocalizer.GetLocalizedString("Homework")</th>
+                    <th>@myLocalizer.GetLocalizedString("Status")</th>
+                    <th>@myLocalizer.GetLocalizedString("Actions")</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+
+

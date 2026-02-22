@@ -1,0 +1,21 @@
+﻿👋 Hello {Fullname},
+
+Welcome to {AcademyName}!
+
+Your account has been successfully created. Here are your login details:
+
+👤 Username: {UserName}  
+📧 Email: {UserEmail}  
+🔑 Password: {Password}
+
+You can log in to your account using the link below:  
+🔗 {LoginLink}
+
+Please keep your login details safe.  
+If you have any questions, feel free to contact us.
+
+Best regards,  
+The {AcademyName} Team  
+📞 WhatsApp: {AcademyPhone}  
+🌐 Website: {AcademyWebsite}  
+📧 Email: {AcademyEmail}

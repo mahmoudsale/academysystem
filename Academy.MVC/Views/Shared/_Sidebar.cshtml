@@ -1,0 +1,343 @@
+﻿@{
+    bool isArabic = System.Threading.Thread.CurrentThread.CurrentUICulture.Name.StartsWith("ar");
+    string angleClass = isArabic ? "left" : "right";
+    CurrentUser user = (CurrentUser)ViewBag.CurrentUser;
+    string currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    string currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<!-- Main Sidebar Container -->
+<aside class="main-sidebar elevation-4 sidebar-light-olive">
+    <!-- Brand Logo -->@* bg-gradient-primary *@
+    <a href="index3.html" class="brand-link d-flex align-items-center ">
+        <img src="/assets/dist/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3"
+            style="opacity: .8">
+        <span class="brand-text font-weight-light">@ViewBag.SiteSetting.AcademyName</span>
+    </a>
+
+    <!-- Sidebar -->
+    <div class="sidebar bg-light">
+        <!-- Sidebar user panel (optional) -->
+        <div class="user-panel mt-3 pb-3 mb-3 d-flex align-items-center bg-white rounded shadow-sm p-2">
+            <div class="image">
+                <img src="/assets/dist/img/user2-160x160.jpg" class="img-circle elevation-2" alt="User Image"
+                    style="width: 50px; height: 50px;">
+            </div>
+            <div class="info">
+                <a href="#" class="d-block font-weight-bold text-dark">@user.FullName</a>
+                <small class="text-muted">@myLocalizer.GetLocalizedString(@user.TypeTitle)</small>
+            </div>
+        </div>
+
+        <!-- Sidebar Menu -->
+        <nav class="mt-2">
+            <ul class="nav nav-pills nav-sidebar flex-column nav-flat nav-child-indent" data-widget="treeview"
+                role="menu" data-accordion="false">
+
+                <li class="nav-item">
+                    <a asp-controller="Home" asp-action="Index"
+                        class="nav-link @(currentController == "Home" && currentAction == "Index" ? "active" : "")">
+                        <i class="nav-icon fas fa-home text-primary"></i>
+                        <p>@myLocalizer.GetLocalizedString("Dashboard")</p>
+                    </a>
+                </li>
+
+                <li class="nav-header"
+                    style="padding-top: 1rem; color: #6c757d; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+                    @myLocalizer.GetLocalizedString("LOOKUPS")</li>
+                <li class="nav-item has-treeview">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-tachometer-alt text-info"></i>
+                        <p>
+                            @myLocalizer.GetLocalizedString("LOOKUPS")
+                            <i class="right fas fa-angle-@angleClass"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a asp-controller="Course" asp-action="Index"
+                                class="nav-link @(currentController == "Course" && currentAction == "Index" ? "active" : "")">
+                                <i class="nav-icon small-dot text-success"></i>
+                                <p>@myLocalizer.GetLocalizedString("Courses")</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="City" asp-action="Index"
+                                class="nav-link @(currentController == "City" && currentAction == "Index" ? "active" : "")">
+                                <i class="nav-icon small-dot text-warning"></i>
+                                <p>@myLocalizer.GetLocalizedString("Countries")</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Currency" asp-action="Index"
+                                class="nav-link @(currentController == "Currency" && currentAction == "Index" ? "active" : "")">
+                                <i class="nav-icon small-dot text-danger"></i>
+                                <p>@myLocalizer.GetLocalizedString("Currencies")</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-header"
+                    style="padding-top: 1rem; color: #6c757d; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+                    @myLocalizer.GetLocalizedString("Transactions")</li>
+                <li class="nav-item has-treeview">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-graduation-cap text-primary"></i>
+                        <p>
+                            @myLocalizer.GetLocalizedString("Students")
+                            <i class="right fas fa-angle-@angleClass"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a asp-controller="Student" asp-action="Index"
+                                class="nav-link @(currentController == "Student" && currentAction == "Index" ? "active" : "")">
+                                <i class="nav-icon small-dot text-primary"></i>
+                                <p>@myLocalizer.GetLocalizedString("Student List")</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Student" asp-action="Create"
+                                class="nav-link @(currentController == "Student" && currentAction == "Create" ? "active" : "")">
+                                <i class="nav-icon small-dot text-success"></i>
+                                <p>@myLocalizer.GetLocalizedString("Add New Student")</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item has-treeview">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-chalkboard-teacher text-success"></i>
+                        <p>
+                            @myLocalizer.GetLocalizedString("Teachers")
+                            <i class="right fas fa-angle-@angleClass"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a asp-controller="Teacher" asp-action="Index"
+                                class="nav-link @(currentController == "Teacher" && currentAction == "Index" ? "active" : "")">
+                                <i class="nav-icon small-dot text-success"></i>
+                                <p>@myLocalizer.GetLocalizedString("Teachers")</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Teacher" asp-action="Create"
+                                class="nav-link @(currentController == "Teacher" && currentAction == "Create" ? "active" : "")">
+                                <i class="nav-icon small-dot text-info"></i>
+                                <p>@myLocalizer.GetLocalizedString("Add New Teacher")</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item has-treeview">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-users text-warning"></i>
+                        <p>
+                            @myLocalizer.GetLocalizedString("Families")
+                            <i class="right fas fa-angle-@angleClass"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a asp-controller="Family" asp-action="Index"
+                                class="nav-link @(currentController == "Family" && currentAction == "Index" ? "active" : "")">
+                                <i class="nav-icon small-dot text-warning"></i>
+                                <p>@myLocalizer.GetLocalizedString("Families")</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Family" asp-action="Create"
+                                class="nav-link @(currentController == "Family" && currentAction == "Create" ? "active" : "")">
+                                <i class="nav-icon small-dot text-success"></i>
+                                <p>@myLocalizer.GetLocalizedString("CreateNewFamily")</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item has-treeview">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-calendar-alt text-warning"></i>
+                        <p>
+                            @myLocalizer.GetLocalizedString("Schedule")
+                            <i class="right fas fa-angle-@angleClass"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a asp-controller="Calender" asp-action="Index"
+                                class="nav-link @(currentController == "Calender" && currentAction == "Index" ? "active" : "")">
+                                <i class="nav-icon small-dot text-warning"></i>
+                                <p>@myLocalizer.GetLocalizedString("Calenders")</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Student" asp-action="StudentCalender"
+                                class="nav-link @(currentController == "Student" && currentAction == "StudentCalender" ? "active" : "")">
+                                <i class="nav-icon small-dot text-info"></i>
+                                <p>@myLocalizer.GetLocalizedString("Student Calender")</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Teacher" asp-action="TeacherCalender"
+                                class="nav-link @(currentController == "Teacher" && currentAction == "TeacherCalender" ? "active" : "")">
+                                <i class="nav-icon small-dot text-success"></i>
+                                <p>@myLocalizer.GetLocalizedString("Teacher Calender")</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item has-treeview">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-file-alt text-info"></i>
+                        <p>
+                            @myLocalizer.GetLocalizedString("Reports")
+                            <i class="right fas fa-angle-@angleClass"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a asp-controller="MonthlyAchivement" asp-action="Index"
+                                class="nav-link @(currentController == "MonthlyAchivement" && currentAction == "Index" ? "active" : "")">
+                                <i class="nav-icon small-dot text-info"></i>
+                                <p>@myLocalizer.GetLocalizedString("Achivement Report")</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="MonthlyAchivement" asp-action="Create"
+                                class="nav-link @(currentController == "MonthlyAchivement" && currentAction == "Create" ? "active" : "")">
+                                <i class="nav-icon small-dot text-primary"></i>
+                                <p>@myLocalizer.GetLocalizedString("Add Report")</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Session" asp-action="SessionReport"
+                                class="nav-link @(currentController == "Session" && currentAction == "SessionReport" ? "active" : "")">
+                                <i class="nav-icon small-dot text-warning"></i>
+                                <p>@myLocalizer.GetLocalizedString("Sessions Reports")</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Invoice" asp-action="StudentInvoice"
+                                class="nav-link @(currentController == "Invoice" && currentAction == "StudentInvoice" ? "active" : "")">
+                                <i class="nav-icon small-dot text-danger"></i>
+                                <p>@myLocalizer.GetLocalizedString("Students Invoices")</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Salary" asp-action="TeacherSalary"
+                                class="nav-link @(currentController == "Salary" && currentAction == "TeacherSalary" ? "active" : "")">
+                                <i class="nav-icon small-dot text-secondary"></i>
+                                <p>@myLocalizer.GetLocalizedString("Salaries")</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item has-treeview">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-book text-secondary"></i>
+                        <p>
+                            @myLocalizer.GetLocalizedString("Library")
+                            <i class="right fas fa-angle-@angleClass"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a asp-controller="Document" asp-action="DocumentCategoryIndex"
+                                class="nav-link @(currentController == "DocumentCategory" && currentAction == "Index" ? "active" : "")">
+                                <i class="nav-icon small-dot text-secondary"></i>
+                                <p>@myLocalizer.GetLocalizedString("Document Categories")</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Document" asp-action="Index"
+                                class="nav-link @(currentController == "Document" && currentAction == "Index" ? "active" : "")">
+                                <i class="nav-icon small-dot text-dark"></i>
+                                <p>@myLocalizer.GetLocalizedString("Documents")</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item has-treeview">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-globe text-dark"></i>
+                        <p>
+                            @myLocalizer.GetLocalizedString("Website")
+                            <i class="right fas fa-angle-@angleClass"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        @* <li class="nav-item">
+                            <a asp-controller="Post" asp-action="PostCategoty"
+                                class="nav-link @(currentController == "Post" && currentAction == "PostCategoty" ? "active" : "")">
+                                <i class="nav-icon small-dot text-dark"></i>
+                                <p>@myLocalizer.GetLocalizedString("Post Categories")</p>
+                            </a>
+                        </li> *@
+                        <li class="nav-item">
+                            <a asp-controller="Post" asp-action="Index"
+                                class="nav-link @(currentController == "Post" && currentAction == "Index" ? "active" : "")">
+                                <i class="nav-icon small-dot text-secondary"></i>
+                                <p>@myLocalizer.GetLocalizedString("Posts")</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Price" asp-action="Index"
+                                class="nav-link @(currentController == "Price" && currentAction == "Index" ? "active" : "")">
+                                <i class="nav-icon small-dot text-info"></i>
+                                <p>@myLocalizer.GetLocalizedString("Prices")</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-header"
+                    style="color: #6c757d; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+                    @myLocalizer.GetLocalizedString("Settings")</li>
+                <li class="nav-item has-treeview">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-cogs text-muted"></i>
+                        <p>
+                            @myLocalizer.GetLocalizedString("System Settings")
+                            <i class="right fas fa-angle-@angleClass"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a asp-controller="SiteSetting" asp-action="Index"
+                                class="nav-link @(currentController == "SiteSetting" && currentAction == "Index" ? "active" : "")">
+                                <i class="nav-icon small-dot text-muted"></i>
+                                <p>@myLocalizer.GetLocalizedString("System Settings")</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item mt-auto">
+                    <form id="logoutForm" asp-controller="Account" asp-action="Logout" method="post" class="d-none">
+                        @Html.AntiForgeryToken()
+                    </form>
+
+                    <a href="javascript:void(0);" class="nav-link text-danger"
+                        onclick="document.getElementById('logoutForm').submit();">
+                        <i class="nav-icon fas fa-sign-out-alt"></i>
+                        <p>@myLocalizer.GetLocalizedString("Logout")</p>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+
+
+        <!-- /.sidebar-menu -->
+    </div>
+    <!-- /.sidebar -->
+</aside>
+
+<link href="~/css/custom.css" rel="stylesheet" />

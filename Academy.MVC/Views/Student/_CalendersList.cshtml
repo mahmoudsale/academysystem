@@ -1,0 +1,115 @@
+﻿@model List<Academy.Model.Dto.Calender.CalenderResponseDto>  
+@{
+
+    bool IsArabic = true;
+}
+<table class="table table-hover text-nowrap">
+    <thead>
+        <tr>
+            <th>@myLocalizer.GetLocalizedString("StartDate")</th>
+            <th>@myLocalizer.GetLocalizedString("Teacher")</th>
+            <th>@myLocalizer.GetLocalizedString("Course")</th>
+            <th>@myLocalizer.GetLocalizedString("TotalHours")</th>
+            <th>@myLocalizer.GetLocalizedString("Status")</th> 
+            <th>@myLocalizer.GetLocalizedString("Actions")</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var calender in Model)
+        {
+            <tr>
+                <td>@calender.Date.ToString("yyyy-MM-dd")</td>
+                <td>
+                    <a asp-controller="Teacher" asp-action="Profile" asp-route-id="@calender.TeacherId"
+                       class="text-primary text-decoration-underline">
+                        @calender.TeacherName
+                    </a>
+                </td>
+                <td>@calender.CourseName</td>
+                <td>@calender.CalenderTotalHours.ToString("0.00")</td>
+                <td><span class="badge bg-primary">@calender.CalenderStatus</span></td>
+
+                <td class="text-center align-middle">
+                    <div class="dropdown">
+                        <button class="btn btn-link p-0 rounded-circle d-flex align-items-center justify-content-center"
+                                type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                style="width: 32px; height: 32px; background-color: #444;">
+                            <i class="fas fa-ellipsis-v text-white"></i>
+                        </button>
+
+                        <div class="dropdown-menu dropdown-menu-right shadow-sm">
+
+                            <!-- Edit -->
+                            <a class="dropdown-item d-flex align-items-center text-info"
+                               asp-controller="Calender"
+                               asp-action="Update"
+                               asp-route-id="@calender.Id"
+                               asp-route-StudentName="@calender.StudentName">
+                                <i class="fas fa-edit m-2"></i>
+                                @myLocalizer.GetLocalizedString("Edit")
+                            </a>
+
+                            <div class="dropdown-divider"></div>
+
+                            <!-- Details -->
+                            <a class="dropdown-item d-flex align-items-center text-info"
+                               asp-controller="Calender"
+                               asp-action="CalenderDetails"
+                               asp-route-Id="@calender.Id">
+                                <i class="fas fa-info-circle m-2"></i>
+                                @myLocalizer.GetLocalizedString("Details")
+                            </a>
+
+                            <div class="dropdown-divider"></div>
+
+                            <!-- Show Timetable -->
+                            <a class="dropdown-item text-secondary open-modal"
+                               href="javascript:void(0)"
+                               data-url="@Url.Action("ManageCalender", "Calender", new { id = calender.Id, Type = "ShowTimeTableForStudent" })"
+                               data-title="@myLocalizer.GetLocalizedString("ShowTimetable")"
+                               data-size="modal"
+                               data-hide-save-button="true"
+                               data-callback='{"fn":"reloadCalendarTable"}'>
+                                <i class="fas fa-calendar-alt m-2"></i>
+                                @myLocalizer.GetLocalizedString("ShowTimetable")
+                            </a>
+
+                            <div class="dropdown-divider"></div>
+
+                            @* ============================= *@
+                            @* Conditional Activate / Delete *@
+                            @* ============================= *@
+
+                            @if (calender.CalenderStatus=="False")  // false → Active → allow Delete
+                            {
+                                <a class="dropdown-item text-danger open-modal"
+                                   href="javascript:void(0)"
+                                   data-url="@Url.Action("Delete", "Calender", new { id = calender.Id })"
+                                   data-title="@myLocalizer.GetLocalizedString("DeleteConfirmation")"
+                                   data-size="modal"
+                                   data-callback='{"fn":"reloadCalendarTable"}'>
+                                    <i class="fas fa-trash-alt m-2"></i>
+                                    @myLocalizer.GetLocalizedString("Delete")
+                                </a>
+                            }
+                            else  // true → Not Active → allow Activate
+                            {
+                                <a class="dropdown-item text-success open-modal"
+                                   href="javascript:void(0)"
+                                   data-url="@Url.Action("Activate", "Calender", new { id = calender.Id })"
+                                   data-title="@myLocalizer.GetLocalizedString("ActivateConfirmation")"
+                                   data-size="modal"
+                                   data-callback='{"fn":"reloadCalendarTable"}'>
+                                    <i class="fas fa-check m-2"></i>
+                                    @myLocalizer.GetLocalizedString("Activate")
+                                </a>
+                            }
+
+                        </div>
+                    </div>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

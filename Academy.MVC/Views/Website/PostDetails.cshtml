@@ -1,0 +1,57 @@
+﻿@{
+    Layout = "~/Views/Shared/WebsiteLayout/_WebsiteLayout.cshtml";
+    ViewData["Title"] = myLocalizer.GetLocalizedString("Post Details");
+    var isRtl = ViewBag.IsRtl ?? false;
+
+    var postHeader = isRtl ? Model.HeaderAr : Model.HeaderEng;
+    var postDescription = isRtl ? Model.DescriptionAr : Model.DescriptionEng;
+    var postContent = isRtl ? Model.ContentAr : Model.ContentEng;
+    var postCategory = isRtl ? Model.CategoryNameAr : Model.CategoryNameEng;
+}
+
+@model Academy.Model.Dto.Post.PostResponseDto
+
+<section class="post-details">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">@myLocalizer.GetLocalizedString("Home")</a></li>
+                        <li class="breadcrumb-item"><a href="/Website/Posts">@myLocalizer.GetLocalizedString("Posts")</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">@postHeader</li>
+                    </ol>
+                </nav>
+
+                <article class="post-article">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl ?? Model.ImagePath))
+                    {
+                        <div class="post-image mb-4">
+                            <img src="@(Model.ImageUrl ?? Model.ImagePath)" class="img-fluid rounded" alt="@postHeader">
+                        </div>
+                    }
+
+                    <header class="post-header mb-4">
+                        <h1 class="post-title">@postHeader</h1>
+                        <p class="post-meta text-muted">
+                            <small>@myLocalizer.GetLocalizedString("Published on") @Model.CreatedDate?.ToString("MMMM dd, yyyy")</small>
+                            @if (!string.IsNullOrEmpty(postCategory))
+                            {
+                                <span class="badge bg-secondary ms-2">@postCategory</span>
+                            }
+                        </p>
+                    </header>
+
+                    <div class="post-content">
+                        <p class="lead">@postDescription</p>
+                        <div>@Html.Raw(postContent)</div>
+                    </div>
+
+                    <footer class="post-footer mt-5">
+                        <a href="/Website/Posts" class="btn btn-outline-primary">@myLocalizer.GetLocalizedString("Back to Posts")</a>
+                    </footer>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>

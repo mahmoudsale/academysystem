@@ -1,0 +1,82 @@
+﻿/* Calendar & Timeline placeholder messages */
+#calendarMessage,
+#timelineMessage {
+    padding: 60px 20px;
+    font-size: 1.2rem;
+    color: #6c757d; /* Bootstrap muted text */
+    background-color: #f8f9fa; /* light gray background */
+    border: 2px dashed #ced4da; /* dashed border */
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+    /* Optional: add icon before the message */
+    #calendarMessage::before,
+    #timelineMessage::before {
+        content: "\f073"; /* Font Awesome calendar icon */
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        display: block;
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: #6c757d;
+    }
+.small-dot {
+    display: inline-block;
+    width: 7px !important; /* size of the dot */
+    height: 7px !important; /* size of the dot */
+    background-color: #6c757d; /* gray color, can adjust */
+    border-radius: 50%; /* makes it a circle */
+    margin-right: 0.6rem; /* spacing before text */
+}
+
+.modal-salary-details {
+    max-width: 1000px !important;
+}
+.modal-send-invoice {
+    max-width: 1000px !important;
+}
+
+.validation-summary {
+    background-color: #fdecea;
+    color: #a94442;
+    border: 1px solid #f5c6cb;
+    border-radius: 5px;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+}
+
+.custom-box {
+    background-color: #F4F6F9;
+    border: 0.5px solid;
+/*    font-size: 0.85rem !important;*/
+}
+
+.icon-fill i {
+    font-size: 1.5rem; /* Adjust as needed */
+}
+
+.icon-box {
+    width: 50px;
+}
+
+.p-2 {
+    padding: 0.4rem !important;
+}
+
+.bg-dashboard-widget {
+    background-color: #F4F6F9;
+}
+
+/*div.col-md-12.mb-3:has(> h6.font-weight-bold.border-bottom.pb-1) {
+    border-bottom: 2px solid #09738f !important;*/ /* red border */
+     
+/*}*/
+.font-weight-bold.border-bottom.pb-1 {
+    border-bottom: 1px solid #09738f !important; /* red border */
+}
+.alert-warning {
+    background-color: #fffbef;
+}
+

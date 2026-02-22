@@ -1,0 +1,116 @@
+@model Academy.Model.Dto.Family.FamilyDto
+@{
+    ViewData["Title"] = myLocalizer.GetLocalizedString("CreateFamily");
+}
+<form asp-controller="Family" asp-action="Create" method="post">
+    <div class="card bg-white border rounded shadow-sm h-50">
+        <div class="card-body">
+            <div asp-validation-summary="ModelOnly" id="validationSummary"
+                class="alert alert-warning border-start border-4 border-warning" role="alert">
+            </div>
+            <div class="row">
+                <!-- Section Header -->
+                <div class="col-md-12 mb-3">
+                    <h5 class="font-weight-bold border-bottom pb-2">@myLocalizer.GetLocalizedString("Family Information") </h5>
+                </div>
+
+                <!-- Full Name -->
+                <div class="form-group col-md-6">
+                    <label asp-for="FullName"></label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group col-md-6">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <!-- Phone -->
+                <div class="form-group col-md-6">
+                    <label asp-for="Phone"></label>
+                    <input asp-for="Phone" class="form-control" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+
+                <!-- Second Phone -->
+                <div class="form-group col-md-6">
+                    <label asp-for="SecondPhone"></label>
+                    <input asp-for="SecondPhone" class="form-control" />
+                </div>
+
+                <!-- Emails -->
+                <div class="form-group col-md-6">
+                    <label asp-for="SecondEmail"></label>
+                    <input asp-for="SecondEmail" class="form-control" />
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label asp-for="ThirdEmail"></label>
+                    <input asp-for="ThirdEmail" class="form-control" />
+                </div>
+
+                <!-- Wallet Numbers -->
+                <div class="form-group col-md-6">
+                    <label asp-for="WalletNumber"></label>
+                    <input asp-for="WalletNumber" class="form-control" />
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label asp-for="SecondWalletNumber"></label>
+                    <input asp-for="SecondWalletNumber" class="form-control" />
+                </div>
+
+                <!-- PayPal Emails -->
+                <div class="form-group col-md-6">
+                    <label asp-for="paypalEmail"></label>
+                    <input asp-for="paypalEmail" class="form-control" />
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label asp-for="paypalEmailName"></label>
+                    <input asp-for="paypalEmailName" class="form-control" />
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label asp-for="SecondpaypalEmail"></label>
+                    <input asp-for="SecondpaypalEmail" class="form-control" />
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label asp-for="SecondpaypalEmailName"></label>
+                    <input asp-for="SecondpaypalEmailName" class="form-control" />
+                </div>
+
+                <!-- Language -->
+                <div class="form-group col-md-6">
+                    <label asp-for="Language"></label>
+                    <select asp-for="Language" class="form-control select2" asp-items="Model.LanguageList">
+                        <option value="">@myLocalizer.GetLocalizedString("Please Select")</option>
+                    </select>
+                    <span asp-validation-for="Language" class="text-danger"></span>
+                </div>
+
+                <!-- Checkboxes -->
+                <div class="form-group col-md-6">
+                    <div class="form-check">
+                        <input asp-for="ReciveWhatsAppMessages" class="form-check-input" />
+                        <label asp-for="ReciveWhatsAppMessages" class="form-check-label"></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <button type="submit" class="btn btn-success btn-sm">@myLocalizer.GetLocalizedString("Save")</button>
+            <a asp-action="Index" asp-controller="Family"
+                class="btn btn-default btn-sm">@myLocalizer.GetLocalizedString("Back To List")</a>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

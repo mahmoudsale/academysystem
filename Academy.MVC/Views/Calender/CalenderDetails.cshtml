@@ -1,0 +1,143 @@
+﻿@model Academy.Model.Dto.Calender.CalenderProfileViewModel
+@{
+    ViewData["Title"] = @myLocalizer.GetLocalizedString("CalenderDetails");
+}
+
+<div class="col-md-12">
+    <div class="card bg-white rounded shadow-sm">
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th colspan="8" class="bg-light">@myLocalizer.GetLocalizedString("ProgramDetails")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>@myLocalizer.GetLocalizedString("SerialNumber")</strong></td>
+                        <td>@Model.CalenderDetails.Id</td>
+
+                        <td><strong>@myLocalizer.GetLocalizedString("OrderedNumber")</strong></td>
+                        <td>@Model.CalenderDetails.Id</td>
+
+                        <td><strong>@myLocalizer.GetLocalizedString("StudentName")</strong></td>
+                        <td>
+                            <a asp-controller="Student" asp-action="Profile" asp-route-id="@Model.CalenderDetails.StudentId"
+                               class="text-primary text-decoration-underline">
+                                @Model.CalenderDetails.StudentName
+                            </a>
+                        </td>
+
+                        <td><strong>@myLocalizer.GetLocalizedString("CourseHoursCount")</strong></td>
+                        <td>@Model.CalenderDetails.CalenderTotalHours</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>@myLocalizer.GetLocalizedString("FamilyName")</strong></td>
+                        <td>
+                            <a asp-controller="Family" asp-action="Profile" asp-route-id="@Model.CalenderDetails.StudentId"
+                               class="text-primary text-decoration-underline">
+                                @Model.CalenderDetails.StudentName
+                            </a>
+                        </td>
+
+                        <td><strong>@myLocalizer.GetLocalizedString("CourseName")</strong></td>
+                        <td>@Model.CalenderDetails.CourseName</td>
+
+                        <td><strong>@myLocalizer.GetLocalizedString("TeacherName")</strong></td>
+                        <td>
+                            <a asp-controller="Teacher" asp-action="Profile" asp-route-id="@Model.CalenderDetails.TeacherId"
+                               class="text-primary text-decoration-underline">
+                                @Model.CalenderDetails.TeacherName
+                            </a>
+                        </td>
+
+                        <td><strong>@myLocalizer.GetLocalizedString("Invoice")</strong></td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>@myLocalizer.GetLocalizedString("Status")</strong></td>
+                        <td>@Model.CalenderDetails.CalenderStatus</td>
+
+                        <td><strong>@myLocalizer.GetLocalizedString("Schedule")</strong></td>
+                        <td>
+                            <a href="@Model.CalenderDetails.SessionLink" target="_blank">
+                                @myLocalizer.GetLocalizedString("ShowTimetable")
+                            </a>
+                        </td>
+
+                        <td><strong>@myLocalizer.GetLocalizedString("Price")</strong></td>
+                        <td>@Model.CalenderDetails.CalenderTotalAmount</td>
+
+                        <td><strong>@myLocalizer.GetLocalizedString("StartDate")</strong></td>
+                        <td>@Model.CalenderDetails.Date.ToString("yyyy-MM-dd")</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>@myLocalizer.GetLocalizedString("PhysicalHours")</strong></td>
+                        <td>@Model.CalenderDetails.CalenderTotalHours</td>
+                        <td colspan="6"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ================== Sessions List ================== -->
+
+<div class="col-md-12 mt-4">
+    <div class="card bg-white rounded shadow-sm">
+        <div class="card-header card-header-custom">
+            <h4>@myLocalizer.GetLocalizedString("SessionsList")</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover text-nowrap" id="calenderDetailsSessionsList">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>@myLocalizer.GetLocalizedString("SessionDate")</th>
+                        <th>@myLocalizer.GetLocalizedString("Teacher")</th>
+                        <th>@myLocalizer.GetLocalizedString("Duration")</th>
+                        <th>@myLocalizer.GetLocalizedString("Homework")</th>
+                        <th>@myLocalizer.GetLocalizedString("Status")</th>
+                        <th>@myLocalizer.GetLocalizedString("Actions")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var calenderId=@Model.CalenderDetails.Id;
+    </script>
+    <script src="~/assets/src/calender/sessionslist.js"></script>
+}
+
+<style>
+    .dropdown-menu {
+        min-width: 140px;
+        font-size: 0.9rem;
+    }
+
+    .dropdown-item i {
+        width: 18px;
+        text-align: center;
+    }
+
+    .btn-light i {
+        color: #555;
+    }
+
+    .btn-light:hover {
+        background-color: #f8f9fa;
+    }
+
+    .rounded-circle {
+        background-color: #f1a9a9 !important;
+    }
+</style>

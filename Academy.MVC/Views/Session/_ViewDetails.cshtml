@@ -1,0 +1,138 @@
+﻿@model Academy.Model.Dto.Session.SessionResponseDto
+@{
+    CurrentUser user = (CurrentUser)ViewBag.CurrentUser;
+}
+<div class="card shadow-sm border-0">
+  
+     
+        <dl class="row mb-0">
+
+            <dt class="col-sm-4 font-weight-bold text-muted">@myLocalizer.GetLocalizedString("Student")</dt>
+            <dd class="col-sm-8">@Model.StudentName</dd>
+
+            <dt class="col-sm-4 font-weight-bold text-muted">@myLocalizer.GetLocalizedString("Teacher")</dt>
+            <dd class="col-sm-8">@Model.TeacherName</dd>
+
+            <dt class="col-sm-4 font-weight-bold text-muted">@myLocalizer.GetLocalizedString("Course")</dt>
+            <dd class="col-sm-8">@Model.CourseName</dd>
+
+            <dt class="col-sm-4 font-weight-bold text-muted">@myLocalizer.GetLocalizedString("SessionDate")</dt>
+            <dd class="col-sm-8">
+                <i class="far fa-calendar mr-2 text-secondary"></i>
+                @Model.Date.ToString("dd MMM yyyy hh:mm tt")
+            </dd>
+
+            <dt class="col-sm-4 font-weight-bold text-muted">@myLocalizer.GetLocalizedString("SessionEnd")</dt>
+            <dd class="col-sm-8">
+                <i class="far fa-clock mr-2 text-secondary"></i>
+                @Model.ToDate.ToString("dd MMM yyyy hh:mm tt")
+            </dd>
+
+            <dt class="col-sm-4 font-weight-bold text-muted">@myLocalizer.GetLocalizedString("Status")</dt>
+            <dd class="col-sm-8">
+                @{
+                    var statusClass = Model.Status == 2 ? "success" :
+                    Model.Status == 1 ? "info" : "secondary";
+                    var statusText = Model.Status == 2 ? myLocalizer.GetLocalizedString("Finished") :
+                    Model.Status == 1 ? myLocalizer.GetLocalizedString("Running") :
+                    myLocalizer.GetLocalizedString("NotStarted");
+                }
+                <span class="badge badge-@statusClass">@statusText</span>
+            </dd>
+
+            <dt class="col-sm-4 font-weight-bold text-muted">@myLocalizer.GetLocalizedString("SessionLink")</dt>
+            <dd class="col-sm-8">
+                @if (!string.IsNullOrEmpty(Model.SessionLink))
+                {
+                    if (Model.Status == 1) // Running
+                    {
+                        <a href="@Model.SessionLink" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-redo mr-1"></i> @myLocalizer.GetLocalizedString("ReJoinSession")
+                        </a>
+                    }
+                    else if (Model.Status == 0) // Not Started
+                    {
+                        <a href="@Model.SessionLink" target="_blank" class="btn btn-sm btn-outline-success">
+                            <i class="fas fa-link mr-1"></i> @myLocalizer.GetLocalizedString("JoinSession")
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">@myLocalizer.GetLocalizedString("SessionEnded")</span>
+                    }
+                }
+                else
+                {
+                    <span class="text-muted">@myLocalizer.GetLocalizedString("NA")</span>
+                }
+            </dd>
+
+            <dt class="col-sm-4 font-weight-bold text-muted">@myLocalizer.GetLocalizedString("CreationNote")</dt>
+            <dd class="col-sm-8">@Model.CreationNote</dd>
+
+            <dt class="col-sm-4 font-weight-bold text-muted">@myLocalizer.GetLocalizedString("StartNote")</dt>
+            <dd class="col-sm-8">@Model.StartNote</dd>
+
+            <dt class="col-sm-4 font-weight-bold text-muted">@myLocalizer.GetLocalizedString("Homework")</dt>
+            <dd class="col-sm-8">@Model.HomeWork</dd>
+
+            <dt class="col-sm-4 font-weight-bold text-muted">@myLocalizer.GetLocalizedString("SessionDuration")</dt>
+            <dd class="col-sm-8">
+                <i class="far fa-hourglass mr-2 text-secondary"></i>
+                @Model.SessionDurationInMinutes @myLocalizer.GetLocalizedString("Minute")
+            </dd>
+
+        </dl>
+
+        @* --- Attachments Section --- *@
+        @if (Model.Status == 2 && Model.AttachmentCount > 0 && Model.Attachments.Count>0) // Finished + has attachments
+        {
+            <hr />
+            <h6 class="text-dark font-weight-bold mb-3">
+                <i class="fas fa-paperclip mr-2 text-secondary"></i>
+                @myLocalizer.GetLocalizedString("Attachments")
+            </h6>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>@myLocalizer.GetLocalizedString("FileName")</th>
+                            <th class="text-center">@myLocalizer.GetLocalizedString("Actions")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var file in Model.Attachments)
+                        {
+                            <tr>
+                                <td>@file.FileName</td>
+                                <td class="text-center">
+                                    <a href="@Url.Action("DownloadAttachment", "Session", new { id = file.Id })"
+                                       class="btn btn-sm btn-outline-primary mr-2">
+                                        <i class="fas fa-download"></i>  
+                                    </a>
+                                @if (user.IsAdmin || user.IsTeacher)
+                                {
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-danger delete-attachment"
+                                            data-id="@file.Id">
+                                        <i class="fas fa-trash"></i> 
+                                    </button>
+                                }
+                              
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else if (Model.Status == 2 && Model.AttachmentCount == 0)
+        {
+            <div class="alert alert-light mt-3 mb-0 text-muted">
+                <i class="fas fa-info-circle mr-1"></i>
+                @myLocalizer.GetLocalizedString("NoAttachmentsFound")
+            </div>
+        }
+    </div>
+ 

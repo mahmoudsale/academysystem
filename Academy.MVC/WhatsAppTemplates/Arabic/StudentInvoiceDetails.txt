@@ -1,0 +1,17 @@
+﻿مرحباً {StudentName}،
+
+إليك تفاصيل الفاتورة الخاصة بك في {AcademyName}:
+
+📄 رقم الفاتورة: {InvoiceNumber}
+👤 اسم الطالب: {StudentName}
+📅 الشهر: {Month}
+📆 السنة: {Year}
+📝 إجمالي الجلسات: {TotalSessions}
+⏱️ إجمالي الساعات: {TotalHours}
+💰 المبلغ الإجمالي: {TotalAmount}
+💵 صافي المبلغ: {NetAmount}
+
+يمكنك تحميل نسخة PDF من الفاتورة هنا: {PdfUrl}
+
+مع خالص التحية،
+فريق {AcademyName}

@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تم إنشاء تقويمك </title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f7fc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .header {
+            background-color: #007B83; /* Fixed header color */
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+            .header img {
+                max-height: 70px;
+                margin-bottom: 10px;
+            }
+
+            .header h2 {
+                font-weight: 600;
+                margin-bottom: 0;
+            }
+
+        .container-main {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+            margin: 30px auto;
+            padding: 30px 40px;
+            max-width: 900px;
+        }
+
+        h4.section-title {
+            border-right: 5px solid #007B83;
+            padding-right: 10px;
+            margin-bottom: 20px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .info-item {
+            margin-bottom: 12px;
+        }
+
+            .info-item span.label {
+                color: #777;
+                display: inline-block;
+                min-width: 160px;
+                font-weight: 500;
+            }
+
+        footer {
+            background-color: #f1f1f1;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        @@media (max-width: 768px) {
+            .container-main {
+                padding: 20px;
+                margin: 15px;
+            }
+
+            .info-item span.label {
+                display: block;
+                margin-bottom: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        
+        <h2> تم إنشاء تقويمك</h2>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container-main">
+        <h4 class="section-title"><i class="fas fa-calendar-alt ms-2"></i>تفاصيل التقويم</h4>
+
+        <div class="info-item">
+            <span class="label">اسم الطالب:</span> @Model.StudentName
+        </div>
+         
+
+        <div class="info-item">
+            <span class="label">اسم المعلم:</span> @Model.TeacherName
+        </div>
+
+        <div class="info-item">
+            <span class="label">المادة:</span> @Model.CourseName
+        </div>
+
+        <div class="info-item">
+            <span class="label">تاريخ الإنشاء:</span> @Model.Date.ToString("dd MMMM yyyy")
+        </div>
+
+     
+
+        <div class="info-item">
+            <span class="label">ملاحظة الإنشاء:</span> @Model.CreationNote
+        </div>
+
+        <hr>
+
+        <h4 class="section-title"><i class="fas fa-clock ms-2"></i>الجدول الأسبوعي</h4>
+
+        @if (Model.SaturDay)
+        {
+            <div class="info-item">
+                <span class="label">السبت:</span> @Model.SaturDayFromTime - @Model.SaturDayToTime
+            </div>
+        }
+
+        @if (Model.SunDay)
+        {
+            <div class="info-item">
+                <span class="label">الأحد:</span> @Model.SunDayFromTime - @Model.SunDayToTime
+            </div>
+        }
+
+        @if (Model.MonDay)
+        {
+            <div class="info-item">
+                <span class="label">الاثنين:</span> @Model.MonDayFromTime - @Model.MonDayToTime
+            </div>
+        }
+
+        @if (Model.Tuesday)
+        {
+            <div class="info-item">
+                <span class="label">الثلاثاء:</span> @Model.TuesDayFromTime - @Model.TuesDayToTime
+            </div>
+        }
+
+        @if (Model.Wednesday)
+        {
+            <div class="info-item">
+                <span class="label">الأربعاء:</span> @Model.WednesdayFromTime - @Model.WednesdayToTime
+            </div>
+        }
+
+        @if (Model.Thursday)
+        {
+            <div class="info-item">
+                <span class="label">الخميس:</span> @Model.ThursdayFromTime - @Model.ThursdayToTime
+            </div>
+        }
+
+        @if (Model.Friday)
+        {
+            <div class="info-item">
+                <span class="label">الجمعة:</span> @Model.FridayFromTime - @Model.FridayToTime
+            </div>
+        }
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p style="margin:5px 0;">@Model.AcademyName ©@Model.CurrentYear — تمكين تعلم القرآن واللغة العربية أونلاين</p>
+    </footer>
+
+</body>
+</html>

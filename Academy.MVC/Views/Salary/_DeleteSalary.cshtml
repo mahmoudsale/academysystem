@@ -1,0 +1,27 @@
+﻿@model Academy.Model.Dto.Salary.TeacherResponseSalaryDto
+<form id="deleteSalaryForm" method="post" asp-action="DeleteSalary" asp-controller="Salary">
+    <div class="p-2 text-center">
+        <!-- Header -->
+        <h5 class="mb-4 text-danger">
+            <i class="fas fa-trash-alt me-2"></i>
+            @myLocalizer.GetLocalizedString("DeleteSalaryInvoice")
+        </h5>
+
+        <!-- Confirmation message -->
+        <p class="fs-6 mb-3">
+            @myLocalizer.GetLocalizedString("ConfirmDeleteSalaryInvoicePart1")
+            <strong class="text-dark">@Model.TeacherName</strong> 
+            <strong>@Model.Month/@Model.Year</strong>
+        </p>
+
+        <!-- Hidden fields to submit -->
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <input type="hidden" name="TeacherId" value="@Model.TeacherId" />
+        <input type="hidden" name="Month" value="@Model.Month" />
+        <input type="hidden" name="Year" value="@Model.Year" />
+        <input type="hidden" name="TotalSessions" value="@Model.TotalSessions" />
+        <input type="hidden" name="TotalHours" value="@Model.TotalHours" />
+        <input type="hidden" name="TotalSalary" value="@Model.TotalSalary" />
+    </div>
+</form>
+

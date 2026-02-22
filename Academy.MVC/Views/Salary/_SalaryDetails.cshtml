@@ -1,0 +1,109 @@
+﻿@model Academy.Model.Dto.Salary.SalaryDetails
+
+@{
+    ViewData["Title"] = myLocalizer.GetLocalizedString("SalaryDetails");
+    bool isArabic = System.Threading.Thread.CurrentThread.CurrentUICulture.Name.StartsWith("ar");
+}
+
+<div class="container-fluid">
+
+    <!-- Salary Header Section -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fas fa-user-tie me-2"></i>
+                @Model.SalaryInfo.TeacherName
+            </h5>
+        </div>
+        <div class="card-body row">
+            <div class="col-md-3 col-6 mb-2">
+                <strong>@myLocalizer.GetLocalizedString("Year"):</strong>
+                <span>@Model.SalaryInfo.Year</span>
+            </div>
+            <div class="col-md-3 col-6 mb-2">
+                <strong>@myLocalizer.GetLocalizedString("Month"):</strong>
+                <span>@Model.SalaryInfo.Month</span>
+            </div>
+            <div class="col-md-3 col-6 mb-2">
+                <strong>@myLocalizer.GetLocalizedString("FixedSalary"):</strong>
+                <span>@Model.SalaryInfo.FixedSalary</span>
+            </div>
+            <div class="col-md-3 col-6 mb-2">
+                <strong>@myLocalizer.GetLocalizedString("TotalSessions"):</strong>
+                <span>@Model.SalaryInfo.TotalSessions</span>
+            </div>
+            <div class="col-md-3 col-6 mb-2">
+                <strong>@myLocalizer.GetLocalizedString("TotalHours"):</strong>
+                <span>@Model.SalaryInfo.TotalHours.ToString("N2")</span>
+            </div>
+            <div class="col-md-3 col-6 mb-2">
+                <strong>@myLocalizer.GetLocalizedString("TotalSalary"):</strong>
+                <span class="text-success fw-bold">@Model.SalaryInfo.TotalSalary.ToString("N2")</span>
+            </div>
+            <div class="col-md-3 col-6 mb-2">
+                <strong>@myLocalizer.GetLocalizedString("Status"):</strong>
+                <span class="badge bg-@(Model.SalaryInfo.StatusId==StudentInvoiceStatus.Paid? "success" : "warning")">
+                   @( isArabic? Model.SalaryInfo.StatusAr:Model.SalaryInfo.StatusEng)
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Salary Details Section -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-light">
+            <h6 class="mb-0">
+                <i class="fas fa-list me-2"></i>
+                @myLocalizer.GetLocalizedString("SessionDetails")
+            </h6>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered mb-0">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>#</th>
+                            <th>@myLocalizer.GetLocalizedString("Date")</th>
+                            <th>@myLocalizer.GetLocalizedString("DurationMinutes")</th>
+                            <th>@myLocalizer.GetLocalizedString("StudentName")</th>
+                            <th>@myLocalizer.GetLocalizedString("CourseName")</th>
+                            <th>@myLocalizer.GetLocalizedString("Status")</th>
+                            <th>@myLocalizer.GetLocalizedString("ِAmount")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Sessions != null && Model.Sessions.Any())
+                        {
+                            int index = 1;
+                            foreach (var session in Model.Sessions)
+                            {
+                                <tr>
+                                    <td>@index</td>
+                                    <td>@session.Date.ToString("yyyy-MM-dd (HH:mm)")</td>
+                                    <td>@session.SessionDurationForTeacher</td>
+                                    <td>@session.StudentName</td>
+                                    <td>@session.CourseName</td>
+                                    <td>
+                                        <span class="badge bg-@(session.SessionAttendenceStatus == SessionAttendenceStatus.Attended ? "success" : "secondary")">
+                                            @myLocalizer.GetLocalizedString(session.AttendenceStatusAr ?? "Unknown")
+                                        </span>
+                                    </td>
+                                    <td>@session.SessionAmountForTeacher</td>
+                                </tr>
+                                index++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center text-muted">
+                                    @myLocalizer.GetLocalizedString("NoSessionsToDisplay")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

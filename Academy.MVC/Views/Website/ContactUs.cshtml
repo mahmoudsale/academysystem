@@ -1,0 +1,71 @@
+@{
+    Layout = "~/Views/Shared/WebsiteLayout/_WebsiteLayout.cshtml";
+    ViewData["Title"] = "Contact Us";
+}
+
+<section class="contact-us py-5">
+    <div class="container">
+        <h1 class="text-center mb-4">@myLocalizer.GetLocalizedString("ContactUs")</h1>
+        <p class="text-center mb-5">@myLocalizer.GetLocalizedString("GetInTouch")</p>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">@myLocalizer.GetLocalizedString("SendUsAMessage")</h5>
+                        <form>
+                            <div class="mb-3">
+                                <label for="name" class="form-label">@myLocalizer.GetLocalizedString("FullName")</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">@myLocalizer.GetLocalizedString("Email")</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject"
+                                    class="form-label">@myLocalizer.GetLocalizedString("Subject")</label>
+                                <input type="text" class="form-control" id="subject" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message"
+                                    class="form-label">@myLocalizer.GetLocalizedString("Message")</label>
+                                <textarea class="form-control" id="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit"
+                                class="btn btn-primary">@myLocalizer.GetLocalizedString("Send")</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">@myLocalizer.GetLocalizedString("ContactInformation")</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <i class="fas fa-envelope me-2"></i>
+                                <strong>@myLocalizer.GetLocalizedString("Email"):</strong> info@jannatalquran.com
+                            </li>
+                            <li class="mb-3">
+                                <i class="fab fa-whatsapp me-2"></i>
+                                <strong>@myLocalizer.GetLocalizedString("ContactusviaWhatsApp"):</strong> +1 (234)
+                                567-890
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-phone me-2"></i>
+                                <strong>@myLocalizer.GetLocalizedString("Phone"):</strong> +1 (234) 567-890
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-map-marker-alt me-2"></i>
+                                <strong>@myLocalizer.GetLocalizedString("Address"):</strong>
+                                @myLocalizer.GetLocalizedString("AcademyAddress")
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

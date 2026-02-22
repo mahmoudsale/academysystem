@@ -1,0 +1,109 @@
+@model Academy.Model.Dto.Post.PostDto
+@{
+    ViewData["Title"] = @myLocalizer.GetLocalizedString("UpdatePost");
+}
+<form asp-controller="Post" asp-action="Update" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="Status" />
+    <div class="card bg-white border rounded shadow-sm h-50">
+        <div class="card-body">
+            <div asp-validation-summary="ModelOnly" id="validationSummary"
+                 class="alert alert-warning border-start border-4 border-warning"
+                 role="alert">
+            </div>
+            <div class="row">
+                <!-- Section Header -->
+                <div class="col-md-12 mb-3">
+                    <h5 class="font-weight-bold border-bottom pb-2">Post Information</h5>
+                </div>
+
+                <!-- Header Arabic -->
+                <div class="form-group col-md-6">
+                    <label asp-for="HeaderAr"></label>
+                    <input asp-for="HeaderAr" class="form-control" />
+                    <span asp-validation-for="HeaderAr" class="text-danger"></span>
+                </div>
+
+                <!-- Header English -->
+                <div class="form-group col-md-6">
+                    <label asp-for="HeaderEng"></label>
+                    <input asp-for="HeaderEng" class="form-control" />
+                    <span asp-validation-for="HeaderEng" class="text-danger"></span>
+                </div>
+
+                <!-- Content Arabic -->
+                <div class="form-group col-md-6">
+                    <label asp-for="ContentAr"></label>
+                    <textarea asp-for="ContentAr" class="form-control summernote"></textarea>
+                    <span asp-validation-for="ContentAr" class="text-danger"></span>
+                </div>
+
+                <!-- Content English -->
+                <div class="form-group col-md-6">
+                    <label asp-for="ContentEng"></label>
+                    <textarea asp-for="ContentEng" class="form-control summernote"></textarea>
+                    <span asp-validation-for="ContentEng" class="text-danger"></span>
+                </div>
+
+                <!-- Description Arabic -->
+                <div class="form-group col-md-6">
+                    <label asp-for="DescriptionAr"></label>
+                    <textarea asp-for="DescriptionAr" class="form-control"></textarea>
+                    <span asp-validation-for="DescriptionAr" class="text-danger"></span>
+                </div>
+
+                <!-- Description English -->
+                <div class="form-group col-md-6">
+                    <label asp-for="DescriptionEng"></label>
+                    <textarea asp-for="DescriptionEng" class="form-control"></textarea>
+                    <span asp-validation-for="DescriptionEng" class="text-danger"></span>
+                </div>
+
+                <!-- Category Id -->
+                <div class="form-group col-md-6">
+                    <label asp-for="CategoryId"></label>
+                    <select asp-for="CategoryId" class="form-control select2" asp-items="Model.Categories">
+                        <option value="">@myLocalizer.GetLocalizedString("Please Select")</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                </div>
+
+               
+
+                <!-- Image -->
+                <div class="form-group col-md-6">
+                    <label asp-for="Image"></label>
+                    <input asp-for="Image" type="file" class="form-control" />
+                    <span asp-validation-for="Image" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <button type="submit" class="btn btn-success btn-sm">@myLocalizer.GetLocalizedString("Save")</button>
+            <a asp-action="Index" asp-controller="Post"
+                class="btn btn-default btn-sm">@myLocalizer.GetLocalizedString("Back To List")</a>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function() {
+            $('.summernote').summernote({
+                height: 200,
+                toolbar: [
+                    ['style', ['style']],
+                    ['font', ['bold', 'underline', 'clear']],
+                    ['fontname', ['fontname']],
+                    ['color', ['color']],
+                    ['para', ['ul', 'ol', 'paragraph']],
+                    ['table', ['table']],
+                    ['insert', ['link', 'picture', 'video']],
+                    ['view', ['fullscreen', 'codeview', 'help']]
+                ]
+            });
+        });
+    </script>
+}

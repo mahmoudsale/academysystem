@@ -1,0 +1,1587 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AcademyEmail" xml:space="preserve">
+    <value>البريد الالكتروني</value>
+  </data>
+  <data name="AcademyEmailIsRequired" xml:space="preserve">
+    <value>البريد الإلكتروني للأكاديمية مطلوب</value>
+  </data>
+  <data name="AcademyName" xml:space="preserve">
+    <value>إسم الأكاديمية</value>
+  </data>
+  <data name="AcademyNameIsRequired" xml:space="preserve">
+    <value>اسم الأكاديمية مطلوب</value>
+  </data>
+  <data name="AcademyPhoneNumber" xml:space="preserve">
+    <value>رقم الجوال</value>
+  </data>
+  <data name="AcademyPhoneNumberIsRequired" xml:space="preserve">
+    <value>رقم الهاتف مطلوب</value>
+  </data>
+  <data name="AcademyYoutubeVideoUrl" xml:space="preserve">
+    <value>رابط الفيديو الخاص بالأكاديمية</value>
+  </data>
+  <data name="AchievmentPercentage" xml:space="preserve">
+    <value>نسبة المحقق</value>
+  </data>
+  <data name="AchievmentPercentageIsRequired" xml:space="preserve">
+    <value>المحقق مطلوب</value>
+  </data>
+  <data name="AchivementRequired" xml:space="preserve">
+    <value>الإنجاز المطلوب</value>
+  </data>
+  <data name="AddDocumentCategoryToUser" xml:space="preserve">
+    <value>مشاركة مجلد</value>
+  </data>
+  <data name="AdditionalAmount" xml:space="preserve">
+    <value>الإضافي</value>
+  </data>
+  <data name="Afwah" xml:space="preserve">
+    <value>الرحمن</value>
+  </data>
+  <data name="AfwahStudents" xml:space="preserve">
+    <value>طلاب أفواه القرّن</value>
+  </data>
+  <data name="AfwahTeachers" xml:space="preserve">
+    <value>معلمون أفواه القراّن</value>
+  </data>
+  <data name="AlarabiyaBaynYadaikInitialNote" xml:space="preserve">
+    <value>العربية بين يديك</value>
+  </data>
+  <data name="AlarabiyaBaynYadaikInitialNoteIsRequired" xml:space="preserve">
+    <value>ملاحظات العربية بين يديك مطلوبة</value>
+  </data>
+  <data name="AllowedExtension" xml:space="preserve">
+    <value>الامتدادات المسموحة {0} فقط</value>
+  </data>
+  <data name="AllowedMinutesBeforeAutomaticSessionCancellation" xml:space="preserve">
+    <value>الدقائق المسموح بها قبل الإلغاء التلقائي للجلسة</value>
+  </data>
+  <data name="AllowedMinutesBeforeCancellation" xml:space="preserve">
+    <value>الدقائق المسموح بها قبل إلغاء الجلسة</value>
+  </data>
+  <data name="AllowedMinutesBeforeEndSessionNotEnded" xml:space="preserve">
+    <value>الدقائق المسموح بها قبل انتهاء الجلسات غير المنتهية</value>
+  </data>
+  <data name="AllowedMinutesBeforeReminder" xml:space="preserve">
+    <value>الدقائق المسموح بها قبل تذكير الجلسة</value>
+  </data>
+  <data name="AllowedMinutesBeforeSessionStart" xml:space="preserve">
+    <value>الدقائق المسموح بها قبل بدء الجلسة</value>
+  </data>
+  <data name="AllowSupervisorToCancelSession" xml:space="preserve">
+    <value>يسمح للمشرف بإلغاء الجلسة</value>
+  </data>
+  <data name="AllowSupervisorToChangeSessionInvoiceType" xml:space="preserve">
+    <value>يسمح للمشرف بتغيير نوع الفاتورة للجلسة</value>
+  </data>
+  <data name="AllowSupervisorToPostPoneSession" xml:space="preserve">
+    <value>يسمح للمشرف بتأجيل</value>
+  </data>
+  <data name="AllowSupervisorToRescheduleSession" xml:space="preserve">
+    <value>يسمح للمشرف بجدولة الجلسة</value>
+  </data>
+  <data name="AllowSupervisorToSendSessionReminder" xml:space="preserve">
+    <value>يسمح للمشرف بإرسال إشعار للطالب</value>
+  </data>
+  <data name="AllowSupervisorToShowPayButtonAtTeacherAccountStatementTotal" xml:space="preserve">
+    <value>يسمح للمشرف بزرار الدفع الخاص بالمعلمون</value>
+  </data>
+  <data name="AllowSupervisorToShowSettlementButtonAtStudentAccountStatementTotal" xml:space="preserve">
+    <value>يسمح للمشرف بزرار التسوية للطلاب</value>
+  </data>
+  <data name="AllowSupervisorToShowStudentAccountStatementDetails" xml:space="preserve">
+    <value>إظهار حساب الطلاب تفصيلي للمشرف</value>
+  </data>
+  <data name="AllowSupervisorToShowStudentAccountStatementTotal" xml:space="preserve">
+    <value>إظهار حساب الطلاب إجمالي للمشرف</value>
+  </data>
+  <data name="AllowSupervisorToShowStudentPayment" xml:space="preserve">
+    <value>إظهار مدفوعات الطلاب للمشرف</value>
+  </data>
+  <data name="AllowSupervisorToShowStudentTotalBalance" xml:space="preserve">
+    <value>إظهار أرصدة الطلاب للمشرف</value>
+  </data>
+  <data name="AllowSupervisorToShowTeacherAccountStatementDetails" xml:space="preserve">
+    <value>إظهار حساب المعلمون تفصيلي للمشرف</value>
+  </data>
+  <data name="AllowSupervisorToShowTeacherAccountStatementTotal" xml:space="preserve">
+    <value>إظهار حساب المعلمون إجمالي للمشرف</value>
+  </data>
+  <data name="AllowSupervisorToShowTeacherPayment" xml:space="preserve">
+    <value>إظهار مدفوعات المعلمون للمشرف</value>
+  </data>
+  <data name="AllowTeacherToPostPoneSession" xml:space="preserve">
+    <value>يسمح للمعلم بتأجيل الجلسة</value>
+  </data>
+  <data name="AllowTeacherToSendSessionReminder" xml:space="preserve">
+    <value>يسمح للمعلم بإرسال إشعار للطالب</value>
+  </data>
+  <data name="Always" xml:space="preserve">
+    <value>متكرر</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>المبلغ</value>
+  </data>
+  <data name="AmountIsRequired" xml:space="preserve">
+    <value>المبلغ مطلوب</value>
+  </data>
+  <data name="AnotherEmail" xml:space="preserve">
+    <value>بريد إلكتروني اّخر</value>
+  </data>
+  <data name="AnotherNote" xml:space="preserve">
+    <value>ملاحظات أخري</value>
+  </data>
+  <data name="AnotherNoteIsRequired" xml:space="preserve">
+    <value>ملاحظات أخري مطلوبة</value>
+  </data>
+  <data name="AnotherpaypalEmail" xml:space="preserve">
+    <value>بريد باي بال اّخر</value>
+  </data>
+  <data name="AnotherpaypalEmailName" xml:space="preserve">
+    <value>إسم الباي بال الاخر</value>
+  </data>
+  <data name="AnotherPhone" xml:space="preserve">
+    <value>جوال اّخر</value>
+  </data>
+  <data name="AnotherRelativePhoneNumber" xml:space="preserve">
+    <value>تليفون اّخر  لأحد الأقارب </value>
+  </data>
+  <data name="AnotherWalletNumber" xml:space="preserve">
+    <value>رقم محفظة بنكية أخري</value>
+  </data>
+  <data name="Answer" xml:space="preserve">
+    <value>إجابة السؤال</value>
+  </data>
+  <data name="AnswerAr" xml:space="preserve">
+    <value>الاجابة بالعربي</value>
+  </data>
+  <data name="AnswerArIsRequired" xml:space="preserve">
+    <value>الاجابة بالعربي مطلوبة</value>
+  </data>
+  <data name="AnswerEng" xml:space="preserve">
+    <value>الاجابة بالانجليزي</value>
+  </data>
+  <data name="AnswerEngIsRequired" xml:space="preserve">
+    <value>لاجابة بالانجليزي مطلوبة</value>
+  </data>
+  <data name="AnswerIsRequired" xml:space="preserve">
+    <value>إجابة السؤال مطلوبة</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>تمت الموافقة</value>
+  </data>
+  <data name="Apr" xml:space="preserve">
+    <value>أبريل</value>
+  </data>
+  <data name="AqidahInitialNote" xml:space="preserve">
+    <value>العقيدة</value>
+  </data>
+  <data name="AqidahInitialNoteIsRequired" xml:space="preserve">
+    <value>ملاحظات العقيدة مطلوبة</value>
+  </data>
+  <data name="Atended" xml:space="preserve">
+    <value>حضر</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>المرفقات</value>
+  </data>
+  <data name="Aug" xml:space="preserve">
+    <value>أغسطس</value>
+  </data>
+  <data name="Balance" xml:space="preserve">
+    <value>الرصيد</value>
+  </data>
+  <data name="BalanceIsRequired" xml:space="preserve">
+    <value>ألرصيد مطلوب</value>
+  </data>
+  <data name="BankAccount1" xml:space="preserve">
+    <value>رقم حساب بنكي 1</value>
+  </data>
+  <data name="BankAccount2" xml:space="preserve">
+    <value>رقم حساب بنكي 2</value>
+  </data>
+  <data name="BankAccount3" xml:space="preserve">
+    <value>رقم حساب بنكي 3</value>
+  </data>
+  <data name="BookIsRequired" xml:space="preserve">
+    <value>الكتاب مطلوب</value>
+  </data>
+  <data name="CalculateCancelledSessionForStudent" xml:space="preserve">
+    <value>الجلسات الملغية من ضمن حساب الطالب</value>
+  </data>
+  <data name="CalculateCancelledSessionForTeacher" xml:space="preserve">
+    <value>الجلسات الملغية من ضمن حساب المعلم</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>التصنيف</value>
+  </data>
+  <data name="CategoryIsRequired" xml:space="preserve">
+    <value>التصنيف مطلوب</value>
+  </data>
+  <data name="CategoryNameArabic" xml:space="preserve">
+    <value>العنوان العربي</value>
+  </data>
+  <data name="CategoryNameArabic1" xml:space="preserve">
+    <value>Arabic Title</value>
+  </data>
+  <data name="CategoryNameArabicIsRequired" xml:space="preserve">
+    <value>العنوان العربي مطلوب</value>
+  </data>
+  <data name="CategoryNameArabicIsRequired1" xml:space="preserve">
+    <value>العنوان بالعربية مطلوب</value>
+  </data>
+  <data name="CategoryNameEnglish" xml:space="preserve">
+    <value>العنون الانجليزي</value>
+  </data>
+  <data name="CategoryNameEnglish1" xml:space="preserve">
+    <value>العنوان بالإنجليزية</value>
+  </data>
+  <data name="CategoryNameEnglishIsRequired" xml:space="preserve">
+    <value>العنوان الانجليزي مطلوب</value>
+  </data>
+  <data name="CategoryNameEnglishIsRequired1" xml:space="preserve">
+    <value>العنوان بالإنجليزية مطلوب</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>المدينة</value>
+  </data>
+  <data name="CityIsRequired" xml:space="preserve">
+    <value>المدينة مطلوبة</value>
+  </data>
+  <data name="Class" xml:space="preserve">
+    <value>التصنيف</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>كود</value>
+  </data>
+  <data name="CodeIsRequired" xml:space="preserve">
+    <value>الكود مطلوب</value>
+  </data>
+  <data name="Create Document Category" xml:space="preserve">
+    <value>إنشاء تصنيف المستند</value>
+  </data>
+  <data name="ConfirmNewPassword" xml:space="preserve">
+    <value>تاكيد كلمة المرو الجديدة</value>
+  </data>
+  <data name="ConfirmNewPassword_Is_Required" xml:space="preserve">
+    <value>تاكيد كلمة المرو الجديدة مطلوبة</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+  </data>
+  <data name="ConfirmPasswordIsRequired" xml:space="preserve">
+    <value>تأكيد كلمة المرور مطلوب</value>
+  </data>
+  <data name="ConfirmPasswordNotMatched" xml:space="preserve">
+    <value>كلمة السر غير متطابقة</value>
+  </data>
+  <data name="ContactUsImage" xml:space="preserve">
+    <value>Contact Us Image</value>
+  </data>
+  <data name="ContactUsImageIsRequired" xml:space="preserve">
+    <value>Contact Us Image Is Required</value>
+  </data>
+  <data name="ContentArabic" xml:space="preserve">
+    <value>المحتوي العربي</value>
+  </data>
+  <data name="ContentArabicIsRequired" xml:space="preserve">
+    <value>المحتوي العربي مطلوب</value>
+  </data>
+  <data name="ContentEnglish" xml:space="preserve">
+    <value>المحتوي الانجليزي</value>
+  </data>
+  <data name="ContentEnglishIsRequired" xml:space="preserve">
+    <value>المحتوي الانجليزي مطلوب</value>
+  </data>
+  <data name="Course" xml:space="preserve">
+    <value>المادة</value>
+  </data>
+  <data name="CourseIsRequired" xml:space="preserve">
+    <value>المادة مطلوبة</value>
+  </data>
+  <data name="CourseName" xml:space="preserve">
+    <value>المادة</value>
+  </data>
+  <data name="CreationNote" xml:space="preserve">
+    <value>ملاحظات عند الإنشاء</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>العملة</value>
+  </data>
+  <data name="CurrencyIsRequired" xml:space="preserve">
+    <value>العملة مطلوبة</value>
+  </data>
+  <data name="CurrentMonthInvoiceAmount" xml:space="preserve">
+    <value>حساب الشهر الحالي</value>
+  </data>
+  <data name="CurrentSessionEvaluation" xml:space="preserve">
+    <value>تقييم الجلسة</value>
+  </data>
+  <data name="CurrentSessionEvaluationIsRequired" xml:space="preserve">
+    <value>تقييم الجلسة مطلوب</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="DateIsRequired" xml:space="preserve">
+    <value>التاريخ مطلوب</value>
+  </data>
+  <data name="Datemustbegreaterthanorequesltoday" xml:space="preserve">
+    <value>التاريخ يجب أن يكون أكبر من أو يساوي تاريخ اليوم</value>
+  </data>
+  <data name="DateStudent" xml:space="preserve">
+    <value>تاريخ الجلسة للطالب</value>
+  </data>
+  <data name="DateStudentIsRequired" xml:space="preserve">
+    <value>تاريخ الجلسة للطالب مطلوب</value>
+  </data>
+  <data name="DayOfWeek" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="DayOfWeekRequired" xml:space="preserve">
+    <value>اليوم مطلوب</value>
+  </data>
+  <data name="Dec" xml:space="preserve">
+    <value>ديسمبر</value>
+  </data>
+  <data name="Deducted" xml:space="preserve">
+    <value>مستقطعة</value>
+  </data>
+  <data name="DefaultCourseImage" xml:space="preserve">
+    <value>Default Course Image</value>
+  </data>
+  <data name="DefaultCourseImageIsRequired" xml:space="preserve">
+    <value>Default Course Image Is Required</value>
+  </data>
+  <data name="DescriptionArabic" xml:space="preserve">
+    <value>الوصف العربي</value>
+  </data>
+  <data name="DescriptionArabicIsRequired" xml:space="preserve">
+    <value>الوصف العربي مطلوب</value>
+  </data>
+  <data name="DescriptionEnglish" xml:space="preserve">
+    <value>الوصف الانجليزي</value>
+  </data>
+  <data name="DescriptionEnglishIsRequired" xml:space="preserve">
+  <value>الوصف الانجليزي مطلوب </value>
+  </data>
+  <data name="DescriptionAr" xml:space="preserve">
+  <value>الوصف العربي</value>
+  </data>
+  <data name="DescriptionArIsRequired" xml:space="preserve">
+  <value>الوصف العربي مطلوب</value>
+  </data>
+  <data name="DescriptionEng" xml:space="preserve">
+  <value>الوصف الانجليزي</value>
+  </data>
+  <data name="DescriptionEngIsRequired" xml:space="preserve">
+  <value>الوصف الانجليزي مطلوب</value>
+  </data>
+  <data name="DescriptionList" xml:space="preserve">
+    <value>المواصفات</value>
+  </data>
+  <data name="TitleAr" xml:space="preserve">
+    <value>العنوان العربي</value>
+  </data>
+  <data name="TitleArIsRequired" xml:space="preserve">
+    <value>العنوان العربي مطلوب</value>
+  </data>
+  <data name="TitleEng" xml:space="preserve">
+    <value>العنوان الانجليزي</value>
+  </data>
+  <data name="TitleEngIsRequired" xml:space="preserve">
+    <value>العنوان الانجليزي مطلوب</value>
+  </data>
+  <data name="FileIsRequired" xml:space="preserve">
+    <value>الملف مطلوب</value>
+  </data>
+  <data name="DescriptionListIsRequired" xml:space="preserve">
+    <value>يجب الاختيار من قائمة الوصف</value>
+  </data>
+  <data name="DisountAmount" xml:space="preserve">
+    <value>الخصم</value>
+  </data>
+  <data name="DuaInitialNote" xml:space="preserve">
+    <value>الدعاء</value>
+  </data>
+  <data name="DuaInitialNoteIsRequired" xml:space="preserve">
+    <value>ملاحظات الدعاء مطلوبة</value>
+  </data>
+  <data name="Due" xml:space="preserve">
+    <value>مستحقة</value>
+  </data>
+  <data name="EducationBaseHeader" xml:space="preserve">
+    <value>Education Base Header</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>البريد الالكتروني</value>
+  </data>
+  <data name="EmailIsRequired" xml:space="preserve">
+    <value>البريد الالكتروني مطلوب</value>
+  </data>
+  <data name="Email_Is_Required" xml:space="preserve">
+    <value>البريد الالكتروني مطلوب</value>
+  </data>
+  <data name="EnableCloudervice" xml:space="preserve">
+    <value>تمكين خدمة السحابة</value>
+  </data>
+  <data name="EnableMegaService" xml:space="preserve">
+    <value>تفعيل رفع الملفات علي ميجا ؟</value>
+  </data>
+  <data name="EndDate" xml:space="preserve">
+    <value>تاريخ نهاية الجلسة</value>
+  </data>
+  <data name="EndHour" xml:space="preserve">
+    <value>ساعة نهاية الجلسة</value>
+  </data>
+  <data name="EndMonthForTeacherToDay" xml:space="preserve">
+    <value>نهاية الشهر للمعلم إلى يوم</value>
+  </data>
+  <data name="EndMonthToDay" xml:space="preserve">
+    <value>يوم نهاية الشهر</value>
+  </data>
+  <data name="EndNote1" xml:space="preserve">
+    <value>التقرير</value>
+  </data>
+  <data name="EndNote2" xml:space="preserve">
+    <value>الجديد</value>
+  </data>
+  <data name="EndNote3" xml:space="preserve">
+    <value>الواجب</value>
+  </data>
+  <data name="EndSessionNotEndedAfterMinues" xml:space="preserve">
+    <value>إنهاء الجلسة تلقائيا بعد (دقيقة)</value>
+  </data>
+  <data name="Excellent" xml:space="preserve">
+    <value>ممتاز</value>
+  </data>
+  <data name="FacebookLink" xml:space="preserve">
+    <value>رابط صفحة الفيسبوك</value>
+  </data>
+  <data name="Family" xml:space="preserve">
+    <value>العائلة</value>
+  </data>
+  <data name="FamilyInvoices" xml:space="preserve">
+    <value>فواتير العائلة</value>
+  </data>
+  <data name="FamilyIsRequired" xml:space="preserve">
+    <value>العائلة مطلوبة</value>
+  </data>
+  <data name="Back To List" xml:space="preserve">
+    <value>العودة إلى القائمة</value>
+  </data>
+  <data name="CreateFamily" xml:space="preserve">
+    <value>إنشاء عائلة</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="FamiliesList" xml:space="preserve">
+    <value>العائلات</value>
+  </data>
+  <data name="Family Information" xml:space="preserve">
+    <value>معلومات العائلة</value>
+  </data>
+  <data name="FamilyProfile" xml:space="preserve">
+    <value>ملف العائلة</value>
+  </data>
+  <data name="Not Added" xml:space="preserve">
+    <value>غير مضاف</value>
+  </data>
+  <data name="Students under this Family" xml:space="preserve">
+    <value>الطلاب تحت هذه العائلة</value>
+  </data>
+  <data name="UpdateFamily" xml:space="preserve">
+    <value>تحديث العائلة</value>
+  </data>
+  <data name="User profile picture" xml:space="preserve">
+    <value>صورة الملف الشخصي للمستخدم</value>
+  </data>
+  <data name="Feb" xml:space="preserve">
+    <value>فبراير</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>المرفقات (.png و .pdf) الحد المسموح به 3 ميجا</value>
+  </data>
+  <data name="FileIsRequired" xml:space="preserve">
+    <value>الملف مطلوب</value>
+  </data>
+  <data name="FinalAmount" xml:space="preserve">
+    <value>المبلغ النهائي</value>
+  </data>
+  <data name="FiqhInitialNote" xml:space="preserve">
+    <value>الفقه</value>
+  </data>
+  <data name="FiqhInitialNoteIsRequired" xml:space="preserve">
+    <value>ملاحظات الفقه مطلوبة</value>
+  </data>
+  <data name="FirstName" xml:space="preserve">
+    <value>الاسم الأول</value>
+  </data>
+  <data name="FirstNameRequired" xml:space="preserve">
+    <value>الاسم الأول مطلوب</value>
+  </data>
+  <data name="FirstQuarter" xml:space="preserve">
+    <value>15 دقيقة</value>
+  </data>
+  <data name="Free" xml:space="preserve">
+    <value>مجانية</value>
+  </data>
+  <data name="Friday" xml:space="preserve">
+    <value>الجمعة</value>
+  </data>
+  <data name="FridayFromTime" xml:space="preserve">
+    <value>من ساعة</value>
+  </data>
+  <data name="FridayToTime" xml:space="preserve">
+    <value>إلي ساعة</value>
+  </data>
+  <data name="FromTime" xml:space="preserve">
+    <value>من الساعة</value>
+  </data>
+  <data name="FromTimeIsRequired" xml:space="preserve">
+    <value>من الساعة مطلوبة</value>
+  </data>
+  <data name="FromTimeStudent" xml:space="preserve">
+    <value>من الساعة (للطالب) </value>
+  </data>
+  <data name="FromTimeStudentIsRequired" xml:space="preserve">
+    <value>من الساعة (للطالب) مطلوبة</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="FullNameIsRequired" xml:space="preserve">
+    <value>الاسم مطلوب</value>
+  </data>
+  <data name="GeneralNote" xml:space="preserve">
+    <value>ملاحظات</value>
+  </data>
+  <data name="GenerateSessionsForNextWeeksCount" xml:space="preserve">
+    <value>إنشاء جلسات لعدد الأسابيع القادمة</value>
+  </data>
+  <data name="Good" xml:space="preserve">
+    <value>جيد</value>
+  </data>
+  <data name="HadithInitialNote" xml:space="preserve">
+    <value>الحديث</value>
+  </data>
+  <data name="HadithInitialNoteIsRequired" xml:space="preserve">
+    <value>ملاحظات الحديث مطلوبة</value>
+  </data>
+  <data name="HeaderArabic" xml:space="preserve">
+    <value>العنوان العربي</value>
+  </data>
+  <data name="HeaderArabicIsRequired" xml:space="preserve">
+    <value>العنوان العربي مطلوب</value>
+  </data>
+  <data name="HeaderEnglish" xml:space="preserve">
+    <value>العنوان الانجليزي</value>
+  </data>
+  <data name="HeaderEnglishIsRequired" xml:space="preserve">
+    <value>العنوان الانجليزي مطلوب</value>
+  </data>
+  <data name="HomeImage" xml:space="preserve">
+    <value>Home Image</value>
+  </data>
+  <data name="HomeImageIsRequired" xml:space="preserve">
+    <value>Home Image Is Required</value>
+  </data>
+  <data name="HomeWork" xml:space="preserve">
+    <value>الواجب</value>
+  </data>
+  <data name="HomeWorkIsRequired" xml:space="preserve">
+    <value>الواجب مطلوب</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>الصورة</value>
+  </data>
+  <data name="ImageWraper" xml:space="preserve">
+    <value>غلاف الصورة</value>
+  </data>
+  <data name="InstagramLink" xml:space="preserve">
+    <value>رابط الانستجرام</value>
+  </data>
+  <data name="InvoiceDetails" xml:space="preserve">
+    <value>تفاصيل الفاتورة</value>
+  </data>
+  <data name="InvoiceType" xml:space="preserve">
+    <value>نوع الفاتورة</value>
+  </data>
+  <data name="InvoiceTypeForTeacher" xml:space="preserve">
+    <value>نوع الفاتورة للمعلم</value>
+  </data>
+  <data name="InvoiceTypeFreeOrPaid" xml:space="preserve">
+    <value>مدفوعة أم مجانية ؟</value>
+  </data>
+  <data name="InvoiceTypeFreeOrPaidIsRequired" xml:space="preserve">
+    <value>أختر مدفوعة أو مجانية</value>
+  </data>
+  <data name="InvoiceTypeIsRequired" xml:space="preserve">
+    <value>نوع الفاتورة مطلوب</value>
+  </data>
+  <data name="IsEmailMessageEnabled" xml:space="preserve">
+    <value>تفعيل رسائل البريد الالكتروني ؟</value>
+  </data>
+  <data name="IsWhatsAppEnabled" xml:space="preserve">
+    <value>تفعيل خدمة الواتساب ؟</value>
+  </data>
+  <data name="IsWinterTime" xml:space="preserve">
+    <value>تفعيل التوقيت الشتوي ؟</value>
+  </data>
+  <data name="Jan" xml:space="preserve">
+    <value>يناير</value>
+  </data>
+  <data name="Jul" xml:space="preserve">
+    <value>يوليو</value>
+  </data>
+  <data name="June" xml:space="preserve">
+    <value>يونيو</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="LanguageIsRequired" xml:space="preserve">
+    <value>اللغة مطلوبة</value>
+  </data>
+  <data name="LastName" xml:space="preserve">
+    <value>الأسم الأخير</value>
+  </data>
+  <data name="LastNameRequired" xml:space="preserve">
+    <value>الأسم الأخير مطلوب</value>
+  </data>
+  <data name="LinkRef" xml:space="preserve">
+    <value>الرابط</value>
+  </data>
+  <data name="LinkRefIsRequired" xml:space="preserve">
+    <value>الرابط مطلوب</value>
+  </data>
+  <data name="LinkRelatedTo" xml:space="preserve">
+    <value>التصنيف</value>
+  </data>
+  <data name="LinkRelatedToIsRequired" xml:space="preserve">
+    <value>التصنيف مطلوب</value>
+  </data>
+  <data name="LogoImage" xml:space="preserve">
+    <value>Logo </value>
+  </data>
+  <data name="LogoImageIsRequired" xml:space="preserve">
+    <value>Logo Is Required</value>
+  </data>
+  <data name="Mar" xml:space="preserve">
+    <value>مارس</value>
+  </data>
+  <data name="Maxlength" xml:space="preserve">
+    <value>الحد المسموح لهذا الحقل {0} حرف</value>
+  </data>
+  <data name="MaxSizeAllowedSize" xml:space="preserve">
+    <value>أقصي حجم مسموح به {0} كيلو بايت</value>
+  </data>
+  <data name="May" xml:space="preserve">
+    <value>مايو</value>
+  </data>
+  <data name="MemorizationInitialNote" xml:space="preserve">
+    <value>الحفظ</value>
+  </data>
+  <data name="MemorizationInitialNoteIsRequired" xml:space="preserve">
+    <value>ملاحظات الحفظ مطلوبة</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>الرسالة</value>
+  </data>
+  <data name="MessageIsRequired" xml:space="preserve">
+    <value>الرسالة مطلوبة</value>
+  </data>
+  <data name="MinutesCategory" xml:space="preserve">
+    <value>التصنيف</value>
+  </data>
+  <data name="MinutesCategoryIsRequired" xml:space="preserve">
+    <value>التصنيف مطلوب</value>
+  </data>
+  <data name="MonDay" xml:space="preserve">
+    <value>الأثنين</value>
+  </data>
+  <data name="MonDayFromTime" xml:space="preserve">
+    <value>من ساعة</value>
+  </data>
+  <data name="MonDayToTime" xml:space="preserve">
+    <value>إلي ساعة</value>
+  </data>
+  <data name="Month" xml:space="preserve">
+    <value>الشهر</value>
+  </data>
+  <data name="MonthIsRequired" xml:space="preserve">
+    <value>Month Is Required</value>
+  </data>
+  <data name="MustBeEmailAderess" xml:space="preserve">
+    <value>يجب أن يكون بريد ألكتروني صحيح</value>
+  </data>
+  <data name="Must_Be_Email_Adress" xml:space="preserve">
+    <value>يجب أن يكون بريد الكتروني</value>
+  </data>
+  <data name="NahwInitialNote" xml:space="preserve">
+    <value>النحو</value>
+  </data>
+  <data name="NahwInitialNoteIsRequired" xml:space="preserve">
+    <value>ملاحظات النحو مطلوبة</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="NameIsRequired" xml:space="preserve">
+    <value>الاسم مطلوب</value>
+  </data>
+  <data name="NewDate" xml:space="preserve">
+    <value>التاريخ الجديد</value>
+  </data>
+  <data name="NewDateIsRequired" xml:space="preserve">
+    <value>التاريخ الجديد مطلوب</value>
+  </data>
+  <data name="NewDayOfWeek" xml:space="preserve">
+    <value>اليوم الجديد</value>
+  </data>
+  <data name="NewDayOfWeekRequired" xml:space="preserve">
+    <value>اليوم الجديد مطلوب</value>
+  </data>
+  <data name="NewMonthInvoiceAmount" xml:space="preserve">
+    <value>المبلغ المطلوب (قابل للتعديل)</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>كلمة المرور الجديدة</value>
+  </data>
+  <data name="NewPassword_Is_Required" xml:space="preserve">
+    <value>كلمة المرور الجديدة مطلوبة</value>
+  </data>
+  <data name="NewTime" xml:space="preserve">
+    <value>الوقت الجديد</value>
+  </data>
+  <data name="NewTimeIsRequired" xml:space="preserve">
+    <value>الوقت الجديد مطلوب</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>ملاحظات</value>
+  </data>
+  <data name="NoteIsRequired" xml:space="preserve">
+    <value>الملاحظات مطلوبة</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>الملاحظات</value>
+  </data>
+  <data name="NoteSent" xml:space="preserve">
+    <value>لم ترسل</value>
+  </data>
+  <data name="Nov" xml:space="preserve">
+    <value>نوفمبر</value>
+  </data>
+  <data name="NumberOfClassPerMonth" xml:space="preserve">
+    <value>عدد الحصص في الشهر</value>
+  </data>
+  <data name="NumberOfClassPerMonthIsRequired" xml:space="preserve">
+    <value>عدد الحصص في الشهر مطلوب</value>
+  </data>
+  <data name="Oct" xml:space="preserve">
+    <value>أكتوبر</value>
+  </data>
+  <data name="OldHomeWork" xml:space="preserve">
+    <value>الواجب القديم</value>
+  </data>
+  <data name="OldHomeWorkEvaluation" xml:space="preserve">
+    <value>تقييم الواجب المنزلي القديم</value>
+  </data>
+  <data name="OldHomeWorkEvaluationIsRequired" xml:space="preserve">
+    <value>تقييم الواجب المنزلي القديم مطلوب</value>
+  </data>
+  <data name="OldHomeWorkIsRequired" xml:space="preserve">
+    <value>الوجب القديم مطلوب</value>
+  </data>
+  <data name="OldSessionCount" xml:space="preserve">
+    <value>الجلسات السابقة</value>
+  </data>
+  <data name="OldSessionEvaluation" xml:space="preserve">
+    <value>تقييم الواجب القديم</value>
+  </data>
+  <data name="OldSessionEvaluationIsRequired" xml:space="preserve">
+    <value>تقييم الواجب القديم مطلوب</value>
+  </data>
+  <data name="OldSessionHoursCount" xml:space="preserve">
+    <value>الساعات السابقة</value>
+  </data>
+  <data name="Old_Password" xml:space="preserve">
+    <value>كلمة المرور القديمة</value>
+  </data>
+  <data name="Old_Password_Is_Required" xml:space="preserve">
+    <value> كلمة المرور القديمة مطلوبة</value>
+  </data>
+  <data name="OneHour" xml:space="preserve">
+    <value>60 دقيقة</value>
+  </data>
+  <data name="OneHourAndFifteenMinutes" xml:space="preserve">
+    <value>75 دقيقة</value>
+  </data>
+  <data name="OneHourAndHalf" xml:space="preserve">
+    <value>90 دقيقة</value>
+  </data>
+  <data name="OneHourAndThreeQuarters" xml:space="preserve">
+    <value>105 دقيقة</value>
+  </data>
+  <data name="OneMonth" xml:space="preserve">
+    <value>لمدة شهر</value>
+  </data>
+  <data name="OneTime" xml:space="preserve">
+    <value>مرة واحدة</value>
+  </data>
+  <data name="OtherInitialNote" xml:space="preserve">
+    <value>أخري</value>
+  </data>
+  <data name="OtherInitialNoteIsRequired" xml:space="preserve">
+    <value>ملاحظات أخري مطلوية</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>مدفوعة</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>كلمةالمرور</value>
+  </data>
+  <data name="PasswordIsRequired" xml:space="preserve">
+    <value>كلمةالمرور مطلوبة</value>
+  </data>
+  <data name="PasswordNotMatched" xml:space="preserve">
+    <value>كلمة السر غير متطابقة</value>
+  </data>
+  <data name="paypalEmail" xml:space="preserve">
+    <value>بريد الباي بال</value>
+  </data>
+  <data name="paypalEmailName" xml:space="preserve">
+    <value>إسم الباي بال</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>في الانتظار</value>
+  </data>
+  <data name="PercentageMustBeFromZeroToHundrad" xml:space="preserve">
+    <value>يجب أن يكون رقم صحيح من 0 إلي 100</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>رقم الجوال</value>
+  </data>
+  <data name="PhoneIsRequired" xml:space="preserve">
+    <value>رقم الجوال مطلوب</value>
+  </data>
+  <data name="PhoneNumberMustStartWith00" xml:space="preserve">
+    <value>رقم الجوال يجب أن يبدأ ب 00</value>
+  </data>
+  <data name="PleaseSelect" xml:space="preserve">
+    <value>يرجي الاختيار</value>
+  </data>
+  <data name="Poor" xml:space="preserve">
+    <value>ضعيف</value>
+  </data>
+  <data name="PostPoned" xml:space="preserve">
+    <value>تأجيل</value>
+  </data>
+  <data name="PreventSessionCancellation" xml:space="preserve">
+    <value>منع إلغاء الجلسات التي تتجاوز مدة</value>
+  </data>
+  <data name="PreventSessionCancellationBeforeMinutes" xml:space="preserve">
+    <value>مدة المسموح بها إلغاء الجلسة</value>
+  </data>
+  <data name="PriceNote" xml:space="preserve">
+    <value>السعر</value>
+  </data>
+  <data name="PriceNoteIsRequired" xml:space="preserve">
+    <value>السعر مطلوب</value>
+  </data>
+  <data name="QaidaBaghdadyahInitialNote" xml:space="preserve">
+    <value>القاعدة البغدادية</value>
+  </data>
+  <data name="QaidaBaghdadyahInitialNoteIsRequired" xml:space="preserve">
+    <value>ملاحظات عقيدة بغدادية مطلوبة</value>
+  </data>
+  <data name="Rate" xml:space="preserve">
+    <value>السعر</value>
+  </data>
+  <data name="RateIsRequired" xml:space="preserve">
+    <value>سعر الصرف مطلوب</value>
+  </data>
+  <data name="RecitationInitialNote" xml:space="preserve">
+    <value>التلاوة</value>
+  </data>
+  <data name="RecitationInitialNoteIsRequired" xml:space="preserve">
+    <value>ملاحظات التلاوة مطلوبة</value>
+  </data>
+  <data name="ReciveWhatsAppMessages" xml:space="preserve">
+    <value>استقبال رسائل واتساب؟</value>
+  </data>
+  <data name="RegisterMessageEmailTempateAr" xml:space="preserve">
+    <value>نموذج الرساله العربي</value>
+  </data>
+  <data name="RegisterMessageEmailTempateEng" xml:space="preserve">
+    <value>نموذج الرساله الانجليزي</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>مرفوض</value>
+  </data>
+  <data name="RelatedAcademy" xml:space="preserve">
+    <value>الأكاديمية</value>
+  </data>
+  <data name="RelativePhoneNumber" xml:space="preserve">
+    <value>تليفون أحد الأقارب</value>
+  </data>
+  <data name="Rememberme" xml:space="preserve">
+    <value>تذكرنبي ؟</value>
+  </data>
+  <data name="ReplyMessageEmailTempateAr" xml:space="preserve">
+    <value>نموذج الرساله العربي</value>
+  </data>
+  <data name="ReplyMessageEmailTempateEng" xml:space="preserve">
+    <value>نموذج الرساله الانجليزي</value>
+  </data>
+  <data name="RequiredAmount" xml:space="preserve">
+    <value>المبلغ المطلوب</value>
+  </data>
+  <data name="RevisionInitialNote" xml:space="preserve">
+    <value>المراجعة</value>
+  </data>
+  <data name="RevisionInitialNoteIsRequired" xml:space="preserve">
+    <value>ملاحظات المراجعة مطلوبة</value>
+  </data>
+  <data name="RoleName" xml:space="preserve">
+    <value>اسم المجموعة</value>
+  </data>
+  <data name="RoleNameIsRequired" xml:space="preserve">
+    <value>الاسم مطلوب</value>
+  </data>
+  <data name="SarfInitialNote" xml:space="preserve">
+    <value>الصرف</value>
+  </data>
+  <data name="SarfInitialNoteIsRequired" xml:space="preserve">
+    <value>ملاحظات الصرف مكلوبة</value>
+  </data>
+  <data name="SaturDay" xml:space="preserve">
+    <value>السبت</value>
+  </data>
+  <data name="SaturDayFromTime" xml:space="preserve">
+    <value>من ساعة</value>
+  </data>
+  <data name="SaturDayToTime" xml:space="preserve">
+    <value>إلي ساعة</value>
+  </data>
+  <data name="Scheduled" xml:space="preserve">
+    <value>مجدول</value>
+  </data>
+  <data name="ScheduleType" xml:space="preserve">
+    <value>نوع الجدول</value>
+  </data>
+  <data name="ScheduleTypeIsRequired" xml:space="preserve">
+    <value>نوع الجدول مطلوب</value>
+  </data>
+  <data name="SecondEmail" xml:space="preserve">
+    <value>البريد الإلكتروني الثاني</value>
+  </data>
+  <data name="SecondpaypalEmail" xml:space="preserve">
+    <value>بريد باي بال آخر</value>
+  </data>
+  <data name="SecondpaypalEmailName" xml:space="preserve">
+    <value>اسم بريد باي بال آخر</value>
+  </data>
+  <data name="SecondPhone" xml:space="preserve">
+    <value>الهاتف الثاني</value>
+  </data>
+  <data name="SecondQuarter" xml:space="preserve">
+    <value>30 دقيقة</value>
+  </data>
+  <data name="SecondWalletNumber" xml:space="preserve">
+    <value>رقم محفظة آخر</value>
+  </data>
+  <data name="SelectBook" xml:space="preserve">
+    <value>أختر الكتاب</value>
+  </data>
+  <data name="SelectFile" xml:space="preserve">
+    <value>المرفقات (مسموح صور PNG و ملفات PDF) الحجم المسموه 5 ميجا</value>
+  </data>
+  <data name="SelectFileIsRequired" xml:space="preserve">
+    <value>الصورة مطلوبة</value>
+  </data>
+  <data name="SenderEmailAddress" xml:space="preserve">
+    <value>عنوان البريد الإلكتروني للمرسل</value>
+  </data>
+  <data name="SenderEmailPassword" xml:space="preserve">
+    <value>كلمة مرور البريد الإلكتروني للمرسل</value>
+  </data>
+  <data name="SenderEmailSmtpServer" xml:space="preserve">
+    <value>خادم SMTP للبريد الإلكتروني</value>
+  </data>
+  <data name="SenderPhoneNumberUsedatWhatsApp" xml:space="preserve">
+    <value>رقم الواتساب المرسل</value>
+  </data>
+  <data name="SendNotification" xml:space="preserve">
+    <value>إرسال إشعار ؟</value>
+  </data>
+  <data name="SendSessionReminderBeforeSessionStartTimeInMinutes" xml:space="preserve">
+    <value>إرسال اشعار التذكير قبل </value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>أرسلت</value>
+  </data>
+  <data name="Sep" xml:space="preserve">
+    <value>سبتمبر</value>
+  </data>
+  <data name="SessionAttendenceStatus" xml:space="preserve">
+    <value>حالة الحضور</value>
+  </data>
+  <data name="SessionAttendenceStatusIsRequired" xml:space="preserve">
+    <value>حالة الحضور مطلوبة</value>
+  </data>
+  <data name="SessionCancellationAutomatic" xml:space="preserve">
+    <value>إلغاء الجلسات التي لم تبدأ تلقائيا</value>
+  </data>
+  <data name="SessionCancellationAutomaticAfterMinutes" xml:space="preserve">
+    <value>المدة المسموحة لإلغاء الجلسة</value>
+  </data>
+  <data name="SessionCount" xml:space="preserve">
+    <value>عدد الجلسات</value>
+  </data>
+  <data name="SessionCountIsRequired" xml:space="preserve">
+    <value>عدد الجلسات في الاسبوع مطلوب</value>
+  </data>
+  <data name="SessionDurationForStudent" xml:space="preserve">
+    <value>مدة الجلسه للطالب</value>
+  </data>
+  <data name="SessionDurationForStudentIsRequired" xml:space="preserve">
+    <value>المدة مطلوبة</value>
+  </data>
+  <data name="SessionDurationForTeacher" xml:space="preserve">
+    <value>مدة الجلسه للمعلم</value>
+  </data>
+  <data name="SessionDurationForTeacherIsRequired" xml:space="preserve">
+    <value>المدة مطلوبة</value>
+  </data>
+  <data name="SessionMinutes" xml:space="preserve">
+    <value>مدة الجلسة</value>
+  </data>
+  <data name="SessionMinutesIsRequired" xml:space="preserve">
+    <value>مدة الجلسة مطلوبة</value>
+  </data>
+  <data name="SessionOutSideAvaialblePeriod" xml:space="preserve">
+    <value>المدة المسموح بها بدأ الجلسة قبل (دقيقة)</value>
+  </data>
+  <data name="SessionPeriod" xml:space="preserve">
+    <value>مدة الجلسة</value>
+  </data>
+  <data name="SessionPeriodIsRequired" xml:space="preserve">
+    <value>مدة الجلسة مطلوبة</value>
+  </data>
+  <data name="SessionPolicyAr" xml:space="preserve">
+    <value>سياسات الحصص بالعربي</value>
+  </data>
+  <data name="SessionPolicyArForTeacher" xml:space="preserve">
+    <value>سياسة الجلسة للمعلم (عربي)</value>
+  </data>
+  <data name="SessionPolicyEng" xml:space="preserve">
+    <value>سياسات الحصص بالانجليزي</value>
+  </data>
+  <data name="SessionPolicyEngForTeacher" xml:space="preserve">
+    <value>سياسة الجلسة للمعلم (إنجليزي)</value>
+  </data>
+  <data name="SessionPolicyForStudentAr" xml:space="preserve">
+    <value>سياسة الجلسة للطالب (عربي)</value>
+  </data>
+  <data name="SessionPolicyStudentEng" xml:space="preserve">
+    <value>سياسة الجلسة للطالب (إنجليزي)</value>
+  </data>
+  <data name="ShareFolder" xml:space="preserve">
+    <value>مشاركة مجلد</value>
+  </data>
+  <data name="Shorouq" xml:space="preserve">
+    <value>الرحمن</value>
+  </data>
+  <data name="ShorouqStudents" xml:space="preserve">
+    <value>طلاب الشروق</value>
+  </data>
+  <data name="ShorouqTeachers" xml:space="preserve">
+    <value>معلمون الشروق</value>
+  </data>
+  <data name="ShowOnlyFreeTeacherWhenCreatingNewSession" xml:space="preserve">
+    <value>إظهار فقط المعلمون المتاحون عند إضافة جدول ؟</value>
+  </data>
+  <data name="SirahInitialNote" xml:space="preserve">
+    <value>السيرة</value>
+  </data>
+  <data name="SirahInitialNoteIsRequired" xml:space="preserve">
+    <value>ملاحظات السيرة مطلوية</value>
+  </data>
+  <data name="SmtpPortNumber" xml:space="preserve">
+    <value>رقم منفذ SMTP</value>
+  </data>
+  <data name="StartDate" xml:space="preserve">
+    <value>تاريخ بداية الجلسة</value>
+  </data>
+  <data name="StartHour" xml:space="preserve">
+    <value>ساعة بداية الجلسة</value>
+  </data>
+  <data name="StartMonthForTeacherFromDay" xml:space="preserve">
+    <value>بداية الشهر للمعلم من يوم</value>
+  </data>
+  <data name="StartMonthFromDay" xml:space="preserve">
+    <value>يوم بداية الشهر</value>
+  </data>
+  <data name="StartNote" xml:space="preserve">
+    <value>ملاحظة بدء الجلسة</value>
+  </data>
+  <data name="StartSessionNote" xml:space="preserve">
+    <value>ملاحظات البدأ</value>
+  </data>
+  <data name="StartSessionNoteIsRequired" xml:space="preserve">
+    <value>ملاحظات البدأ مطلوبة</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>حالة الجلسة</value>
+  </data>
+  <data name="StatusIsRequired" xml:space="preserve">
+    <value>الحالة مطلوبة</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>الطالب</value>
+  </data>
+  <data name="StudentAbsented" xml:space="preserve">
+    <value>غياب الطالب</value>
+  </data>
+  <data name="StudentApplogized" xml:space="preserve">
+    <value>الطالب أعتذر</value>
+  </data>
+  <data name="StudentEmail" xml:space="preserve">
+    <value>بريد الطالب</value>
+  </data>
+  <data name="StudentFullName" xml:space="preserve">
+    <value>الطالب</value>
+  </data>
+  <data name="StudentHourAmount" xml:space="preserve">
+    <value>سعر الساعة</value>
+  </data>
+  <data name="StudentHourAmountIsRequired" xml:space="preserve">
+    <value>سعر الساعة مطلوب</value>
+  </data>
+  <data name="StudentId" xml:space="preserve">
+    <value>الطالب</value>
+  </data>
+  <data name="StudentIdIsRequired" xml:space="preserve">
+    <value>الطالب مطلوب</value>
+  </data>
+  <data name="StudentIsRequired" xml:space="preserve">
+    <value>الطالب مطلوب</value>
+  </data>
+  <data name="StudentName" xml:space="preserve">
+    <value>الطالب</value>
+  </data>
+  <data name="StudentNameIsRequired" xml:space="preserve">
+    <value>الطالب مطلوب</value>
+  </data>
+  <data name="StudentNote" xml:space="preserve">
+    <value>ملاحظات التقرير</value>
+  </data>
+  <data name="StudentNoteAfterTeacherFillReport" xml:space="preserve">
+    <value>ملاحظات علي التقرير</value>
+  </data>
+  <data name="StudentPhone" xml:space="preserve">
+    <value>جوال الطالب</value>
+  </data>
+  <data name="StudentReply" xml:space="preserve">
+    <value>الرد/الملاحظة</value>
+  </data>
+  <data name="StudentUrl" xml:space="preserve">
+    <value>الرابط</value>
+  </data>
+  <data name="Subject" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="SubjectIsRequired" xml:space="preserve">
+    <value>العنوان مطلوب</value>
+  </data>
+  <data name="SubjectRegisterEmailTemplateAr" xml:space="preserve">
+    <value>عنوان الرسالة بالعربية</value>
+  </data>
+  <data name="SubjectRegisterEmailTemplateEng" xml:space="preserve">
+    <value>عنوان الرسالة بالانجليزية</value>
+  </data>
+  <data name="SubjectReplyEmailTemplateAr" xml:space="preserve">
+    <value>عنوان الرسالة بالعربية</value>
+  </data>
+  <data name="SubjectReplyEmailTemplateEng" xml:space="preserve">
+    <value>عنوان الرسالة بالانجليزية</value>
+  </data>
+  <data name="Subledger" xml:space="preserve">
+    <value>المستفيد</value>
+  </data>
+  <data name="SubledgerIsRequired" xml:space="preserve">
+    <value>Subledger Is Required</value>
+  </data>
+  <data name="SubledgerName" xml:space="preserve">
+    <value>الطالب</value>
+  </data>
+  <data name="SubledgerType" xml:space="preserve">
+    <value>Subledger Type</value>
+  </data>
+  <data name="SubledgerTypeIsRequired" xml:space="preserve">
+    <value>Subledger Type Is Required</value>
+  </data>
+  <data name="SunDay" xml:space="preserve">
+    <value>الأحد</value>
+  </data>
+  <data name="SunDayFromTime" xml:space="preserve">
+    <value>من ساعة</value>
+  </data>
+  <data name="SunDayToTime" xml:space="preserve">
+    <value>إلي ساعة</value>
+  </data>
+  <data name="TafseerInitialNote" xml:space="preserve">
+    <value>التفسير</value>
+  </data>
+  <data name="TafseerInitialNoteIsRequired" xml:space="preserve">
+    <value>ملاحظات التفسير مطلوبة</value>
+  </data>
+  <data name="TajweedRulesInitialNote" xml:space="preserve">
+    <value>التجويد</value>
+  </data>
+  <data name="TajweedRulesInitialNoteIsRequired" xml:space="preserve">
+    <value>ملاحظات التجويد مطلوبة</value>
+  </data>
+  <data name="Teacher" xml:space="preserve">
+    <value>المدرس</value>
+  </data>
+  <data name="TeacherAbsented" xml:space="preserve">
+    <value>غياب المعلم</value>
+  </data>
+  <data name="TeacherApplogized" xml:space="preserve">
+    <value>المدرس اعتذر</value>
+  </data>
+  <data name="TeacherHourAmount" xml:space="preserve">
+    <value>سعر الساعة</value>
+  </data>
+  <data name="TeacherHourAmountIsRequired" xml:space="preserve">
+    <value>سعر الساعة مطلوب</value>
+  </data>
+  <data name="TeacherIsRequired" xml:space="preserve">
+    <value>المدرس مطلوب</value>
+  </data>
+  <data name="TeacherName" xml:space="preserve">
+    <value>المدرس</value>
+  </data>
+  <data name="TeacherNameIsRequired" xml:space="preserve">
+    <value>اسم المعلم مطلوب</value>
+  </data>
+  <data name="TeascherDescription" xml:space="preserve">
+    <value>تعريف مختصر</value>
+  </data>
+  <data name="TeascherUrl" xml:space="preserve">
+    <value>رابط فيديو تعريفي</value>
+  </data>
+  <data name="Temetmonialtext" xml:space="preserve">
+    <value>رأي الطالب</value>
+  </data>
+  <data name="TemetmonialtextIsRequired" xml:space="preserve">
+    <value>رأي الطالب مطلوب</value>
+  </data>
+  <data name="TestmonialImage" xml:space="preserve">
+    <value>Testmonial Image</value>
+  </data>
+  <data name="TestmonialImageIsRequired" xml:space="preserve">
+    <value>Testmonial Image Is Required</value>
+  </data>
+  <data name="ThirdEmail" xml:space="preserve">
+    <value>البريد الثالث</value>
+  </data>
+  <data name="ThirdQuarter" xml:space="preserve">
+    <value>45 دقيقة</value>
+  </data>
+  <data name="ThreeHours" xml:space="preserve">
+    <value>180 دقيقة</value>
+  </data>
+  <data name="Thursday" xml:space="preserve">
+    <value>الخميس</value>
+  </data>
+  <data name="ThursdayFromTime" xml:space="preserve">
+    <value>من ساعة</value>
+  </data>
+  <data name="ThursdayToTime" xml:space="preserve">
+    <value>إلي ساعة</value>
+  </data>
+  <data name="TimemZone" xml:space="preserve">
+    <value>المنطقة الزمنية</value>
+  </data>
+  <data name="TimeZone" xml:space="preserve">
+    <value>المنطقة الزمنية</value>
+  </data>
+  <data name="TimeZoneIsRequired" xml:space="preserve">
+    <value>المنطقة الزمنية مطلوبة</value>
+  </data>
+  <data name="TitleAr" xml:space="preserve">
+    <value>العنوان العربي</value>
+  </data>
+  <data name="TitleArabic" xml:space="preserve">
+    <value>العنوان العربي</value>
+  </data>
+  <data name="TitleArabicIsRequired" xml:space="preserve">
+    <value>العنوان العربي مطلوب</value>
+  </data>
+  <data name="TitleArIsRequired" xml:space="preserve">
+    <value> العنوان العربي مطلوب</value>
+  </data>
+  <data name="TitleEng" xml:space="preserve">
+    <value>العنوان الانجليزي</value>
+  </data>
+  <data name="TitleEngIsRequired" xml:space="preserve">
+    <value>العنوان الانجليزي مطلوب</value>
+  </data>
+  <data name="TitleEnglish" xml:space="preserve">
+    <value>العنوان الانجليزي</value>
+  </data>
+  <data name="TitleEnglishIsRequired" xml:space="preserve">
+    <value>العنوان الانجليزي مطلوب</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>إلي</value>
+  </data>
+  <data name="ToTime" xml:space="preserve">
+    <value>إلي الساعة</value>
+  </data>
+  <data name="ToTimeIsRequired" xml:space="preserve">
+    <value>إلي الساعة مطلوبة</value>
+  </data>
+  <data name="ToTimeStudent" xml:space="preserve">
+    <value>إلي الساعة (للطالب) </value>
+  </data>
+  <data name="ToTimeStudentIsRequired" xml:space="preserve">
+    <value>إلي الساعة (للطالب) مطلوبة</value>
+  </data>
+  <data name="Tuesday" xml:space="preserve">
+    <value>الثلاثاء</value>
+  </data>
+  <data name="TuesDayFromTime" xml:space="preserve">
+    <value>من ساعة</value>
+  </data>
+  <data name="TuesDayToTime" xml:space="preserve">
+    <value>إلي ساعة</value>
+  </data>
+  <data name="TwoHours" xml:space="preserve">
+    <value>120 دقيقة</value>
+  </data>
+  <data name="TwoHoursAndFifteenMinutes" xml:space="preserve">
+    <value>135 دقيقة</value>
+  </data>
+  <data name="TwoHoursAndHalf" xml:space="preserve">
+    <value>150 دقيقة</value>
+  </data>
+  <data name="TwoHoursAndThreeQuarters" xml:space="preserve">
+    <value>165 دقيقة</value>
+  </data>
+  <data name="UnPaidAmount" xml:space="preserve">
+    <value>حساب قديم</value>
+  </data>
+  <data name="UserType" xml:space="preserve">
+    <value>نوع المستخدم</value>
+  </data>
+  <data name="UserTypeId" xml:space="preserve">
+    <value>الطالب / المدرس مطلوب</value>
+  </data>
+  <data name="UserTypeIdIsRequired" xml:space="preserve">
+    <value>الطالب / المدرس</value>
+  </data>
+  <data name="UserTypeIsRequired" xml:space="preserve">
+    <value>نوع المستخدم مطلوب</value>
+  </data>
+  <data name="VeryGood" xml:space="preserve">
+    <value>جيد جدا</value>
+  </data>
+  <data name="VisitorName" xml:space="preserve">
+    <value>اسم الزائر</value>
+  </data>
+  <data name="VisitorNameIsRequired" xml:space="preserve">
+    <value>من فضلك أدخل أسمك ليت التواصل معك</value>
+  </data>
+  <data name="WalletNumber" xml:space="preserve">
+    <value>رقم المحفظة البنكية</value>
+  </data>
+  <data name="WebSiteHomeContent" xml:space="preserve">
+    <value>المحتوي الرئيسي</value>
+  </data>
+  <data name="WebsiteLink" xml:space="preserve">
+    <value>الموقع</value>
+  </data>
+  <data name="WebSiteWelcomeParagraph" xml:space="preserve">
+    <value>النص الترحيبي</value>
+  </data>
+  <data name="Wednesday" xml:space="preserve">
+    <value>الأربعاء</value>
+  </data>
+  <data name="WednesdayFromTime" xml:space="preserve">
+    <value>من ساعة</value>
+  </data>
+  <data name="WednesdayToTime" xml:space="preserve">
+    <value>إلي ساعة</value>
+  </data>
+  <data name="WelcomHomeImage" xml:space="preserve">
+    <value>Welcom Image</value>
+  </data>
+  <data name="WelcomHomeImageIsRequired" xml:space="preserve">
+    <value>Welcom Image Is Required</value>
+  </data>
+  <data name="WhatsAppLink" xml:space="preserve">
+    <value>رابط الواتساب</value>
+  </data>
+  <data name="WhatsAppSenderPhoneNumber" xml:space="preserve">
+    <value>رقم هاتف مرسل واتساب</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>السنة</value>
+  </data>
+  <data name="Year2023" xml:space="preserve">
+    <value>2023</value>
+  </data>
+  <data name="Year2024" xml:space="preserve">
+    <value>2024</value>
+  </data>
+  <data name="Year2025" xml:space="preserve">
+    <value>2025</value>
+  </data>
+  <data name="Year2026" xml:space="preserve">
+    <value>2026</value>
+  </data>
+  <data name="YearIsRequired" xml:space="preserve">
+    <value>السنة مطلوبة</value>
+  </data>
+  <data name="YouTubeLink" xml:space="preserve">
+    <value>رابط قناة اليوتيوب</value>
+  </data>
+  <data name="ZoomEmail" xml:space="preserve">
+    <value>بريد زوم</value>
+  </data>
+  <data name="ZoomLink" xml:space="preserve">
+    <value>رابط الزوم</value>
+  </data>
+  <data name="ZoomLinkIsRequired" xml:space="preserve">
+    <value>رابط الزوم مطلوب</value>
+  </data>
+  <data name="ZoomPassword" xml:space="preserve">
+    <value>كلمة مرور زوم</value>
+  </data>
+</root>

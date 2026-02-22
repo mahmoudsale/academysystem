@@ -1,0 +1,24 @@
+﻿@model Academy.Model.Dto.Session.SessionRescheduleDto
+
+
+<form id="rescheduleForm" asp-action="RescheduleSession" asp-controller="Session">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="NewDate"></label>
+        <input type="date" class="form-control" asp-for="NewDate" />
+        <span asp-validation-for="NewDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="NewTime"></label>
+        <input type="time" class="form-control" asp-for="NewTime" />
+        <span asp-validation-for="NewTime" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="CreationNote"></label>
+        <textarea class="form-control" asp-for="CreationNote" rows="3"></textarea>
+    </div>
+
+</form>

@@ -1,0 +1,44 @@
+﻿@using Academy.Model.Dto.Calender
+@model List<CalenderDayTimeDto>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>@myLocalizer.GetLocalizedString("Day") </th>
+                <th>@myLocalizer.GetLocalizedString("FromTime")</th>
+                <th>@myLocalizer.GetLocalizedString("ToTime")</th>
+                <th>@myLocalizer.GetLocalizedString("Duration(hours)")</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Day</td>
+                    <td>@item.FromTime</td>
+                    <td>@item.ToTime</td>
+                    <td>
+                        @{
+                            if (TimeSpan.TryParse(item.FromTime, out var from) && TimeSpan.TryParse(item.ToTime, out var to))
+                            {
+                                var duration = to - from;
+                                if (duration.TotalMinutes < 0)
+                                {
+                                    // Handle overnight wrap (e.g., 23:00 -> 01:00)
+                                    duration += TimeSpan.FromDays(1);
+                                }
+                                @duration.TotalHours.ToString("0.##")
+                            }
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No timetable data available.</p>
+}

@@ -1,0 +1,37 @@
+@model List<Academy.Model.Dto.User.UserResponseDto>
+
+@{
+    var users = Model ?? new List<Academy.Model.Dto.User.UserResponseDto>();
+}
+
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="chatDropdown" role="button" data-toggle="dropdown"
+        aria-expanded="false">
+        <i class="fas fa-comments"></i>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="chatDropdown">
+        @if (users.Any())
+        {
+            @foreach (var user in users)
+            {
+                <li>
+                    <a class="dropdown-item chat-user-select" href="#" data-user-id="@user.Id" data-user-name="@user.FullName">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2"
+                                style="width: 40px; height: 40px; font-size: 18px;">
+                                @user.FullName.Substring(0, 1).ToUpper()
+                            </div>
+                            <div>
+                                <strong>@user.FullName</strong>
+                            </div>
+                        </div>
+                    </a>
+                </li>
+            }
+        }
+        else
+        {
+            <li><a class="dropdown-item" href="#">No users available</a></li>
+        }
+    </ul>
+</li>

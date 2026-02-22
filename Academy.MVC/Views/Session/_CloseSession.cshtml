@@ -1,0 +1,33 @@
+﻿@model Academy.Model.Dto.Session.SessionCloseDto
+
+<div class="p-1">
+    <form id="closeSessionForm" method="post" asp-action="CloseSession" asp-controller="Session">
+        <input type="hidden" asp-for="Id" />
+        <!-- Attendance Status -->
+        <div class="form-group col-md-12">
+            <label asp-for="SessionAttendenceStatus" class="font-weight-bold"></label>
+            <select asp-for="SessionAttendenceStatus" class="form-control" asp-items="Model.AttendenceStatusList">
+                <option value="">@myLocalizer.GetLocalizedString("Please Select")</option>
+            </select>
+            <span asp-validation-for="SessionAttendenceStatus" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-12">
+            <label asp-for="HomeWork" class="fw-bold"></label>
+            <textarea asp-for="HomeWork"
+                      class="form-control"
+                      id="StartNote"
+                      rows="2" ></textarea>
+            <span asp-validation-for="HomeWork" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-12">
+            <div class="form-check">
+                <input asp-for="SendNotification" class="form-check-input" type="checkbox" id="SendNotification" />
+                <label asp-for="SendNotification" class="form-check-label fw-bold">
+                    @myLocalizer.GetLocalizedString("Send Notification")
+                </label>
+                <span asp-validation-for="SendNotification" class="text-danger"></span>
+            </div>
+        </div>
+
+    </form>
+</div>

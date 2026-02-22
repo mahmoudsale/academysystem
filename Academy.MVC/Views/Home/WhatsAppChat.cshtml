@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "WhatsApp Chat";
+}
+
+<link href="~/css/WhatsAppChat.css" rel="stylesheet" />
+
+<div class="whatsapp-container">
+    <!-- Conversations Sidebar -->
+    <div class="conversations-sidebar">
+        <div class="sidebar-header">
+            <h5>WhatsApp Conversations</h5>
+            <button id="refreshConversations" class="btn btn-sm btn-outline-primary">Refresh</button>
+        </div>
+        <div id="conversationsList" class="conversations-list">
+            <!-- Conversations will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Chat Area -->
+    <div class="chat-area">
+        <div id="chatHeader" class="chat-header" style="display: none;">
+            <div class="contact-info">
+                <h6 id="contactName">Select a conversation</h6>
+                <small id="contactPhone"></small>
+            </div>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+            <div class="no-conversation">
+                <p>Select a conversation to start chatting</p>
+            </div>
+        </div>
+
+        <div id="messageInputArea" class="message-input-area" style="display: none;">
+            <div class="input-group">
+                <input type="text" id="messageInput" class="form-control" placeholder="Type a message..." />
+                <button id="sendMessageBtn" class="btn btn-success">Send</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/WhatsAppChat.js"></script>
+}

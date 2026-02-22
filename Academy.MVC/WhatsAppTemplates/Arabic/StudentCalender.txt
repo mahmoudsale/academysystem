@@ -1,0 +1,15 @@
+﻿مرحباً {StudentName}،
+
+تم إنشاء جدولك بنجاح في {AcademyName}.
+
+📄 تفاصيل الجدول: 
+- اسم المعلم: {TeacherName}
+- الدورة: {CourseName}
+- تاريخ الإنشاء: {Date} 
+- ملاحظة الإنشاء: {CreationNote}
+
+📅 الجدول الأسبوعي:
+{WeeklySchedule}
+
+مع خالص التحية،  
+فريق {AcademyName}

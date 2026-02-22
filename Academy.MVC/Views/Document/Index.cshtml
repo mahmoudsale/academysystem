@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = myLocalizer.GetLocalizedString("Documents");
+}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <div>
+            <a asp-controller="Document" asp-action="Create" class="btn btn-sm btn-success me-2">
+                <i class="fas fa-plus"></i> @myLocalizer.GetLocalizedString("NewDocument")
+            </a>
+        </div>
+    </div>
+    <!-- /.card-header -->
+
+    <div class="card-body">
+        <table id="documentTable" class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>@myLocalizer.GetLocalizedString("TitleArabic")</th>
+                    <th>@myLocalizer.GetLocalizedString("TitleEnglish")</th>
+                    <th>@myLocalizer.GetLocalizedString("DescriptionArabic")</th>
+                    <th>@myLocalizer.GetLocalizedString("DescriptionEnglish")</th>
+                    <th>@myLocalizer.GetLocalizedString("Category")</th>
+                    <th>@myLocalizer.GetLocalizedString("Actions")</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+    <!-- /.card-body -->
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal fade" id="confirmActionModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmActionTitle">Confirm Action</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body" id="confirmActionBody">
+                Are you sure you want to perform this action?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="confirmActionBtn">Yes</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/assets/src/document/index.js"></script>
+}

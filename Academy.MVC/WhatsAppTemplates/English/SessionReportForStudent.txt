@@ -1,0 +1,17 @@
+﻿Hello {StudentName},
+
+Here is your session report at {AcademyName}:
+
+📚 Course: {CourseName}  
+👨‍🏫 Teacher: {TeacherName}  
+👤 Student: {StudentName}  
+📅 Date: {SessionDate}  
+⏰ Time: {SessionTime}  
+✅ Attendance Status: {AttendenceStatus}  
+📝 Notes / Homework: {HomeWork}
+
+Attachments:  
+{AttachmentsList}
+
+Best regards,  
+The {AcademyName} Team

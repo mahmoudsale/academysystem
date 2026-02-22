@@ -1,0 +1,47 @@
+@model Academy.MVC.Models.WhatsAppMessagesDropdownViewModel
+
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="whatsappMessagesDropdown" role="button" data-toggle="dropdown"
+        aria-expanded="false">
+        <i class="fab fa-whatsapp"></i>
+        @if (Model.UnreadMessagesCount > 0)
+        {
+            <span class="badge bg-success">@Model.UnreadMessagesCount</span>
+        }
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="whatsappMessagesDropdown" id="whatsappMessagesDropdownMenu">
+        @if (Model.Conversations.Any())
+        {
+            @foreach (var conv in Model.Conversations)
+            {
+                <li>
+                    <a class="dropdown-item whatsapp-conversation-item" href="#" data-conversation-id="@conv.ConversationId"
+                        data-phone="@conv.PhoneNumber">
+                        <div class="d-flex align-items-center">
+                            <div class="me-2">
+                                <i class="fab fa-whatsapp text-success"></i>
+                            </div>
+                            <div>
+                                <strong>@conv.ContactName</strong><br>
+                                <small>@conv.LastMessage</small><br>
+                                <small class="text-muted">@conv.LastMessageDate.ToString("g")</small>
+                            </div>
+                            @if (conv.UnreadCount > 0)
+                            {
+                                <span class="badge bg-success ms-auto">@conv.UnreadCount</span>
+                            }
+                        </div>
+                    </a>
+                </li>
+            }
+        }
+        else
+        {
+            <li><a class="dropdown-item" href="#">No WhatsApp conversations</a></li>
+        }
+        <li>
+            <hr class="dropdown-divider">
+        </li>
+        <li><a class="dropdown-item" asp-action="WhatsAppChat" asp-controller="Home">Open WhatsApp Chat</a></li>
+    </ul>
+</li>

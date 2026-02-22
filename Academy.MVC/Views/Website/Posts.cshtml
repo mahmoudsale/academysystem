@@ -1,0 +1,176 @@
+@{
+    Layout = "~/Views/Shared/WebsiteLayout/_WebsiteLayout.cshtml";
+    ViewData["Title"] = myLocalizer.GetLocalizedString("Posts");
+    var isRtl = ViewBag.IsRtl ?? false;
+    // Safely get categories from ViewBag, fallback to empty list
+    var categories = ViewBag.Categories as List<Academy.Model.Dto.Post.PostCategory> ?? new List<Academy.Model.Dto.Post.PostCategory>();
+      
+
+}
+
+@model List<Academy.Model.Dto.Post.PostResponseDto>
+
+<section class="posts">
+    <div class="container">
+        <div class="row">
+
+            <!-- Sidebar -->
+            <div class="col-lg-3 order-2 order-lg-1">
+                <div class="sidebar">
+
+                    <ul class="list-group">
+                        @{
+                            // Select category list based on RTL
+                            
+
+                            var currentPage = ViewBag.CurrentPage ?? 1;
+                            var searchTerm = ViewBag.SearchTerm ?? "";
+                            var selectedCategoryId = ViewBag.Category ; // optional, to highlight selected
+                        }
+
+                        <li class="list-group-item">
+                            <a asp-action="Posts"
+                               asp-controller="Website"
+                               asp-route-page="@currentPage" 
+                               asp-route-search="@searchTerm">
+                                @myLocalizer.GetLocalizedString("All")
+                            </a>
+                        </li>
+
+                        @foreach (var category in categories)
+                        {
+                            var categoryName = isRtl ? category.NameAr : category.NameEng;
+                            var isActive = category.Id == selectedCategoryId ? "active" : "";
+
+                            <li class="list-group-item @isActive">
+                                <a asp-action="Posts"
+                                   asp-controller="Website"
+                                   asp-route-page="@currentPage"
+                                   asp-route-category="@category.Id"
+                                   asp-route-search="@searchTerm">
+                                    @categoryName
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+
+                </div>
+            </div>
+
+            <!-- Main content -->
+            <div class="col-lg-9 order-1 order-lg-2">
+                <h1 class="mb-3">@myLocalizer.GetLocalizedString("Latest Posts & News")</h1>
+                <p class="mb-4">@myLocalizer.GetLocalizedString("Stay updated with our latest announcements and educational insights.")</p>
+
+                <!-- Search form -->
+                <form method="post" asp-action="Posts" asp-controller="Website" class="mb-4" dir="@(isRtl ? "rtl" : "ltr")">
+                    <div class="input-group @(isRtl ? "flex-row-reverse" : "")">
+                        <input type="text" name="search" class="form-control"
+                               placeholder="@myLocalizer.GetLocalizedString("Search")" dir="@(isRtl ? "rtl" : "ltr")"
+                            value="@ViewBag.SearchTerm">
+                        <button class="btn btn-outline-secondary btn-search" type="submit">
+                            <i class="fas fa-search"></i> @myLocalizer.GetLocalizedString("Search")
+                        </button>
+                    </div>
+                </form>
+
+               
+
+
+                <!-- Posts -->
+                <div class="row">
+                    @foreach (var post in Model)
+                    {
+                        var postHeader = isRtl ? post.HeaderAr : post.HeaderEng;
+                        var postDescription = isRtl ? post.DescriptionAr : post.DescriptionEng;
+
+                        <div class="col-md-12 mb-4">
+                            <div class="card h-100 shadow-sm border-0">
+                                @if (!string.IsNullOrEmpty(post.ImageUrl ?? post.ImagePath))
+                                {
+                                    <a asp-action="PostDetails" asp-controller="Website" asp-route-id="@post.Id">
+                                        <img src="@(post.ImageUrl ?? post.ImagePath)" class="card-img-top" alt="@postHeader">
+                                    </a>
+                                }
+                            <div class="card-body">
+                                <h5 class="card-title">@postHeader</h5>
+                                <p class="card-text">
+                                    <small class="text-muted">@post.CreatedDate?.ToString("MMMM dd, yyyy")</small>
+                                </p>
+                                <p class="card-text">
+                                    @(postDescription.Length > 300 ? postDescription.Substring(0, 300) + "..." :
+                                                                        postDescription)
+                                    </p>
+                                    <a asp-action="PostDetails" asp-controller="Website" asp-route-id="@post.Id"
+                                        class="btn btn-primary">
+
+
+                                        @myLocalizer.GetLocalizedString("Read More")
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Pagination -->
+                @if (ViewBag.TotalPages > 1)
+                {
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            @if (ViewBag.CurrentPage > 1)
+                            {
+                                <li class="page-item">
+                                   @*  <a asp-action="Posts" class="page-link"
+                                       asp-route-page="@(ViewBag.CurrentPage - 1)" > 
+                                        @(isRtl? Html.Raw("<i class='fas fa-chevron-right'></i>") : Html.Raw("<i class='fas fa-chevron-left'></i>"))
+                                        @myLocalizer.GetLocalizedString("Previous")
+                                    </a> *@
+
+                                    <a asp-action="Posts"
+                                       class="page-link"
+                                       asp-route-page="@(ViewBag.CurrentPage - 1)"
+                                       asp-route-search="@(ViewBag.Search)"
+                                       asp-route-category="@(ViewBag.Category)">
+
+                                        @(isRtl? Html.Raw("<i class='fas fa-chevron-right'></i>") : Html.Raw("<i class='fas fa-chevron-left'></i>"))
+                                        @myLocalizer.GetLocalizedString("Previous")
+                                    </a>
+
+                                </li>
+                            }
+                            @for (int i = Math.Max(1, ViewBag.CurrentPage - 2); i <= Math.Min(ViewBag.TotalPages,
+                                                    ViewBag.CurrentPage + 2); i++)
+                            {
+                                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                                    <a class="page-link"
+                                        href="?page=@i&search=@ViewBag.SearchTerm&category=@ViewBag.Category">@i</a>
+                                </li>
+                            }
+                            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                            {
+                                <li class="page-item">
+                                  @*   <a asp-action="Posts" class="page-link" asp-route-page="@(ViewBag.CurrentPage + 1)">
+                                        @myLocalizer.GetLocalizedString("Next")
+                                        @(isRtl? Html.Raw("<i class='fas fa-chevron-left'></i>") : Html.Raw("<i class='fas fa-chevron-right'></i>"))
+                                    </a> *@
+                                    <a asp-action="Posts"
+                                       class="page-link"
+                                       asp-route-page="@(ViewBag.CurrentPage + 1)"
+                                       asp-route-search="@(ViewBag.Search)"
+                                       asp-route-category="@(ViewBag.Category)">
+
+                                        @myLocalizer.GetLocalizedString("Next")
+                                        @(isRtl? Html.Raw("<i class='fas fa-chevron-left'></i>") : Html.Raw("<i class='fas fa-chevron-right'></i>"))
+                                    </a>
+
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                }
+            </div>
+        </div>
+    </div>
+</section>

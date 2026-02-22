@@ -1,0 +1,11 @@
+﻿@model int
+
+
+<form id="sendSessionNotificationForm" asp-action="SendNotification" asp-controller="Session">
+    <input type="hidden" name="Id" asp-for="@Model" />
+
+    <div class="text-center p-3">
+        <h4>@myLocalizer.GetLocalizedString("SendSessionNotificationConfirmation")</h4>
+    </div>
+
+</form>

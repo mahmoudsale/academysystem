@@ -1,0 +1,85 @@
+@model Academy.Model.Dto.Course.CourseDto
+@{
+    ViewData["Title"] = @myLocalizer.GetLocalizedString("UpdateCourse");
+}
+<form asp-controller="Course" asp-action="Update" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+    <div class="card bg-white border rounded shadow-sm h-50">
+        <div class="card-body">
+            <div asp-validation-summary="ModelOnly" id="validationSummary"
+                 class="alert alert-warning border-start border-4 border-warning"
+                 role="alert">
+            </div>
+            <div class="row">
+                <!-- Section Header -->
+                <div class="col-md-12 mb-3">
+                    <h5 class="font-weight-bold border-bottom pb-2">Course Information</h5>
+                </div>
+
+                <!-- Title Arabic -->
+                <div class="form-group col-md-6">
+                    <label asp-for="TitleAr"></label>
+                    <input asp-for="TitleAr" class="form-control" />
+                    <span asp-validation-for="TitleAr" class="text-danger"></span>
+                </div>
+
+                <!-- Title English -->
+                <div class="form-group col-md-6">
+                    <label asp-for="TitleEng"></label>
+                    <input asp-for="TitleEng" class="form-control" />
+                    <span asp-validation-for="TitleEng" class="text-danger"></span>
+                </div>
+
+                <!-- Description Arabic -->
+                <div class="form-group col-md-6">
+                    <label asp-for="DescriptionAr"></label>
+                    <textarea asp-for="DescriptionAr" class="form-control summernote"></textarea>
+                    <span asp-validation-for="DescriptionAr" class="text-danger"></span>
+                </div>
+
+                <!-- Description English -->
+                <div class="form-group col-md-6">
+                    <label asp-for="DescriptionEng"></label>
+                    <textarea asp-for="DescriptionEng" class="form-control summernote"></textarea>
+                    <span asp-validation-for="DescriptionEng" class="text-danger"></span>
+                </div>
+
+                <!-- Image Wrapper -->
+                <div class="form-group col-md-6">
+                    <label asp-for="ImageWraper">Image</label>
+                    <input asp-for="ImageWraper" type="file" class="form-control" />
+                    <span asp-validation-for="ImageWraper" class="text-danger"></span>
+                </div>
+
+                 
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <button type="submit" class="btn btn-success btn-sm">@myLocalizer.GetLocalizedString("Save")</button>
+            <a asp-action="Index" asp-controller="Course"
+                class="btn btn-default btn-sm">@myLocalizer.GetLocalizedString("Back To List")</a>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function() {
+            $('.summernote').summernote({
+                height: 200,
+                toolbar: [
+                    ['style', ['style']],
+                    ['font', ['bold', 'underline', 'clear']],
+                    ['fontname', ['fontname']],
+                    ['color', ['color']],
+                    ['para', ['ul', 'ol', 'paragraph']],
+                    ['table', ['table']],
+                    ['insert', ['link', 'picture', 'video']],
+                    ['view', ['fullscreen', 'codeview', 'help']]
+                ]
+            });
+        });
+    </script>
+}

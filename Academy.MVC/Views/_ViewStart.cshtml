@@ -1,0 +1,11 @@
+﻿@using Microsoft.AspNetCore.Localization
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    Layout = "_Layout";
+
+
+    var cultureFeature = HttpContextAccessor.HttpContext.Features.Get<IRequestCultureFeature>();
+    var culture = cultureFeature?.RequestCulture.Culture.Name ?? "en";
+    ViewBag.IsRtl = culture.StartsWith("ar");
+    ViewBag.Culture = culture;
+}

@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Calendar Has Been Created</title>
+    <!--[if mso]>
+    <xml>
+    <o:OfficeDocumentSettings>
+        <o:AllowPNG/>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    <![endif]-->
+    <!--[if !mso]><!-->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!--<![endif]-->
+</head>
+<body style="margin:0; padding:0; font-family:'Roboto', Arial, sans-serif; background-color:#f4f7fc; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
+
+    <!-- Wrapper Table -->
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f4f7fc" style="min-width:100%;">
+        <tr>
+            <td align="center" style="padding:20px;">
+
+                <!-- Main Container -->
+                <table width="900" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:900px; width:100%; border-radius:10px; border-collapse:separate; mso-table-lspace:0pt; mso-table-rspace:0pt;">
+
+                    <!-- Header -->
+                    <tr>
+                        <td align="center" bgcolor="#007B83" style="padding:30px; color:#ffffff; border-radius:10px 10px 0 0;">
+                            <!--[if mso]>
+                            <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="#" style="height:70px;v-text-anchor:middle;width:900px;" arcsize="10%" stroke="f" fillcolor="#007B83">
+                                <w:anchorlock/>
+                                <center style="color:#ffffff;font-family:sans-serif;font-size:24px;font-weight:600;">
+                                    @Model.AcademyName - Your Calendar Has Been Created
+                                </center>
+                            </v:roundrect>
+                            <![endif]-->
+                            <!--[if !mso]><!-->
+                         
+                            <h2 style="margin:0; font-size:24px; font-weight:700; color:#ffffff; line-height:1.2;">
+                                Your Calendar Has Been Created
+                            </h2>
+                            <!--<![endif]-->
+                        </td>
+                    </tr>
+
+                    <!-- Body -->
+                    <tr>
+                        <td style="padding:30px 40px; color:#333333; font-size:15px; line-height:1.6; word-wrap:break-word;">
+
+                            <!-- Calendar Details -->
+                            <h3 style="border-left:5px solid #007B83; padding-left:10px; margin-bottom:20px; color:#007B83; font-weight:600;">Calendar Details</h3>
+
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                <tr><td width="200" style="color:#777;">Student Name:</td><td>@Model.StudentName</td></tr>
+                                <tr><td style="color:#777;">Student Status:</td><td>@Model.StudentStatus</td></tr>
+                                <tr><td style="color:#777;">Teacher Name:</td><td>@Model.TeacherName</td></tr>
+                                <tr><td style="color:#777;">Course:</td><td>@Model.CourseName</td></tr>
+                                <tr><td style="color:#777;">Creation Date:</td><td>@Model.Date.ToString("MMMM dd, yyyy")</td></tr>
+                          
+                                <tr><td style="color:#777;">Creation Note:</td><td>@Model.CreationNote</td></tr>
+                            </table>
+
+                            <!-- Divider -->
+                            <hr style="border:none; border-top:1px solid #eee; margin:25px 0;">
+
+                            <!-- Weekly Schedule -->
+                            <h3 style="border-left:5px solid #007B83; padding-left:10px; margin-bottom:20px; color:#007B83; font-weight:600;">Weekly Schedule</h3>
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                @if (Model.SaturDay)
+                                {
+                                    <tr><td width="200" style="color:#777;">Saturday:</td><td>@Model.SaturDayFromTime - @Model.SaturDayToTime</td></tr>
+                                }
+                                @if (Model.SunDay)
+                                {
+                                    <tr><td width="200" style="color:#777;">Sunday:</td><td>@Model.SunDayFromTime - @Model.SunDayToTime</td></tr>
+                                }
+                                @if (Model.MonDay)
+                                {
+                                    <tr><td width="200" style="color:#777;">Monday:</td><td>@Model.MonDayFromTime - @Model.MonDayToTime</td></tr>
+                                }
+                                @if (Model.Tuesday)
+                                {
+                                    <tr><td width="200" style="color:#777;">Tuesday:</td><td>@Model.TuesDayFromTime - @Model.TuesDayToTime</td></tr>
+                                }
+                                @if (Model.Wednesday)
+                                {
+                                    <tr><td width="200" style="color:#777;">Wednesday:</td><td>@Model.WednesdayFromTime - @Model.WednesdayToTime</td></tr>
+                                }
+                                @if (Model.Thursday)
+                                {
+                                    <tr><td width="200" style="color:#777;">Thursday:</td><td>@Model.ThursdayFromTime - @Model.ThursdayToTime</td></tr>
+                                }
+                                @if (Model.Friday)
+                                {
+                                    <tr><td width="200" style="color:#777;">Friday:</td><td>@Model.FridayFromTime - @Model.FridayToTime</td></tr>
+                                }
+                            </table>
+                             
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td align="center" bgcolor="#f1f1f1" style="padding:15px; font-size:12px; color:#777777; border-radius:0 0 10px 10px;">
+                            <p style="margin:5px 0;">@Model.AcademyName ©@Model.CurrentYear — Empowering Online Quran & Arabic Learning</p>
+                            <p style="margin:5px 0;">
+                                Email: <a href="mailto:@Model.AcademyEmail" style="color:#007B83;">@Model.AcademyEmail</a> |
+                                WhatsApp: <a href="https://wa.me/@Model.AcademyPhone" style="color:#007B83;">@Model.AcademyPhone</a>
+                            </p>
+                            <p style="margin:5px 0;">
+                                <a href="@Model.AcademyWebsite" target="_blank" style="color:#007B83; text-decoration:none;">@Model.AcademyWebsite</a>
+                            </p>
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

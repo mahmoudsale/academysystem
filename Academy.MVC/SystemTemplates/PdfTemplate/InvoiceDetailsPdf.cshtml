@@ -1,0 +1,253 @@
+@model Academy.Model.Dto.Export.InvoicePdf<Academy.Model.Dto.StudentInvoice.StudentInvoiceDetails>
+@{
+  
+
+    Layout = null;
+    var academyName = Model.AcademyName ?? "@Model.AcademyName";
+    var academyEmail = Model.AcademyEmail ?? "info@itqanacademy.com";
+    var academyPhone = Model.AcademyPhone ?? "+966 54 326 5871";
+    var logoPath = Url.Content(Model.AcademyLogo ?? "~/images/itqan-logo.png");
+
+    bool isArabic = System.Threading.Thread.CurrentThread.CurrentUICulture.Name.StartsWith("ar");
+}
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8" />
+    <title>Invoice Details - @academyName</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 30px;
+            color: #333;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #4a90e2;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        header img {
+            height: 70px;
+            margin-right: 20px;
+        }
+        header .info {
+            line-height: 1.4;
+        }
+        header .info h1 {
+            margin: 0;
+            font-size: 24px;
+            color: #003366;
+        }
+        header .info p {
+            margin: 2px 0;
+            font-size: 14px;
+        }
+        h2.report-title {
+            text-align: center;
+            color: #003366;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+        .invoice-details {
+            margin-bottom: 30px;
+        }
+        .invoice-details table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .invoice-details th, .invoice-details td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: left;
+        }
+        .invoice-details th {
+            background-color: #4a90e2;
+            color: white;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .sessions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .sessions-table th, .sessions-table td {
+            border: 1px solid #999;
+            padding: 8px;
+            font-size: 12px;
+            text-align: center;
+        }
+        .sessions-table th {
+            background-color: #4a90e2;
+            color: white;
+            text-transform: uppercase;
+        }
+        .sessions-table tr:nth-child(even) {
+            background-color: #f5f8fa;
+        }
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .bg-secondary { background-color: #6c757d; color: white; }
+        .bg-info { background-color: #17a2b8; color: white; }
+        .bg-success { background-color: #28a745; color: white; }
+        .bg-primary { background-color: #007bff; color: white; }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="@logoPath" alt="@Model.AcademyName Logo" />
+        <div class="info">
+            <h1>@academyName</h1>
+            <p>Email: @academyEmail</p>
+            <p>Phone: @academyPhone</p>
+        </div>
+    </header>
+
+    <h2 class="report-title">Invoice Details</h2>
+
+    <!-- Invoice Details Section -->
+    <div class="invoice-details">
+        <table>
+            <thead>
+                <tr>
+                    <th colspan="8">Invoice Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Invoice Number</strong></td>
+                    <td>@Model.ReportDetails.InvoiceDetails.MonthId</td>
+                    <td><strong>Student Name</strong></td>
+                    <td>@Model.ReportDetails.InvoiceDetails.StudentName</td>
+                    <td><strong>Month</strong></td>
+                    <td>@(isArabic? Model.ReportDetails.InvoiceDetails.MonthAr : Model.ReportDetails.InvoiceDetails.MonthEng)</td>
+                    <td><strong>Year</strong></td>
+                    <td>@Model.ReportDetails.InvoiceDetails.YearId</td>
+                </tr>
+                <tr>
+                    <td><strong>Total Sessions</strong></td>
+                    <td>@Model.ReportDetails.InvoiceDetails.TotalSessions</td>
+                    <td><strong>Total Hours</strong></td>
+                    <td>@Model.ReportDetails.InvoiceDetails.TotalHours</td>
+                    <td><strong>Total Amount</strong></td>
+                    <td>@Model.ReportDetails.InvoiceDetails.TotalAmount</td>
+                    <td><strong>CurrentBalance</strong></td>
+                    <td>@Model.ReportDetails.InvoiceDetails.CurrentBalance</td>
+                   
+                </tr>
+                <tr>
+                    <td><strong>Net Amount</strong></td>
+                    <td>@Model.ReportDetails.InvoiceDetails.NetAmount</td>
+                    <td><strong>Status</strong></td>
+                    <td>
+                        <span class="badge @(Model.ReportDetails.InvoiceDetails.StatusCode == "NOTSENT" ? "bg-secondary" : Model.ReportDetails.InvoiceDetails.StatusCode == "SENT" ? "bg-info" : "bg-success")">
+                            @(isArabic? Model.ReportDetails.InvoiceDetails.InvoiceStatusAr : Model.ReportDetails.InvoiceDetails.InvoiceStatusEng)
+                        </span>
+                    </td>
+                    
+                    <td colspan="4"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Sessions List Section -->
+    <div class="sessions-section">
+        <h3 style="color: #003366; margin-bottom: 15px;">Invoice Items / Sessions</h3>
+        <table class="sessions-table">
+            <thead>
+                <tr>
+                    <th>Serial</th>
+                    <th>Session Date</th>
+                    <th>Duration</th>
+                    <th>Teacher</th>
+                    <th>Homework</th>
+                    <th>Status</th>
+                    <th>Attendance Status</th>
+                    <th>Invoice Type</th>
+                    <th>Debit/Credit</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    int serial = 1;
+                }
+                @if (Model.ReportDetails.Sessions != null && Model.ReportDetails.Sessions.Any())
+                {
+                    foreach (var session in Model.ReportDetails.Sessions)
+                    {
+                        <tr>
+                            <td>@serial</td>
+                            <td>@session.DateStudent.ToString("yyyy-MM-dd (HH:mm)")</td>
+                            <td>@session.SessionDurationForStudentInMonthlyInvoice Minutes</td>
+                            <td>@session.TeacherName</td>
+                            <td>@(string.IsNullOrEmpty(session.HomeWork) ? "-" : session.HomeWork)</td>
+                            <td>
+                                <span class="badge bg-secondary">
+                                    @(isArabic ? session.StatusAr : session.StatusEng)
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge bg-info">
+                                    @(isArabic ? session.AttendenceStatusAr : session.AttendenceStatusEng)
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge bg-primary">
+                                    @(isArabic ? session.InvoiceTypeForStudentAr : session.InvoiceTypeForStudentEng)
+                                </span>
+                            </td>
+                            <td>
+                                @if (string.IsNullOrEmpty(session.SessionDebitCredit))
+                                {
+                                    <span>-</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        @session.SessionDebitCredit
+                                    </span>
+                                }
+                            </td>
+                            <td>@(session.SessionAmountForStudent?.ToString("0.00") ?? "0.00")</td>
+                        </tr>
+                        serial++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="10" class="text-center text-muted">
+                            No sessions found
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        <p>Generated by @academyName - © @DateTime.Now.Year</p>
+    </footer>
+
+</body>
+</html>

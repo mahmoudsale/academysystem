@@ -1,0 +1,11 @@
+﻿@model Academy.Model.Dto.Session.SessionDeleteDto
+
+
+<form id="deleteSessionForm" asp-action="DeleteSession" asp-controller="Session">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="text-center p-3">
+        <h4>@myLocalizer.GetLocalizedString("DeleteSessionConfirmation")</h4>
+    </div>
+
+</form>

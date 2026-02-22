@@ -1,0 +1,69 @@
+@model Academy.Model.Dto.Price.PriceDto
+@{
+    ViewData["Title"] = @myLocalizer.GetLocalizedString("CreatePrice");
+}
+<form asp-controller="Price" asp-action="Create" method="post">
+    <div class="card bg-white border rounded shadow-sm h-50">
+        <div class="card-body">
+            <div asp-validation-summary="ModelOnly" id="validationSummary"
+                 class="alert alert-warning border-start border-4 border-warning"
+                 role="alert">
+            </div>
+            <div class="row">
+                <!-- Section Header -->
+                <div class="col-md-12 mb-3">
+                    <h5 class="font-weight-bold border-bottom pb-2">Price Information</h5>
+                </div>
+
+                <!-- Title Arabic -->
+                <div class="form-group col-md-6">
+                    <label asp-for="TitleAr"></label>
+                    <input asp-for="TitleAr" class="form-control" />
+                    <span asp-validation-for="TitleAr" class="text-danger"></span>
+                </div>
+
+                <!-- Title English -->
+                <div class="form-group col-md-6">
+                    <label asp-for="TitleEng"></label>
+                    <input asp-for="TitleEng" class="form-control" />
+                    <span asp-validation-for="TitleEng" class="text-danger"></span>
+                </div>
+
+                <!-- Price Note -->
+                <div class="form-group col-md-6">
+                    <label asp-for="PriceNote"></label>
+                    <textarea asp-for="PriceNote" class="form-control"></textarea>
+                    <span asp-validation-for="PriceNote" class="text-danger"></span>
+                </div>
+
+                <!-- Minutes Category -->
+                <div class="form-group col-md-6">
+                    <label asp-for="MinutesCategory"></label>
+                    <select asp-for="MinutesCategory" class="form-control">
+                        <option value="30">30 Minutes</option>
+                        <option value="45">45 Minutes</option>
+                        <option value="60">60 Minutes</option>
+                    </select>
+                    <span asp-validation-for="MinutesCategory" class="text-danger"></span>
+                </div>
+
+                <!-- Number Of Class Per Month -->
+                <div class="form-group col-md-6">
+                    <label asp-for="NumberOfClassPerMonth"></label>
+                    <input asp-for="NumberOfClassPerMonth" class="form-control" />
+                    <span asp-validation-for="NumberOfClassPerMonth" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <button type="submit" class="btn btn-success btn-sm">@myLocalizer.GetLocalizedString("Save")</button>
+            <a asp-action="Index" asp-controller="Price"
+                class="btn btn-default btn-sm">@myLocalizer.GetLocalizedString("Back To List")</a>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,110 @@
+﻿@{
+    ViewData["Title"] = myLocalizer.GetLocalizedString("TeacherSalaryList");
+    bool isArabic = System.Threading.Thread.CurrentThread.CurrentUICulture.Name.StartsWith("ar");
+    CurrentUser user = (CurrentUser)ViewBag.CurrentUser;
+}
+
+<div class="card">
+    <div class="card-header">
+        <div class="row g-2 align-items-center">
+
+            @if (user.IsAdmin)
+            {
+                <!-- Teacher Select -->
+                <div class="col-12 col-sm-6 mb-2">
+                    <select id="TeacherId" class="form-control select2">
+                        <option value="">-- @myLocalizer.GetLocalizedString("Select Teacher") --</option>
+                        @foreach (var teacher in ViewBag.Teachers as List<SelectListItem>)
+                        {
+                            <option value="@teacher.Value">@teacher.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <!-- Salary Status Select -->
+                <div class="col-12 col-sm-6 mb-2">
+                    <select id="SalaryStatusId" class="form-control select2">
+                        <option value="">-- @myLocalizer.GetLocalizedString("Select Status") --</option>
+                        @foreach (var status in ViewBag.SalaryStatus as List<SelectListItem>)
+                        {
+                            <option value="@status.Value">@status.Text</option>
+                        }
+                    </select>
+                </div>
+            }
+
+            <!-- Year Select -->
+            <div class="col-12 col-sm-6 mb-2">
+                <select id="YearId" class="form-control select2">
+                    <option value="">-- @myLocalizer.GetLocalizedString("Select Year") --</option>
+                    @foreach (var year in ViewBag.Years as List<SelectListItem>)
+                    {
+                        <option value="@year.Value">@year.Text</option>
+                    }
+                </select>
+            </div>
+
+            <!-- Month Select -->
+            <div class="col-12 col-sm-6 mb-2">
+                <select id="MonthId" class="form-control select2">
+                    <option value="">-- @myLocalizer.GetLocalizedString("Select Month") --</option>
+                    @foreach (var month in ViewBag.Months as List<SelectListItem>)
+                    {
+                        <option value="@month.Value">@month.Text</option>
+                    }
+                </select>
+            </div>
+
+            <!-- Buttons -->
+            @if (user.IsAdmin)
+            {
+                <div class="col-12 d-flex flex-wrap gap-2 mt-2">
+                    <button id="btnGenerateSelectedInvoices" class="btn btn-sm btn-success">
+                        <i class="fas fa-file-invoice-dollar"></i> @myLocalizer.GetLocalizedString("GenerateInvoicesSelected")
+                    </button>
+
+                    <div class="dropdown d-inline-block">
+                        <button class="btn btn-sm btn-primary dropdown-toggle" type="button" id="exportDropdown" data-toggle="dropdown">
+                            <i class="fas fa-download"></i> @myLocalizer.GetLocalizedString("Export")
+                        </button>
+                        <div class="dropdown-menu" aria-labelledby="exportDropdown">
+                            <a class="dropdown-item" href="#" id="btnExportExcel" data-url="@Url.Action("ExportToExcel", "Salary")">
+                                <i class="fas fa-file-excel mr-2"></i> @myLocalizer.GetLocalizedString("Export Salaries")
+                            </a>
+                            <a class="dropdown-item" href="#" id="btnExportPdf" data-url="@Url.Action("ExportToPdf", "Salary")">
+                                <i class="fas fa-file-pdf mr-2"></i> @myLocalizer.GetLocalizedString("Export PDF")
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="card-body"> 
+        <table id="salaryTable" class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    @if (user.IsAdmin)
+                    {
+                        <th><input type="checkbox" id="selectAll" /></th>
+                    }
+                    <th>@myLocalizer.GetLocalizedString("TeacherName")</th>
+                    <th>@myLocalizer.GetLocalizedString("FixedSalary")</th>
+                    <th>@myLocalizer.GetLocalizedString("Year")</th>
+                    <th>@myLocalizer.GetLocalizedString("Month")</th>
+                    <th>@myLocalizer.GetLocalizedString("TotalSessions")</th>
+                    <th>@myLocalizer.GetLocalizedString("TotalHours")</th>
+                    <th>@myLocalizer.GetLocalizedString("TotalSalary")</th>
+                    <th>@myLocalizer.GetLocalizedString("Status")</th>
+                    <th>@myLocalizer.GetLocalizedString("Actions")</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table> 
+    </div>
+</div>
+
+@section scripts { 
+    <script src="~/assets/src/salary/index.js"></script>
+}

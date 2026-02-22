@@ -1,0 +1,10 @@
+@model dynamic
+
+<div class="text-center">
+    <h5>Selected Time Slots</h5>
+    <p><strong>Student ID:</strong> @ViewBag.StudentId</p>
+    <p><strong>Student Name:</strong> @ViewBag.StudentName</p>
+    <p><strong>From:</strong> @ViewBag.Start.ToString("yyyy-MM-dd HH:mm")</p>
+    <p><strong>To:</strong> @ViewBag.End.ToString("yyyy-MM-dd HH:mm")</p>
+    <p>These slots are selected for scheduling.</p>
+</div>

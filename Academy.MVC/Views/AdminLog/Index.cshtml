@@ -1,0 +1,43 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+@model IEnumerable<dynamic>
+
+<div class="container mt-4">
+    <h2 class="mb-4">Application Logs</h2>
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Timestamp</th>
+                <th>Message</th>
+                <th>Level</th>
+                <th>User</th>
+                <th>Path</th>
+                <th>IP</th>
+                <th>Exception</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var log in Model)
+            {
+                <tr>
+                    <td>@log.TimeStamp</td>
+                    <td>@log.Message</td>
+                    <td>@log.Level</td>
+                    <td>@log.UserName</td>
+                    <td>@log.Path</td>
+                    <td>@log.IpAddress</td>
+                    <td>
+                        @if (!String.IsNullOrEmpty((string)log.Exception))
+                        {
+                            <span class="text-danger">View Details</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

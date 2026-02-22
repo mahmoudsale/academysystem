@@ -1,0 +1,323 @@
+﻿@using Microsoft.AspNetCore.Localization
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+
+    // var cultureFeature = HttpContextAccessor.HttpContext.Features.Get<IRequestCultureFeature>();
+    // var culture = cultureFeature?.RequestCulture.Culture.Name ?? "en"; // fallback to English
+    // var isRtl = culture.StartsWith("ar"); // Arabic => RTL
+    var isRtl = ViewBag.IsRtl ?? false;
+    var culture = ViewBag.Culture;
+    // ViewBag.IsRtl = isRtl;
+    var user = (CurrentUser)ViewBag.CurrentUser;
+    bool isArabic = System.Threading.Thread.CurrentThread.CurrentUICulture.Name.StartsWith("ar");
+}
+<!DOCTYPE html>
+<html lang="@culture" dir="@(isRtl ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="@(Context.Request.Scheme)://@(Context.Request.Host)@(Context.Request.PathBase)/" />
+
+    <title>@ViewData["Title"]</title>
+    <!-- Ekko Lightbox -->
+    <link rel="stylesheet" href="~/assets/plugins/ekko-lightbox/ekko-lightbox.css">
+    <!-- icheck bootstrap -->
+    <link rel="stylesheet" href="~/assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="~/assets/plugins/sweetalert2-theme-bootstrap-4/bootstrap-4.min.css">
+    <!-- Toastr -->
+    <link rel="stylesheet" href="~/assets/plugins/toastr/toastr.min.css">
+    <!-- Select2 -->
+    <link href="~/assets/plugins/select2/css/select2.min.css" rel="stylesheet" />
+    <link href="~/assets/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="@Url.Content("~/assets/plugins/fontawesome-free/css/all.min.css")" asp-append-version="true" />
+    <!-- Ionicons -->
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <!-- Tempusdominus Bbootstrap 4 -->
+    <link rel="stylesheet" href="@Url.Content("~/assets/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css")" asp-append-version="true" />
+    <!-- iCheck -->
+    <link rel="stylesheet" href="@Url.Content("~/assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css")" asp-append-version="true" />
+    <!-- JQVMap -->
+    <link rel="stylesheet" href="@Url.Content("~/assets/plugins/jqvmap/jqvmap.min.css")" asp-append-version="true" />
+    <!-- DataTables -->
+    <link rel="stylesheet" href="@Url.Content("~/assets/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css")" asp-append-version="true" />
+    <link rel="stylesheet" href="@Url.Content("~/assets/plugins/datatables-responsive/css/responsive.bootstrap4.min.css")" asp-append-version="true" />
+
+    <!-- fullCalendar -->
+    <link rel="stylesheet" href="~/assets/plugins/fullcalendar/main.min.css">
+    <link rel="stylesheet" href="~/assets/plugins/fullcalendar-daygrid/main.min.css">
+    <link rel="stylesheet" href="~/assets/plugins/fullcalendar-timegrid/main.min.css">
+    <link rel="stylesheet" href="~/assets/plugins/fullcalendar-bootstrap/main.min.css">
+    <!-- Theme style -->
+    @*<link rel="stylesheet" href="@Url.Content("~/assets/dist/css/adminlte.min.css")" asp-append-version="true" /> *@
+    @if (isRtl)
+    {
+        <link href="~/assets/dist/css/adminlte-rtl.css" rel="stylesheet" />
+    }
+    else
+    {
+        <link rel="stylesheet" href="@Url.Content("~/assets/dist/css/adminlte.css")" asp-append-version="true" />
+    }
+
+
+    <!-- overlayScrollbars -->
+    <link rel="stylesheet" href="@Url.Content("~/assets/plugins/overlayScrollbars/css/OverlayScrollbars.min.css")" asp-append-version="true" />
+    <!-- Daterange picker -->
+    <link rel="stylesheet" href="@Url.Content("~/assets/plugins/daterangepicker/daterangepicker.css")" asp-append-version="true" />
+    <!-- summernote -->
+    <link rel="stylesheet" href="@Url.Content("~/assets/plugins/summernote/summernote-bs4.css")" asp-append-version="true" />
+    <!-- Google Font: Source Sans Pro -->
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+    <link href="~/assets/dist/css/fonts.css" rel="stylesheet" />
+
+    <link href="~/assets/dist/css/pickaTime/classic.css" rel="stylesheet" />
+    <link href="~/assets/dist/css/pickaTime/classic.time.css" rel="stylesheet" />
+    <link href="~/css/dashboard.css" rel="stylesheet" />
+    <link href="~/assets/dist/css/custom.css" rel="stylesheet" />
+
+</head>
+
+
+<body class="hold-transition sidebar-mini layout-fixed">
+    <div class="wrapper">
+        <partial name="_Navbar" />
+        @if (user.IsAdmin)
+        {
+            <partial name="_Sidebar" />
+        }
+        @if (user.IsTeacher)
+        {
+            <partial name="_SidebarForTeacher" />
+        }
+        @if (user.IsStudent)
+        {
+            <partial name="_SidebarForStudent" />
+        }
+        @if (user.IsFamily)
+        {
+            <partial name="_SidebarForStudent" />
+        }
+
+        <div class="content-wrapper">
+
+
+            <!-- TempData Alerts -->
+            <div class="container-fluid mt-3">
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show confirmation-alert d-flex justify-content-between align-items-center" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="order: 0;">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <span class="flex-fill text-center">@TempData["Error"]</span>
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="order: 2;">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                }
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show confirmation-alert d-flex justify-content-between align-items-center" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="order: 0;">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <span class="flex-fill text-center">@TempData["Success"]</span>
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="order: 2;">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                }
+            </div>
+
+
+            <!-- Content Header (Page header) -->
+            <div class="content-header">
+                <div class="container-fluid">
+                    <div class="row mb-1 p-3 border rounded shadow-sm" style="background-color: #f8f9fa;">
+                        <div class="col-sm-6">
+                            <h1 class="m-0 text-dark font-weight-bold">
+                                @ViewData["Title"]
+                            </h1>
+                        </div><!-- /.col -->
+                        <div class="col-sm-6">
+                            <ol class="breadcrumb float-sm-right bg-light p-2 rounded border">
+                                <li class="breadcrumb-item">
+                                    <a href="@Url.Action("Index", "Home")">@myLocalizer.GetLocalizedString("Home")</a>
+                                </li>
+                                <li class="breadcrumb-item active">@ViewData["Title"]</li>
+                            </ol>
+                        </div><!-- /.col -->
+                    </div><!-- /.row -->
+                </div><!-- /.container-fluid -->
+            </div>
+
+            <!-- /.content-header -->
+            <!-- Main content -->
+            <section class="content">
+                <div class="container-fluid">
+                    @RenderBody()
+
+                </div><!-- /.container-fluid -->
+            </section>
+            <!-- /.content -->
+        </div>
+
+        <partial name="_Footer" />
+    </div>
+
+
+
+    <!-- Shared Dynamic Modal -->
+    <div class="modal fade" id="dynamicModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="dynamicModalTitle"></h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body" id="dynamicModalBody">
+                    <div class="text-center p-3">
+                        <div class="spinner-border text-primary" role="status"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        <i class="fas fa-times mr-1"></i>@myLocalizer.GetLocalizedString("Close")
+                    </button>
+                    <button type="button" id="btnSessionSave" class="btn btn-success">
+                        <i class="fas fa-check mr-1"></i> @myLocalizer.GetLocalizedString("Save")
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Window -->
+    @await Html.PartialAsync("_ChatWindow")
+
+    <!-- jQuery (must be FIRST!!) -->
+    @*         <script src="@Url.Content("~/assets/plugins/jquery/jquery.min.js")" asp-append-version="true"></script> *@
+    <script src="~/assets/plugins/jquery/jquery1.min.js"></script>
+
+    <!-- jQuery UI -->
+    <script src="@Url.Content("~/assets/plugins/jquery-ui/jquery-ui.min.js")" asp-append-version="true"></script>
+
+    <script>
+        $.widget.bridge('uibutton', $.ui.button)
+    </script>
+
+    <!-- Bootstrap 4 -->
+    <script src="@Url.Content("~/assets/plugins/bootstrap/js/bootstrap.bundle.min.js")" asp-append-version="true"></script>
+
+    <!-- Select2 -->
+    <script src="@Url.Content("~/assets/plugins/select2/js/select2.full.min.js")" asp-append-version="true"></script>
+
+    <!-- ChartJS -->
+    <script src="@Url.Content("~/assets/plugins/chart.js/Chart.min.js")" asp-append-version="true"></script>
+
+    <!-- JQVMap -->
+    <script src="@Url.Content("~/assets/plugins/jqvmap/jquery.vmap.min.js")" asp-append-version="true"></script>
+    <script src="@Url.Content("~/assets/plugins/jqvmap/maps/jquery.vmap.usa.js")" asp-append-version="true"></script>
+
+    <!-- jQuery Knob -->
+    <script src="@Url.Content("~/assets/plugins/jquery-knob/jquery.knob.min.js")" asp-append-version="true"></script>
+
+    <!-- Moment + daterangepicker -->
+    <script src="@Url.Content("~/assets/plugins/moment/moment.min.js")" asp-append-version="true"></script>
+    <script src="@Url.Content("~/assets/plugins/daterangepicker/daterangepicker.js")" asp-append-version="true"></script>
+
+    <!-- Tempusdominus -->
+    <script src="@Url.Content("~/assets/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js")" asp-append-version="true"></script>
+
+    <!-- Summernote -->
+    <script src="@Url.Content("~/assets/plugins/summernote/summernote-bs4.min.js")" asp-append-version="true"></script>
+
+    <!-- overlayScrollbars -->
+    <script src="@Url.Content("~/assets/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js")" asp-append-version="true"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="@Url.Content("~/assets/plugins/sweetalert2/sweetalert2.min.js")" asp-append-version="true"></script>
+
+    <!-- Toastr -->
+    <script src="@Url.Content("~/assets/plugins/toastr/toastr.min.js")" asp-append-version="true"></script>
+
+    <!-- Ekko Lightbox -->
+    <script src="@Url.Content("~/assets/plugins/ekko-lightbox/ekko-lightbox.min.js")" asp-append-version="true"></script>
+
+    <!-- DataTables -->
+    <script src="@Url.Content("~/assets/plugins/datatables/jquery.dataTables.min.js")" asp-append-version="true"></script>
+    <script src="@Url.Content("~/assets/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js")" asp-append-version="true"></script>
+    <script src="@Url.Content("~/assets/plugins/datatables-responsive/js/dataTables.responsive.min.js")" asp-append-version="true"></script>
+    <script src="@Url.Content("~/assets/plugins/datatables-responsive/js/responsive.bootstrap4.min.js")" asp-append-version="true"></script>
+
+    <!-- Sparkline -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-sparklines/2.1.2/jquery.sparkline.min.js"></script>
+
+    <!-- AdminLTE -->
+    <script src="@Url.Content("~/assets/dist/js/adminlte.js")" asp-append-version="true"></script>
+    @* <script src="@Url.Content("~/assets/dist/js/pages/dashboard.js")" asp-append-version="true"></script> *@
+    <script src="@Url.Content("~/assets/dist/js/demo.js")" asp-append-version="true"></script>
+
+    <!-- FullCalendar -->
+    <script src="~/assets/plugins/fullcalendar/main.min.js"></script>
+    <script src="~/assets/plugins/fullcalendar-daygrid/main.min.js"></script>
+    <script src="~/assets/plugins/fullcalendar-timegrid/main.min.js"></script>
+    <script src="~/assets/plugins/fullcalendar-interaction/main.min.js"></script>
+    <script src="~/assets/plugins/fullcalendar-bootstrap/main.min.js"></script>
+
+    <!-- Picker Time -->
+    <script src="@Url.Content("~/assets/pikaTime/picker.js")" asp-append-version="true"></script>
+    <script src="@Url.Content("~/assets/pikaTime/picker.time.js")" asp-append-version="true"></script>
+    <script src="@Url.Content("~/assets/pikaTime/legacy.js")" asp-append-version="true"></script>
+    <script src="@Url.Content("~/assets/dist/js/moment.min.js")" asp-append-version="true"></script>
+    <script src="@Url.Content("~/assets/dist/js/moment-timezone-with-data.js")" asp-append-version="true"></script>
+    <script src="@Url.Content("~/assets/src/pikatimeconfig.js")" asp-append-version="true"></script>
+
+    <!-- Validation -->
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/assets/src/futuredateattributeclientside.js"></script>
+
+    <!-- Translations -->
+    @if (isRtl)
+    {
+        <script src="@Url.Content("~/assets/json/translations-ar.js")" asp-append-version="true"></script>
+    }
+    else
+    {
+        <script src="@Url.Content("~/assets/json/translations-en.js")" asp-append-version="true"></script>
+    }
+
+    <!-- SignalR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.1/signalr.min.js"></script>
+
+    <!-- Custom project scripts -->
+    <script src="~/assets/src/ajaxloader.js"></script>
+    <script src="~/assets/src/custom.js"></script>
+    <script src="~/assets/src/chat-window.js"></script>
+    <script src="~/assets/src/messages-dropdown.js"></script>
+    <script src="~/assets/src/session/endsession.js"></script>
+    <script src="~/assets/src/session/update-session-report.js"></script>
+    <script src="~/assets/src/session/sessionmenu.js"></script>
+    <script src="~/assets/src/studentInvoice/studentInvoiceMenu.js"></script>
+    <script src="~/assets/src/salary/salarymenu.js"></script>
+
+    <!-- appUser object -->
+    <script>
+        window.appUser = {
+            isArabic: @(isArabic.ToString().ToLower()),
+            isAdmin: @(user.IsAdmin.ToString().ToLower()),
+            isStudent: @(user.IsStudent.ToString().ToLower()),
+            isTeacher: @(user.IsTeacher.ToString().ToLower())
+        };
+    </script>
+    <script src="~/assets/src/layout.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+
+</body>
+</html>

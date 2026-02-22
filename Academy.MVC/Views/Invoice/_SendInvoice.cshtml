@@ -1,0 +1,87 @@
+﻿@model Academy.Model.Dto.StudentInvoice.StudentInvoiceResponseDto
+@{
+    bool isArabic = System.Threading.Thread.CurrentThread.CurrentUICulture.Name.StartsWith("ar");
+}
+<form asp-action="SendInvoice"
+      asp-controller="Invoice"
+      asp-route-StudentId="@Model.StudentId"
+      asp-route-MonthId="@Model.MonthId"
+      asp-route-YearId="@Model.YearId">
+
+    <div class="invoice-container p-1" >
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span>
+                <strong>@myLocalizer.GetLocalizedString("InvoicePeriod"):</strong> @(isArabic? Model.MonthAr: Model.MonthEng) / @Model.YearId
+
+            </span>
+        </div>
+
+        <!-- Student Info -->
+        <div class="mb-3">
+            <strong>@myLocalizer.GetLocalizedString("StudentName"):</strong> @Model.StudentName
+        </div>
+
+        <!-- Summary Table -->
+        <table class="table table-bordered" style="width:100%; table-layout: fixed;">
+            <colgroup>
+                <col style="width:50%">
+                <col style="width:50%">
+            </colgroup>
+            <thead class="thead-light">
+                <tr>
+                    <th class="text-center">@myLocalizer.GetLocalizedString("Description")</th>
+                    <th class="text-center">@myLocalizer.GetLocalizedString("Total")</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@myLocalizer.GetLocalizedString("TotalSessions")</td>
+                    <td class="text-center">@((Model.TotalSessions ?? 0))</td>
+                </tr>
+                <tr>
+                    <td>@myLocalizer.GetLocalizedString("TotalHours")</td>
+                    <td class="text-center">@((Model.TotalHours ?? 0).ToString("0.##"))</td>
+                </tr>
+                <tr>
+                    <td>@myLocalizer.GetLocalizedString("TotalAmount")</td>
+                    <td class="text-center">@((Model.TotalAmount ?? 0).ToString("0.00"))</td>
+                </tr>
+                <tr>
+                    <td>@myLocalizer.GetLocalizedString("CreditHoursAmount")</td>
+                    <td class="text-center">
+                        @((Model.PrevCreditHours ?? 0).ToString("0.##")) | @((Model.PrevCreditAmount ?? 0).ToString("0.00"))
+                    </td>
+                </tr>
+               
+                <tr>
+                    <td>@myLocalizer.GetLocalizedString("DebitHoursAmount")</td>
+                    <td class="text-center">
+                        @((Model.PrevDebitHours ?? 0).ToString("0.##")) | @((Model.PrevDebitAmount ?? 0).ToString("0.00"))
+                    </td>
+                </tr>
+                 <tr>
+                    <td>@myLocalizer.GetLocalizedString("CurrentBalance")</td>
+                    <td class="text-center">
+                        @($"{(Model.CurrentBalance ?? 0):0.##} | {myLocalizer.GetLocalizedString(Model.BalanceType)}") 
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>@myLocalizer.GetLocalizedString("NetAmount")</strong></td>
+                    <td class="text-center"><strong>@((Model.NetAmount ?? 0).ToString("0.00"))</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>@myLocalizer.GetLocalizedString("InvoiceStatus")</strong></td>
+                    <td class="text-center">@Model.InvoiceStatusAr</td>
+                </tr>
+                @if (!string.IsNullOrEmpty(Model.Notes))
+                {
+                    <tr>
+                        <td><strong>@myLocalizer.GetLocalizedString("Notes")</strong></td>
+                        <td>@Model.Notes</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</form>

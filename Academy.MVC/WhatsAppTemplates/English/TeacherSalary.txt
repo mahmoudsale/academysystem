@@ -1,0 +1,14 @@
+﻿Hello {TeacherName},
+
+We would like to inform you that your salary for {Month}, {Year} has been deposited.
+
+📊 Salary Summary:
+📝 Total Sessions: {TotalSessions}
+⏱️ Total Hours: {TotalHours}
+💰 Fixed Salary: {FixedSalary}
+💵 Total Salary: {TotalSalary}
+
+Please check your bank account to confirm the deposit.
+
+Best regards,
+Team {AcademyName}

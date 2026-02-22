@@ -1,0 +1,364 @@
+﻿@model Academy.Model.Dto.MonthlyAchievement.MonthlyAchievementDto
+@{
+    ViewData["Title"] = @myLocalizer.GetLocalizedString("FillReport");
+}
+
+<form asp-controller="MonthlyAchivement" asp-action="FillReport" method="post">
+    <div class="card bg-white border rounded shadow-sm h-50">
+        <div class="card-body">
+            <div class="row">
+
+                <input type="hidden" asp-for="Id" />
+
+                <!-- Section Header -->
+                <div class="col-md-12 mb-3">
+                    <h5 class="font-weight-bold border-bottom pb-2">Monthly Achievement Information</h5>
+                </div>
+
+                <!-- Month and Year -->
+                <div class="form-group col-md-6">
+                    <label asp-for="Month"></label>
+                    <input asp-for="Month" class="form-control" type="number" readonly />
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="Year"></label>
+                    <input asp-for="Year" class="form-control" type="number" readonly />
+                </div>
+
+                <!-- Student -->
+                <div class="form-group col-md-6">
+                    <label asp-for="StudentId"></label>
+                    <select asp-for="StudentId" class="form-control select2" asp-items="Model.StudentList" disabled>
+                        <option value="">@myLocalizer.GetLocalizedString("Please Select")</option>
+                    </select>
+                </div>
+
+                <!-- Teacher -->
+                <div class="form-group col-md-6">
+                    <label asp-for="TeacherId"></label>
+                    <select asp-for="TeacherId" class="form-control select2" asp-items="Model.TeacherList" disabled>
+                        <option value="">@myLocalizer.GetLocalizedString("Please Select")</option>
+                    </select>
+                </div>
+
+                @* Memorization *@
+                @if (!string.IsNullOrEmpty(Model.MemorizationInitialNote))
+                {
+                    <div class="col-md-12 mb-3">
+                        <h6 class="font-weight-bold border-bottom pb-1">>@myLocalizer.GetLocalizedString("Memorization")</h6>
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Initial Note")</label>
+                        <input asp-for="MemorizationInitialNote" class="form-control-plaintext" readonly />
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Achievement %")</label>
+                        <input asp-for="MemorizationAchievmentPercentage" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group col-md-12">
+                       <label>@myLocalizer.GetLocalizedString("Another Note")</label>
+                        <textarea asp-for="MemorizationAnotherNote" class="form-control"></textarea>
+                    </div>
+                }
+
+                @* Revision *@
+                @if (!string.IsNullOrEmpty(Model.RevisionInitialNote))
+                {
+                    <div class="col-md-12 mb-3">
+                        <h6 class="font-weight-bold border-bottom pb-1">>@myLocalizer.GetLocalizedString("Revision")</h6>
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Initial Note")</label>
+                        <input asp-for="RevisionInitialNote" class="form-control-plaintext" readonly />
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Achievement %")</label>
+                        <input asp-for="RevisionAchievmentPercentage" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group col-md-12">
+                       <label>@myLocalizer.GetLocalizedString("Another Note")</label>
+                        <textarea asp-for="RevisionAnotherNote" class="form-control"></textarea>
+                    </div>
+                }
+
+                @* Recitation *@
+                @if (!string.IsNullOrEmpty(Model.RecitationInitialNote))
+                {
+                    <div class="col-md-12 mb-3">
+                        <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Recitation")</h6>
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Initial Note")</label>
+                        <input asp-for="RecitationInitialNote" class="form-control-plaintext" readonly />
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Achievement %")</label>
+                        <input asp-for="RecitationAchievmentPercentage" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group col-md-12">
+                       <label>@myLocalizer.GetLocalizedString("Another Note")</label>
+                        <textarea asp-for="RecitationAnotherNote" class="form-control"></textarea>
+                    </div>
+                }
+
+                @* QaidaBaghdadyah *@
+                @if (!string.IsNullOrEmpty(Model.QaidaBaghdadyahInitialNote))
+                {
+                    <div class="col-md-12 mb-3">
+                        <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("QaidaBaghdadyah")</h6>
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Initial Note")</label>
+                        <input asp-for="QaidaBaghdadyahInitialNote" class="form-control-plaintext" readonly />
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Achievement %")</label>
+                        <input asp-for="QaidaBaghdadyahAchievmentPercentage" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group col-md-12">
+                       <label>@myLocalizer.GetLocalizedString("Another Note")</label>
+                        <textarea asp-for="QaidaBaghdadyahAnotherNote" class="form-control"></textarea>
+                    </div>
+                }
+
+                @* TajweedRules *@
+                @if (!string.IsNullOrEmpty(Model.TajweedRulesInitialNote))
+                {
+                    <div class="col-md-12 mb-3">
+                        <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("TajweedRules")</h6>
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Initial Note")</label>
+                        <input asp-for="TajweedRulesInitialNote" class="form-control-plaintext" readonly />
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Achievement %")</label>
+                        <input asp-for="TajweedRulesAchievmentPercentage" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group col-md-12">
+                       <label>@myLocalizer.GetLocalizedString("Another Note")</label>
+                        <textarea asp-for="TajweedRulesAnotherNote" class="form-control"></textarea>
+                    </div>
+                }
+
+                @* Aqidah *@
+                @if (!string.IsNullOrEmpty(Model.AqidahInitialNote))
+                {
+                    <div class="col-md-12 mb-3">
+                        <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Aqidah")</h6>
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Initial Note")</label>
+                        <input asp-for="AqidahInitialNote" class="form-control-plaintext" readonly />
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Achievement %")</label>
+                        <input asp-for="AqidahAchievmentPercentage" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group col-md-12">
+                       <label>@myLocalizer.GetLocalizedString("Another Note")</label>
+                        <textarea asp-for="AqidahAnotherNote" class="form-control"></textarea>
+                    </div>
+                }
+
+                @* Fiqh *@
+                @if (!string.IsNullOrEmpty(Model.FiqhInitialNote))
+                {
+                    <div class="col-md-12 mb-3">
+                        <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Fiqh")</h6>
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Initial Note")</label>
+                        <input asp-for="FiqhInitialNote" class="form-control-plaintext" readonly />
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Achievement %")</label>
+                        <input asp-for="FiqhAchievmentPercentage" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group col-md-12">
+                       <label>@myLocalizer.GetLocalizedString("Another Note")</label>
+                        <textarea asp-for="FiqhAnotherNote" class="form-control"></textarea>
+                    </div>
+                }
+
+                @* Sirah *@
+                @if (!string.IsNullOrEmpty(Model.SirahInitialNote))
+                {
+                    <div class="col-md-12 mb-3">
+                        <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Sirah")</h6>
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Initial Note")</label>
+                        <input asp-for="SirahInitialNote" class="form-control-plaintext" readonly />
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Achievement %")</label>
+                        <input asp-for="SirahAchievmentPercentage" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group col-md-12">
+                       <label>@myLocalizer.GetLocalizedString("Another Note")</label>
+                        <textarea asp-for="SirahAnotherNote" class="form-control"></textarea>
+                    </div>
+                }
+
+                @* Hadith *@
+                @if (!string.IsNullOrEmpty(Model.HadithInitialNote))
+                {
+                    <div class="col-md-12 mb-3">
+                        <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Hadith")</h6>
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Initial Note")</label>
+                        <input asp-for="HadithInitialNote" class="form-control-plaintext" readonly />
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Achievement %")</label>
+                        <input asp-for="HadithAchievmentPercentage" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group col-md-12">
+                       <label>@myLocalizer.GetLocalizedString("Another Note")</label>
+                        <textarea asp-for="HadithAnotherNote" class="form-control"></textarea>
+                    </div>
+                }
+
+                @* Tafseer *@
+                @if (!string.IsNullOrEmpty(Model.TafseerInitialNote))
+                {
+                    <div class="col-md-12 mb-3">
+                        <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Tafseer")</h6>
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Initial Note")</label>
+                        <input asp-for="TafseerInitialNote" class="form-control-plaintext" readonly />
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Achievement %")</label>
+                        <input asp-for="TafseerAchievmentPercentage" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group col-md-12">
+                       <label>@myLocalizer.GetLocalizedString("Another Note")</label>
+                        <textarea asp-for="TafseerAnotherNote" class="form-control"></textarea>
+                    </div>
+                }
+
+                @* Dua *@
+                @if (!string.IsNullOrEmpty(Model.DuaInitialNote))
+                {
+                    <div class="col-md-12 mb-3">
+                        <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Dua")</h6>
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Initial Note")</label>
+                        <input asp-for="DuaInitialNote" class="form-control-plaintext" readonly />
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Achievement %")</label>
+                        <input asp-for="DuaAchievmentPercentage" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group col-md-12">
+                       <label>@myLocalizer.GetLocalizedString("Another Note")</label>
+                        <textarea asp-for="DuaAnotherNote" class="form-control"></textarea>
+                    </div>
+                }
+
+                
+                @* AlarabiyaBaynYadaik *@
+                @if (!string.IsNullOrEmpty(Model.AlarabiyaBaynYadaikInitialNote))
+                {
+                    <div class="col-md-12 mb-3">
+                        <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("AlarabiyaBaynYadaik")</h6>
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Initial Note")</label>
+                        <input asp-for="AlarabiyaBaynYadaikInitialNote" class="form-control-plaintext" readonly />
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Achievement %")</label>
+                        <input asp-for="AlarabiyaBaynYadaikAchievmentPercentage" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group col-md-12">
+                       <label>@myLocalizer.GetLocalizedString("Another Note")</label>
+                        <textarea asp-for="AlarabiyaBaynYadaikAnotherNote" class="form-control"></textarea>
+                    </div>
+                }
+
+                @* Nahw *@
+                @if (!string.IsNullOrEmpty(Model.NahwInitialNote))
+                {
+                    <div class="col-md-12 mb-3">
+                        <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Nahw")</h6>
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Initial Note")</label>
+                        <input asp-for="NahwInitialNote" class="form-control-plaintext" readonly />
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Achievement %")</label>
+                        <input asp-for="NahwAchievmentPercentage" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group col-md-12">
+                       <label>@myLocalizer.GetLocalizedString("Another Note")</label>
+                        <textarea asp-for="NahwAnotherNote" class="form-control"></textarea>
+                    </div>
+                }
+
+                @* Sarf *@
+                @if (!string.IsNullOrEmpty(Model.SarfInitialNote))
+                {
+                    <div class="col-md-12 mb-3">
+                        <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Sarf")</h6>
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Initial Note")</label>
+                        <input asp-for="SarfInitialNote" class="form-control-plaintext" readonly />
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Achievement %")</label>
+                        <input asp-for="SarfAchievmentPercentage" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group col-md-12">
+                       <label>@myLocalizer.GetLocalizedString("Another Note")</label>
+                        <textarea asp-for="SarfAnotherNote" class="form-control"></textarea>
+                    </div>
+                }
+                @* Other *@
+                @if (!string.IsNullOrEmpty(Model.OtherInitialNote))
+                {
+                    <div class="col-md-12 mb-3">
+                        <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Other")</h6>
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Initial Note")</label>
+                        <input asp-for="OtherInitialNote" class="form-control-plaintext" readonly />
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Achievement %")</label>
+                        <input asp-for="OtherAchievmentPercentage" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label>@myLocalizer.GetLocalizedString("Another Note")</label>
+                        <textarea asp-for="OtherAnotherNote" class="form-control"></textarea>
+                    </div>
+                }
+
+                <!-- Student Notes -->
+                <div class="form-group col-md-6">
+                    <label asp-for="StudentNote">Student Note</label>
+                    <textarea asp-for="StudentNote" class="form-control" readonly></textarea>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <button type="submit" class="btn btn-success btn-sm">@myLocalizer.GetLocalizedString("Save")</button>
+            <a asp-action="Index" asp-controller="MonthlyAchievement" class="btn btn-default btn-sm">@myLocalizer.GetLocalizedString("Back To List")</a>
+        </div>
+    </div>
+</form>
+
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,11 @@
+﻿@model Academy.Model.Dto.Post.PostDto
+
+
+<form id="deletePostForm" asp-action="Delete" asp-controller="Post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="text-center p-3">
+        <h4>@myLocalizer.GetLocalizedString("DeletePostConfirmation")</h4>
+    </div>
+
+</form>

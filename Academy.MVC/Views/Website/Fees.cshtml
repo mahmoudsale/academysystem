@@ -1,0 +1,297 @@
+  
+ @{
+    Layout = "~/Views/Shared/WebsiteLayout/_WebsiteLayout.cshtml";
+    ViewData["Title"] = myLocalizer.GetLocalizedString("Fees");
+    var isRtl = ViewBag.IsRtl ?? false;
+
+}
+
+@model List<Academy.Model.Dto.Price.PriceResponseDto>
+
+<!-- Add the same CSS styles -->
+<style>
+    .pricing-table-container {
+        padding: 40px 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .pricing-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+    
+    .pricing-header h1 {
+        color: #2c3e50;
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+    }
+    
+    .pricing-header p {
+        color: #7f8c8d;
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+    
+    .pricing-table {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+    
+    .pricing-column {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .pricing-column:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .pricing-column .header {
+        color: white;
+        padding: 25px 20px;
+        text-align: center;
+    }
+    
+    .pricing-column .header h3 {
+        font-size: 1.8rem;
+        margin-bottom: 5px;
+        font-weight: 600;
+    }
+    
+    .price {
+        padding: 25px 20px;
+        text-align: center;
+        background-color: #f8f9fa;
+    }
+    
+    .price-amount {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #2c3e50;
+    }
+    
+    .price-period {
+        color: #7f8c8d;
+        font-size: 1rem;
+        margin-top: 5px;
+    }
+    
+    .per-class {
+        color: #27ae60;
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin-top: 8px;
+    }
+    
+    .classes-per-month {
+        padding: 20px;
+        text-align: center;
+        background-color: #f1f8ff;
+        color: #2c3e50;
+        font-weight: 600;
+        font-size: 1.1rem;
+        border-top: 1px solid #eaeaea;
+    }
+    
+    .session-duration {
+        padding: 15px 20px;
+        text-align: center;
+        background-color: #f9f9f9;
+        color: #555;
+        font-weight: 500;
+        font-size: 1rem;
+    }
+    
+    .features {
+        padding: 20px;
+        flex-grow: 1;
+    }
+    
+    .features ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .features li {
+        padding: 8px 0;
+        color: #555;
+        border-bottom: 1px dashed #eee;
+    }
+    
+    .features li:last-child {
+        border-bottom: none;
+    }
+    
+    .contact {
+        padding: 25px 20px;
+        text-align: center;
+        margin-top: auto;
+    }
+    
+    .contact-btn {
+        display: inline-block;
+        background-color: #e74c3c;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+    }
+    
+    .contact-btn:hover {
+        background-color: #c0392b;
+        transform: scale(1.05);
+        color: white;
+        text-decoration: none;
+    }
+    
+    .highlight {
+        border: 3px solid #f1c40f;
+        position: relative;
+    }
+    
+    .highlight-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background-color: #f1c40f;
+        color: #333;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.8rem;
+        z-index: 10;
+    }
+    
+    .note {
+        text-align: center;
+        color: #7f8c8d;
+        font-style: italic;
+        margin-top: 30px;
+        padding: 20px;
+        max-width: 800px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    /* Color variations for each column */
+    .pricing-column:nth-child(5n+1) .header { background-color: #3498db; }
+    .pricing-column:nth-child(5n+2) .header { background-color: #2ecc71; }
+    .pricing-column:nth-child(5n+3) .header { background-color: #9b59b6; }
+    .pricing-column:nth-child(5n+4) .header { background-color: #e67e22; }
+    .pricing-column:nth-child(5n+5) .header { background-color: #e74c3c; }
+    
+    @@media (max-width: 768px) {
+        .pricing-table {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+        
+        .pricing-header h1 {
+            font-size: 2rem;
+        }
+    }
+    
+    @@media (max-width: 480px) {
+        .pricing-table {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="pricing-table-container">
+    <div class="container">
+        <div class="pricing-header">
+            <h1>@myLocalizer.GetLocalizedString("FeesStructure")</h1>
+            <p>@myLocalizer.GetLocalizedString("FeesDescription")</p>
+        </div>
+
+        <div class="pricing-table">
+            @{
+                int index = 0;
+                foreach (var price in Model)
+                {
+                    string Title = isRtl ? price.TitleAr : price.TitleEng;
+                    <div class="pricing-column @(index == 2 ? "highlight" : "")">
+                        @if (index == 2)
+                        {
+                            <div class="highlight-badge">POPULAR</div>
+                        }
+                        
+                        <div class="header">
+                            <h3> @Title</h3>
+                        </div>
+                        
+                        <div class="price">
+                            <div class="price-amount">$@price.NumberOfClassPerMonth</div>
+                            <div class="price-period">@myLocalizer.GetLocalizedString("Cost per month")</div>
+                        </div>
+                        
+                        <div class="session-duration">
+                            @price.MinutesCategory @myLocalizer.GetLocalizedString("minutes per session")
+                        </div>
+                        
+                        
+                        
+                        <div class="contact">
+                            <a asp-action="ContactUs"  asp-controller="Website" class="contact-btn">@myLocalizer.GetLocalizedString("ChoosePlan")</a>
+                        </div>
+                    </div>
+                    
+                    index++;
+                }
+            }
+        </div>
+
+    
+    </div>
+</section>
+
+
+
+ 
+
+<!-- Add JavaScript for interactivity -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add animation to pricing columns
+        const columns = document.querySelectorAll('.pricing-column');
+        columns.forEach((column, index) => {
+            column.style.opacity = '0';
+            column.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                column.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                column.style.opacity = '1';
+                column.style.transform = 'translateY(0)';
+            }, index * 100);
+        });
+        
+        // // Add click event to Choose Plan buttons
+        // document.querySelectorAll('.contact-btn').forEach(button => {
+        //     button.addEventListener('click', function(e) {
+        //         e.preventDefault();
+        //         const planTitle = this.closest('.pricing-column').querySelector('.header h3').textContent;
+        //         alert(`Thank you for your interest in the "${planTitle}" plan! Our team will contact you shortly.`);
+        //     });
+        // });
+    });
+</script>

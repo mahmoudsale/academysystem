@@ -1,0 +1,236 @@
+﻿@model Academy.Model.Dto.StudentInvoice.StudentInvoiceDetails
+@{
+    ViewData["Title"] = @myLocalizer.GetLocalizedString("InvoiceDetails");
+    bool isArabic = System.Threading.Thread.CurrentThread.CurrentUICulture.Name.StartsWith("ar");
+    CurrentUser user = (CurrentUser)ViewBag.CurrentUser;
+}
+
+<div class="col-md-12">
+    <div class="card bg-white rounded shadow-sm">
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th colspan="8" class="bg-light">@myLocalizer.GetLocalizedString("InvoiceDetails")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>@myLocalizer.GetLocalizedString("InvoiceNumber")</strong></td>
+                        <td>@Model.InvoiceDetails.MonthId</td>
+
+                        <td><strong>@myLocalizer.GetLocalizedString("StudentName")</strong></td>
+                        <td>
+                            @if (User.IsInRole("Admin") || user.IsAdmin)  // use whichever you already have
+                            {
+                                <a asp-controller="Student"
+                                   asp-action="Profile"
+                                   asp-route-id="@Model.InvoiceDetails.StudentId"
+                                   class="text-primary text-decoration-underline">
+                                    @Model.InvoiceDetails.StudentName
+                                </a>
+                            }
+                            else
+                            {
+                                <span>@Model.InvoiceDetails.StudentName</span>
+                            }
+                        </td>
+
+                        <td><strong>@myLocalizer.GetLocalizedString("Month")</strong></td>
+                        <td>@(isArabic? Model.InvoiceDetails.MonthAr: Model.InvoiceDetails.MonthEng)</td>
+
+                        <td><strong>@myLocalizer.GetLocalizedString("Year")</strong></td>
+                        <td>@Model.InvoiceDetails.YearId</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>@myLocalizer.GetLocalizedString("TotalSessions")</strong></td>
+                        <td>@Model.InvoiceDetails.TotalSessions</td>
+
+                        <td><strong>@myLocalizer.GetLocalizedString("TotalHours")</strong></td>
+                        <td>@Model.InvoiceDetails.TotalHours</td>
+
+                        <td><strong>@myLocalizer.GetLocalizedString("TotalAmount")</strong></td>
+                        <td>@Model.InvoiceDetails.TotalAmount</td>
+
+                        <td><strong>@myLocalizer.GetLocalizedString("NetAmount")</strong></td>
+                        <td>@Model.InvoiceDetails.NetAmount</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>@myLocalizer.GetLocalizedString("Status")</strong></td>
+                        <td>
+                            <span class="badge @(Model.InvoiceDetails.StatusCode == "NOTSENT" ? "bg-secondary" : Model.InvoiceDetails.StatusCode == "SENT" ? "bg-info" : "bg-success")">
+                                @(isArabic? Model.InvoiceDetails.InvoiceStatusAr: Model.InvoiceDetails.InvoiceStatusEng)
+                            </span>
+                        </td>
+
+
+
+                        <td colspan="4">
+                            @if (User.IsInRole("Admin") || user.IsAdmin)  // use whichever you already have
+                            {
+                                @if (Model.InvoiceDetails.StatusCode == "NOTSENT")
+                                {
+                                    <!-- Send Invoice Button -->
+                                    <a class="btn btn-sm btn-primary open-modal"
+                                       href="javascript:void(0)"
+                                       data-url="/Invoice/SendInvoice?studentId=@Model.InvoiceDetails.StudentId&monthId=@Model.InvoiceDetails.MonthId&yearId=@Model.InvoiceDetails.YearId"
+                                       data-title=@myLocalizer.GetLocalizedString("SendInvoice")
+                                       data-size="modal-lg"
+                                       data-callback='{"fn":"reloadInvoiceTable"}'>
+                                        <i class="fas fa-paper-plane m-1"></i> @myLocalizer.GetLocalizedString("Send")
+                                    </a>
+                                }
+                                else if (Model.InvoiceDetails.StatusCode == "SENT")
+                                {
+                                    <!-- Pay Invoice Button -->
+                                    <a class="btn btn-sm btn-success open-modal"
+                                       href="javascript:void(0)"
+                                       data-url="/Invoice/PayInvoice?studentId=@Model.InvoiceDetails.StudentId&monthId=@Model.InvoiceDetails.MonthId&yearId=@Model.InvoiceDetails.YearId"
+                                       data-title=@myLocalizer.GetLocalizedString("PayInvoice")
+                                       data-size="modal-lg"
+                                       data-callback='{"fn":"reloadInvoiceTable"}'>
+                                        <i class="fas fa-credit-card m-1"></i> @myLocalizer.GetLocalizedString("Pay")
+                                    </a>
+                                }
+                            }
+                            @if (user.IsStudent && Model.InvoiceDetails.StatusCode == "SENT")
+                            {
+                                <!-- PayPal styled button for student -->
+                                <a href="@Url.Action("CheckOut", "Paypal", new { InvoiceId = Model.InvoiceDetails.Id })"
+                                   class="btn btn-sm paypal-btn text-white d-flex align-items-center">
+                                    <img src="https://www.paypalobjects.com/webstatic/mktg/logo/pp_cc_mark_111x69.jpg"
+                                         alt="PayPal" style="height:20px; margin-right:8px;" />
+                                    @myLocalizer.GetLocalizedString("Pay")
+                                </a>
+                            }
+
+                            <!-- Download Invoice Button -->
+                            <a href="@Url.Action("DownloadInvoice", "Invoice", new { studentId = Model.InvoiceDetails.StudentId, monthId = Model.InvoiceDetails.MonthId, yearId = Model.InvoiceDetails.YearId })"
+                               class="btn btn-sm btn-secondary">
+                                <i class="fas fa-download m-1"></i>
+                            </a>
+                        </td>
+
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ================== Invoice Line Items / Sessions List ================== -->
+<div class="col-md-12 mt-4">
+    <div class="card bg-white rounded shadow-sm">
+        <div class="card-header card-header-custom">
+            <h4>@myLocalizer.GetLocalizedString("InvoiceItems")</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover text-nowrap" id="invoiceDetailsItemsList">
+                <thead>
+                    <tr>
+                        <th>@myLocalizer.GetLocalizedString("Serial")</th>
+                        <th>@myLocalizer.GetLocalizedString("SessionDate")</th>
+                        <th>@myLocalizer.GetLocalizedString("Duration")</th>
+                        <th>@myLocalizer.GetLocalizedString("Teacher")</th>
+                        <th>@myLocalizer.GetLocalizedString("Homework")</th>
+                        @*    <th>@myLocalizer.GetLocalizedString("Status")</th> *@
+                        <th>@myLocalizer.GetLocalizedString("AttendanceStatus")</th>
+                        <th>@myLocalizer.GetLocalizedString("invoiceType")</th>
+                        <th>@myLocalizer.GetLocalizedString("SessionDebitCredit")</th>
+                        <th>@myLocalizer.GetLocalizedString("Amount")</th>
+                        @*     <th>@myLocalizer.GetLocalizedString("Actions")</th> *@
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int serial = 1;
+                    }
+                    @if (Model.Sessions != null && Model.Sessions.Any())
+                    {
+                        foreach (var session in Model.Sessions)
+                        {
+                            <tr>
+                                <td>@serial</td>
+                                <td>@session.DateStudent.ToString("yyyy-MM-dd (HH:mm)")</td>
+                                <td>@session.SessionDurationForStudentInMonthlyInvoice @myLocalizer.GetLocalizedString("Minute")</td>
+                                <td>@session.TeacherName</td>
+                                <td>@(string.IsNullOrEmpty(session.HomeWork) ? "-" : session.HomeWork)</td>
+                                @*  <td>
+                                    <span class="badge bg-secondary">
+                                        @(isArabic? session.StatusAr: session.StatusEng)
+                                    </span>
+                                </td> *@
+                                <td>
+                                    <span class="badge bg-info">
+                                        @(isArabic? session.AttendenceStatusAr: session.AttendenceStatusEng)
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-primary">
+                                        @(isArabic? session.InvoiceTypeForStudentAr: session.InvoiceTypeForStudentEng)
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @if (string.IsNullOrEmpty(session.SessionDebitCredit))
+                                    {
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">
+                                            @myLocalizer.GetLocalizedString(session.SessionDebitCredit)
+                                        </span>
+                                    }
+                                </td>
+
+
+
+                                <td>@(session.SessionAmountForStudent?.ToString("0.00") ?? "0.00")</td>
+                            </tr>
+                            serial++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="9" class="text-center text-muted">
+                                @myLocalizer.GetLocalizedString("No sessions found")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/assets/src/invoice/itemslist.js"></script>
+}
+
+<style>
+    .dropdown-menu {
+        min-width: 140px;
+        font-size: 0.9rem;
+    }
+
+    .dropdown-item i {
+        width: 18px;
+        text-align: center;
+    }
+
+    .btn-light i {
+        color: #555;
+    }
+
+    .btn-light:hover {
+        background-color: #f8f9fa;
+    }
+
+    .rounded-circle {
+        background-color: #f1a9a9 !important;
+    }
+</style>

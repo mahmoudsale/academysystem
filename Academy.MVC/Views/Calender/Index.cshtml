@@ -1,0 +1,86 @@
+﻿@{
+    ViewData["Title"] = @myLocalizer.GetLocalizedString("Calendars");
+}
+
+<div class="card">
+    <div class="card-header">
+        <div class="row g-2 align-items-center">
+
+            <!-- Teacher Select -->
+            <div class="col-12 col-sm-6 mb-2">
+                <select id="TeacherId" class="form-control select2">
+                    <option value="">@myLocalizer.GetLocalizedString("Select Teacher")</option>
+                    @foreach (var teacher in ViewBag.Teachers as List<SelectListItem>)
+                    {
+                        <option value="@teacher.Value">@teacher.Text</option>
+                    }
+                </select>
+            </div>
+
+            <!-- Student Select -->
+            <div class="col-12 col-sm-6 mb-2">
+                <select id="StudentId" class="form-control select2">
+                    <option value="">@myLocalizer.GetLocalizedString("Select Student")</option>
+                    @foreach (var student in ViewBag.Students as List<SelectListItem>)
+                    {
+                        <option value="@student.Value">@student.Text</option>
+                    }
+                </select>
+            </div>
+
+            <!-- Export Button -->
+            <div class="col-12 mt-2 mt-sm-0 text-sm-end">
+                <div class="dropdown d-inline-block">
+                    <button class="btn btn-sm btn-primary dropdown-toggle"
+                            type="button"
+                            id="exportDropdown"
+                            data-toggle="dropdown">
+                        <i class="fas fa-download"></i>
+                        @myLocalizer.GetLocalizedString("Export")
+                    </button>
+                    <div class="dropdown-menu" aria-labelledby="exportDropdown">
+                        <a class="dropdown-item" href="#" id="btnExportExcel"
+                           data-url="@Url.Action("ExportToExcel", "Calender")">
+                            <i class="fas fa-file-excel mr-2"></i>
+                            @myLocalizer.GetLocalizedString("Export Teacher")
+                        </a>
+                        <a class="dropdown-item" href="#" id="btnExportPdf"
+                           data-url="@Url.Action("ExportToPdf", "Calender")">
+                            <i class="fas fa-file-pdf mr-2"></i>
+                            @myLocalizer.GetLocalizedString("Export PDF")
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="card-body">
+        <table id="calenderTable" class="table table-bordered table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>@myLocalizer.GetLocalizedString("Id")</th>
+                    <th>@myLocalizer.GetLocalizedString("Student")</th>
+                    <th>@myLocalizer.GetLocalizedString("Teacher")</th>
+                    <th>@myLocalizer.GetLocalizedString("Course")</th>
+                    <th>@myLocalizer.GetLocalizedString("StartDate")</th>
+                    <th>@myLocalizer.GetLocalizedString("CreationNote")</th>
+                    <th>@myLocalizer.GetLocalizedString("TotalHours")</th>
+                    <th>@myLocalizer.GetLocalizedString("TotalAmount")</th>
+                    <th>@myLocalizer.GetLocalizedString("Status")</th>
+                    <th>@myLocalizer.GetLocalizedString("Actions")</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data will be loaded dynamically via DataTable -->
+            </tbody>
+        </table>
+    </div>
+    <!-- /.card-body -->
+</div>
+
+@section Scripts {
+    <script src="~/assets/src/calender/index.js"></script>
+}

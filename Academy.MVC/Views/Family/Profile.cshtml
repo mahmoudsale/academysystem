@@ -1,0 +1,154 @@
+@model Academy.Model.Dto.Family.FamilyProfileViewModel
+@{
+    ViewData["Title"] = myLocalizer.GetLocalizedString("FamilyProfile");
+    CurrentUser user = (CurrentUser)ViewBag.CurrentUser;
+}
+
+<div class="row">
+    <!-- LEFT COLUMN -->
+    <div class="col-md-4">
+        @await Html.PartialAsync("_FamilyDetails", Model.FamilyDetails)
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header p-2">
+                <ul class="nav nav-pills">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#students-tab" data-toggle="tab">
+                            @myLocalizer.GetLocalizedString("Students")
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#Invoices" data-toggle="tab">
+                            @myLocalizer.GetLocalizedString("Invoice")
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#notifications" data-toggle="tab">
+                            @myLocalizer.GetLocalizedString("Notifications")
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card-body">
+                <div class="tab-content">
+                    <div class="active tab-pane" id="students-tab">
+                        <div class="card-header">
+                            <div class="row g-2 align-items-center">
+                                <h5>@myLocalizer.GetLocalizedString("Students")</h5>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>@myLocalizer.GetLocalizedString("Id")</th>
+                                        <th>@myLocalizer.GetLocalizedString("FullName")</th>
+                                        <th>@myLocalizer.GetLocalizedString("Email")</th>
+                                        <th>@myLocalizer.GetLocalizedString("Phone")</th>
+                                        <th>@myLocalizer.GetLocalizedString("Status")</th>
+                                        <th>@myLocalizer.GetLocalizedString("Actions")</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var student in Model.Students)
+                                    {
+                                        <tr>
+                                            <td>@student.Id</td>
+                                            <td>@student.FullName</td>
+                                            <td>@student.Email</td>
+                                            <td>@student.Phone</td>
+                                            <td>@student.IsActive</td>
+                                            <td>
+                                                <a asp-controller="Student" asp-action="Profile" asp-route-id="@student.Id" class="btn btn-sm btn-info">
+                                                    <i class="fas fa-eye"></i> @myLocalizer.GetLocalizedString("View")
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="Invoices">
+                        <div class="card-header">
+                            <div class="row g-2 align-items-center">
+
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-2">
+                                    <select id="YearId" class="form-control select2">
+                                        <option value="">@myLocalizer.GetLocalizedString("Select Year")</option>
+                                        @foreach (var year in ViewBag.Years as List<SelectListItem>)
+                                        {
+                                            <option value="@year.Value">@year.Text</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-2">
+                                    <select id="MonthId" class="form-control select2">
+                                        <option value="">@myLocalizer.GetLocalizedString("Select Month")</option>
+                                        @foreach (var month in ViewBag.Months as List<SelectListItem>)
+                                        {
+                                            <option value="@month.Value">@month.Text</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-2">
+                                    <select id="InvoiceStatusId" class="form-control select2">
+                                        <option value="">@myLocalizer.GetLocalizedString("Select Status")</option>
+                                        @foreach (var year in ViewBag.InvoiceStatus as List<SelectListItem>)
+                                        {
+                                            <option value="@year.Value">@year.Text</option>
+                                        }
+                                    </select>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <table id="studentProfileinvoiceTable" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>@myLocalizer.GetLocalizedString("Month")</th>
+                                        <th>@myLocalizer.GetLocalizedString("Year")</th>
+                                        <th>@myLocalizer.GetLocalizedString("TotalSessions")</th>
+                                        <th>@myLocalizer.GetLocalizedString("TotalHours")</th>
+                                        <th>@myLocalizer.GetLocalizedString("TotalAmount")</th>
+                                        <th>@myLocalizer.GetLocalizedString("NetAmount")</th>
+                                        <th>@myLocalizer.GetLocalizedString("Status")</th>
+                                        <th>@myLocalizer.GetLocalizedString("Actions")</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="notifications">
+                        <div class="card-header">
+                            <div class="row g-2 align-items-center">
+                                <h5>@myLocalizer.GetLocalizedString("Notifications")</h5>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            @await Html.PartialAsync("_Notifications", Model.Notifications)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+         
+        var invoiceUrl = '@Url.Action("LoadStudentsInvoices", "Invoice")'; 
+        var userContextIt=@Model.FamilyDetails.Id;
+    </script>
+    <script src="~/assets/src/family/profile.js"></script>
+}

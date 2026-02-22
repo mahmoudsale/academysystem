@@ -1,0 +1,136 @@
+@model IEnumerable<Academy.Model.Dto.Message.WhatsappMessageResponseDto>
+
+@{
+    ViewData["Title"] = "WhatsApp Messages";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">WhatsApp Messages</h3>
+        <div class="card-tools">
+            <a asp-action="Stats" class="btn btn-info btn-sm">
+                <i class="fas fa-chart-bar"></i> Statistics
+            </a>
+        </div>
+    </div>
+    <div class="card-body">
+        <!-- Test Message Form -->
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card card-outline card-primary">
+                    <div class="card-header">
+                        <h5 class="card-title">Send Test Message</h5>
+                    </div>
+                    <form asp-action="TestMessage" method="post" class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="text" name="phoneNumber" class="form-control" placeholder="+966501234567" required />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Message</label>
+                                    <input type="text" name="message" class="form-control" placeholder="Test message..." required />
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>&nbsp;</label>
+                                    <button type="submit" class="btn btn-success btn-block">
+                                        <i class="fab fa-whatsapp"></i> Send Test
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Table -->
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>To</th>
+                        <th>Message</th>
+                        <th>Template</th>
+                        <th>Status</th>
+                        <th>Sent Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var message in Model.OrderByDescending(m => m.SendDate))
+                        {
+                            <tr>
+                                <td>@message.Id</td>
+                                <td>@message.To</td>
+                                <td>
+                                    <span title="@message.SentMessage">
+                                        @(message.SentMessage?.Length > 50 ? message.SentMessage.Substring(0, 50) + "..." : message.SentMessage)
+                                    </span>
+                                </td>
+                                <td>@message.TemplateName</td>
+                                <td>
+                                    @switch (message.Status?.ToLower())
+                                    {
+                                        case "sent":
+                                            <span class="badge badge-success">Sent</span>
+                                            break;
+                                        case "failed":
+                                            <span class="badge badge-danger">Failed</span>
+                                            break;
+                                        case "pending":
+                                            <span class="badge badge-warning">Pending</span>
+                                            break;
+                                        default:
+                                            <span class="badge badge-secondary">@message.Status</span>
+                                            break;
+                                    }
+                                </td>
+                                <td>@message.SendDate.ToString("yyyy-MM-dd HH:mm")</td>
+                                <td>
+                                    <a asp-action="Details" asp-route-id="@message.Id" class="btn btn-info btn-sm">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                    @if (message.Status?.ToLower() == "failed")
+                                    {
+                                        <form asp-action="Resend" asp-route-id="@message.Id" method="post" class="d-inline"
+                                              onsubmit="return confirm('Are you sure you want to resend this message?')">
+                                            <button type="submit" class="btn btn-warning btn-sm">
+                                                <i class="fas fa-redo"></i> Resend
+                                            </button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center">No WhatsApp messages found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-refresh every 30 seconds
+        setInterval(function() {
+            if (!document.hidden) {
+                location.reload();
+            }
+        }, 30000);
+    </script>
+}

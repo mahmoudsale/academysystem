@@ -1,0 +1,34 @@
+@{
+    Layout = "~/Views/Shared/WebsiteLayout/_WebsiteLayout.cshtml";
+    ViewData["Title"] = myLocalizer.GetLocalizedString("Home");  
+}
+
+<section class="hero">
+    <h1>@myLocalizer.GetLocalizedString("WelcomeToOurAcademy")</h1>
+    <p>@myLocalizer.GetLocalizedString("EmpoweringMinds")</p>
+    <a href="@Url.Action("Courses", "Website")"
+        class="btn-primary">@myLocalizer.GetLocalizedString("ExploreCourses")</a>
+</section>
+
+<section class="features">
+    <h2>@myLocalizer.GetLocalizedString("WhyChooseOurAcademy")</h2>
+    <div class="feature-grid">
+        <div class="feature-item">
+            <h3>@myLocalizer.GetLocalizedString("ExpertTeachers")</h3>
+            <p>@myLocalizer.GetLocalizedString("LearnFromExperiencedEducators")</p>
+        </div>
+        <div class="feature-item">
+            <h3>@myLocalizer.GetLocalizedString("QualityEducation")</h3>
+            <p>@myLocalizer.GetLocalizedString("ComprehensiveCurriculum")</p>
+        </div>
+        <div class="feature-item">
+            <h3>@myLocalizer.GetLocalizedString("InteractiveLearning")</h3>
+            <p>@myLocalizer.GetLocalizedString("EngagingLessons")</p>
+        </div>
+    </div>
+</section>
+
+<section class="about">
+    <h2>@myLocalizer.GetLocalizedString("Aboutus")</h2>
+    <p>@myLocalizer.GetLocalizedString("AboutUsParagraph")</p>
+</section>

@@ -1,0 +1,14 @@
+﻿Hello {TeacherName},
+
+Your calendar has been successfully created at {AcademyName}.
+
+📄 Calendar Details:
+- Student Name: {StudentName} 
+- Course: {CourseName}
+- Creation Date: {Date} 
+
+📅 Weekly Schedule:
+{WeeklySchedule}
+
+Best regards,  
+The {AcademyName} Team

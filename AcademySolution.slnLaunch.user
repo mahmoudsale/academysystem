@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "APi - MVC",
+    "Projects": [
+      {
+        "Path": "Academy.API\\Academy.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Academy.MVC\\Academy.MVC.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

@@ -1,0 +1,88 @@
+@model Academy.Model.Dto.Family.FamilyResponseDto
+
+
+<div class="card bg-white border rounded shadow-sm">
+    <div class="card-body box-profile">
+        <div class="text-center">
+            <img class="profile-user-img img-fluid img-circle"
+                 src="~/assets/dist/img/user4-128x128.jpg"
+                 alt="@myLocalizer.GetLocalizedString("User profile picture")" />
+        </div>
+
+        <h3 class="profile-username text-center">@Model.FullName</h3>
+
+        <div class="text-center mb-2">
+            <span class="badge badge-info">@Model.IsActive</span>
+        </div>
+
+
+        <hr />
+
+        <div class="family-details p-3 border rounded" style="max-width: 500px;">
+            @{
+                void RenderRow(string label, object value)
+                {
+                    <div class="row mb-2 align-items-center">
+                        <div class="col-6"><strong>@myLocalizer.GetLocalizedString(label):</strong></div>
+                        @if (value != null && !string.IsNullOrWhiteSpace(value.ToString()))
+                        {
+                            <div class="col-6 text-end">@value</div>
+                        }
+                        else
+                        {
+                            <div class="col-6 text-end">
+                                <span class="badge bg-secondary">@myLocalizer.GetLocalizedString("Not Added")</span>
+                            </div>
+                        }
+                    </div>
+                ;
+                }
+
+         
+       
+
+
+                RenderRow(myLocalizer.GetLocalizedString("Username"), Model.Email);
+                RenderRow(myLocalizer.GetLocalizedString("Email"), Model.Email);
+                RenderRow(myLocalizer.GetLocalizedString("Password"), "P@ssw0rd");
+                RenderRow(myLocalizer.GetLocalizedString("WhatsAppGroup"), "whats app group"); 
+                // RenderRow(myLocalizer.GetLocalizedString("Address"), Model.CityName);
+                // RenderRow(myLocalizer.GetLocalizedString("Timezone"), Model.Timezone);
+                RenderRow(myLocalizer.GetLocalizedString("TimeDifferenceUTC"), Model.TimeDifferenceUTC);
+                RenderRow(myLocalizer.GetLocalizedString("TimeDifferenceLocaltime"), Model.TimeDifferenceLocaltime);
+                RenderRow(myLocalizer.GetLocalizedString("Language"), Model.Language);
+                 
+                RenderRow(myLocalizer.GetLocalizedString("Phone"), Model.Phone);  
+                RenderRow(myLocalizer.GetLocalizedString("SecondPhone"), Model.SecondPhone);
+                RenderRow(myLocalizer.GetLocalizedString("WalletNumber"), Model.WalletNumber);
+                RenderRow(myLocalizer.GetLocalizedString("SecondWalletNumber"), Model.SecondWalletNumber);
+                RenderRow(myLocalizer.GetLocalizedString("paypalEmail"), Model.paypalEmail);
+            }
+        </div>
+        <!-- Edit Button -->
+        <div class="text-center mt-3">
+            <a asp-action="Update" asp-route-id="@Model.Id" class="btn btn-primary">
+                <i class="fas fa-edit me-1"></i> @myLocalizer.GetLocalizedString("Edit")
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+
+<style>
+    .family-details .row {
+        padding-bottom: 5px;
+        border-bottom: 1px dashed #ccc;
+        font-size: 0.9rem !important;
+    }
+
+        .family-details .row:last-child {
+            border-bottom: none;
+        }
+
+    .family-details i {
+        width: 20px;
+    }
+</style>

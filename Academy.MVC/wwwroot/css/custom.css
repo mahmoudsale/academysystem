@@ -1,0 +1,281 @@
+/* Common Sidebar Styles - Shared across all sidebar components */
+
+/* Main sidebar container */
+.main-sidebar {
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+/* Brand link styles */
+.brand-link {
+    transition: all 0.3s ease;
+}
+
+.brand-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* User panel styles */
+.user-panel {
+    transition: all 0.3s ease;
+}
+
+.user-panel:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Navigation link styles */
+.nav-sidebar .nav-link {
+    margin: 2px 8px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-sidebar .nav-link:hover {
+    background-color: rgba(0,123,255,0.1);
+    transform: translateX(5px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.nav-sidebar .nav-link:hover::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: linear-gradient(135deg, #007bff, #6610f2);
+    border-radius: 0 4px 4px 0;
+}
+
+.nav-sidebar .nav-link.active {
+    background-color: rgba(0,123,255,0.15);
+    border-left: 4px solid #007bff;
+    font-weight: 600;
+}
+
+.nav-sidebar .nav-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.nav-sidebar p {
+    margin-left: 10px;
+    font-size: 14px;
+}
+
+/* Sidebar background */
+.sidebar {
+    background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+/* Logout link hover */
+.text-danger.nav-link:hover {
+    background-color: rgba(220,53,69,0.1);
+    color: #dc3545 !important;
+}
+
+/* Responsive adjustments */
+@media only screen and (max-width: 767.98px) {
+    .nav-sidebar .nav-link {
+        margin: 2px 4px;
+    }
+
+    .nav-sidebar p {
+        font-size: 13px;
+    }
+}
+
+/* Accessibility improvements */
+.nav-link:focus {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+.brand-link:focus {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media only screen and (prefers-contrast: high) {
+    .nav-sidebar .nav-link {
+        border: 1px solid;
+    }
+
+    .nav-sidebar .nav-link.active {
+        border-color: #007bff;
+    }
+}
+
+/* Reduced motion support */
+@media only screen and (prefers-reduced-motion: reduce) {
+    .nav-sidebar .nav-link,
+    .brand-link,
+    .user-panel {
+        transition: none;
+    }
+
+    .nav-sidebar .nav-link:hover {
+        transform: none;
+    }
+
+    .brand-link:hover,
+    .user-panel:hover {
+        transform: none;
+    }
+}
+
+/* Login page specific styles */
+.login-page {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('/assets/images/quran-background.jpg') center/cover no-repeat, linear-gradient(135deg, rgba(248,249,250,0.9) 0%, rgba(233,236,239,0.9) 100%);
+    pointer-events: none;
+}
+
+.login-card {
+    animation: slideIn 0.6s ease-out;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.login-card .card-header {
+    background: linear-gradient(135deg, #007bff, #6610f2);
+    border: none;
+    box-shadow: inset 0 -1px 0 rgba(255,255,255,0.2);
+}
+
+.login-form .form-control {
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+    background: rgba(255,255,255,0.8);
+}
+
+.login-form .form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background: white;
+    transform: translateY(-2px);
+}
+
+.input-group-text {
+    border-radius: 8px 0 0 8px;
+    border: 2px solid #e9ecef;
+    border-right: none;
+    background: #f8f9fa;
+}
+
+.login-btn {
+    background: linear-gradient(135deg, #007bff, #6610f2);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,123,255,0.3);
+    background: linear-gradient(135deg, #0056b3, #5a0fc8);
+}
+
+.login-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.login-btn:hover::before {
+    left: 100%;
+}
+
+.text-decoration-none {
+    color: #6c757d;
+    transition: all 0.3s ease;
+}
+
+.text-decoration-none:hover {
+    color: #007bff;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.custom-control-label {
+    cursor: pointer;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Admin sidebar specific styles */
+.nav-header {
+    background: rgba(255,255,255,0.8);
+    margin: 8px 8px 0 8px;
+    border-radius: 6px;
+    padding: 8px 12px !important;
+}
+
+.small-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+
+
+.dropdown-menu[aria-labelledby="exportDropdown"] {
+    display: none !important;
+}
+
+.alert-warning {
+    background-color: #fffbef;
+}
+
+
+.field-validation-error {
+    font-size: 0.85rem;
+}
+
+.alert {
+    border-radius: 6px;
+}

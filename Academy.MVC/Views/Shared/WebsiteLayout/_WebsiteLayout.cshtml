@@ -1,0 +1,207 @@
+﻿@using Microsoft.AspNetCore.Localization
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    // var cultureFeature = HttpContextAccessor.HttpContext.Features.Get<IRequestCultureFeature>();
+    // var culture = cultureFeature?.RequestCulture.Culture.Name ?? "en";
+    // var isRtl = culture.StartsWith("ar");
+    var isRtl = ViewBag.IsRtl ?? false;
+    var culture = ViewBag.Culture;
+}
+
+<!DOCTYPE html>
+<html lang="@culture" dir="@(isRtl ? "rtl" : "ltr")">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"]</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="@Url.Content("~/assets/plugins/fontawesome-free/css/all.min.css")"
+          asp-append-version="true" />
+
+    <!-- Bootstrap 4 -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Fonts -->
+    <link href="~/assets/dist/css/fonts.css" rel="stylesheet" />
+
+    <!-- Page Style -->
+    @if (isRtl)
+    {
+        <link rel="stylesheet" href="~/website/css/rtl.css" />
+    }
+    else
+    {
+        <link rel="stylesheet" href="~/website/css/ltr.css" />
+    }
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 border-bottom">
+        <div class="container">
+            @if (isRtl)
+            {
+
+
+                <!-- Toggler for mobile -->
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- NAVIGATION -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="@Url.Action("Home", "Website")">@myLocalizer.GetLocalizedString("Home")</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="@Url.Action("Teachers", "Website")">@myLocalizer.GetLocalizedString("Teachers")</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="@Url.Action("Courses", "Website")">@myLocalizer.GetLocalizedString("Courses")</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="@Url.Action("Posts", "Website")">@myLocalizer.GetLocalizedString("Posts")</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="@Url.Action("Fees", "Website")">@myLocalizer.GetLocalizedString("Fees")</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="@Url.Action("ContactUs", "Website")">@myLocalizer.GetLocalizedString("Contact Us")</a>
+                        </li> 
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link d-flex align-items-center" href="#" id="languageDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+
+                                <span id="selectedLanguage">@myLocalizer.GetLocalizedString(isRtl ? "Arabic (Egypt)" : "English")</span>
+                            </a>
+                            <ul class="dropdown-menu @(isRtl ? "dropdown-menu-start" : "dropdown-menu-end") p-0" aria-labelledby="languageDropdown">
+                                <li>
+                                    <a href="#" class="dropdown-item d-flex align-items-center language-select" data-culture="en">
+                                        <img src="~/assets/dist/img/flags/us.png" class="img-size-20 me-2 rounded-circle" /> @myLocalizer.GetLocalizedString("English")
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="dropdown-item d-flex align-items-center language-select" data-culture="ar-EG">
+                                        <img src="~/assets/dist/img/flags/sa.png" class="img-size-20 me-2 rounded-circle" /> @myLocalizer.GetLocalizedString("Arabic")
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                </div>
+
+                
+                <!-- LOGO -->
+                <a class="navbar-brand" href="@Url.Action("Home", "Website")">
+                    <img src="@Academy.Model.GlobalSiteSettings.Settings.AcademyLogo"
+                         style="height:60px;" alt="Logo" />
+                </a>
+
+
+            }
+            else
+            {
+                <!-- NAVIGATION -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="@Url.Action("Home", "Website")">@myLocalizer.GetLocalizedString("Home")</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="@Url.Action("Teachers", "Website")">@myLocalizer.GetLocalizedString("Teachers")</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="@Url.Action("Courses", "Website")">@myLocalizer.GetLocalizedString("Courses")</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="@Url.Action("Posts", "Website")">@myLocalizer.GetLocalizedString("Posts")</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="@Url.Action("Fees", "Website")">@myLocalizer.GetLocalizedString("Fees")</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="@Url.Action("ContactUs", "Website")">@myLocalizer.GetLocalizedString("Contact Us")</a>
+                        </li>
+                         
+                        <li class="nav-item dropdown">
+                            <a class="nav-link d-flex align-items-center" href="#" id="languageDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+
+                              @*   <img id="selectedFlag" src="~/assets/dist/img/flags/us.png" class="img-size-20 me-2 rounded-circle" alt="Language Flag" /> *@
+                                <span id="selectedLanguage">@myLocalizer.GetLocalizedString(isRtl ? "Arabic (Egypt)" : "English")</span>
+                            </a>
+                            <ul class="dropdown-menu @(isRtl ? "dropdown-menu-start" : "dropdown-menu-end") p-0" aria-labelledby="languageDropdown">
+                                <li>
+                                    <a href="#" class="dropdown-item d-flex align-items-center language-select" data-culture="en">
+                                        <img src="~/assets/dist/img/flags/us.png" class="img-size-20 me-2 rounded-circle" /> @myLocalizer.GetLocalizedString("English")
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="dropdown-item d-flex align-items-center language-select" data-culture="ar-EG">
+                                        <img src="~/assets/dist/img/flags/sa.png" class="img-size-20 me-2 rounded-circle" /> @myLocalizer.GetLocalizedString("Arabic")
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                </div>
+
+                <!-- Toggler for mobile -->
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- LOGO -->
+                <a class="navbar-brand" href="@Url.Action("Home", "Website")">
+                    <img src="@Academy.Model.GlobalSiteSettings.Settings.AcademyLogo"
+                         style="height:60px;" alt="Logo" />
+                </a>
+
+
+            }
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="mt-4 mb-5">
+        <div class="container">
+            @RenderBody()
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <partial name="_WebsiteFooter" />
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        var SetLanguageUrl = '@Url.Action("SetLanguage", "Home")';
+    </script>
+
+    <script src="~/assets/src/websitelayout.js"></script>
+
+</body>
+
+</html>

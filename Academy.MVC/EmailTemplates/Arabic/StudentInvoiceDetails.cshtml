@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل الفاتورة - @Model.AcademyName</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0; padding:0; font-family: 'Cairo', Arial, sans-serif; background-color:#f4f7fc; color:#333;">
+
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f4f7fc" style="min-width:100%;">
+        <tr>
+            <td align="center" style="padding:20px;">
+
+                <!-- Main Container -->
+                <table width="600" cellpadding="20" cellspacing="0" border="0" bgcolor="#ffffff" style="border-radius:8px; max-width:900px; width:100%;">
+
+                    <!-- Header -->
+                    <tr>
+                        <td align="center" bgcolor="#007b83" style="padding:30px; color:white; border-radius:8px 8px 0 0;">
+                            
+                            <h2 style="margin:0; font-size:24px; font-weight:700; color:white;">تفاصيل الفاتورة</h2>
+                        </td>
+                    </tr>
+
+                    <!-- Invoice Info -->
+                    <tr>
+                        <td style="padding:20px; font-size:16px; line-height:1.6;">
+                            <p><strong>رقم الفاتورة:</strong> @Model.InvoiceDetails.MonthId</p>
+                            <p><strong>اسم الطالب:</strong> @Model.InvoiceDetails.StudentName</p>
+                            <p><strong>الشهر:</strong> @Model.InvoiceDetails.MonthEng</p>
+                            <p><strong>السنة:</strong> @Model.InvoiceDetails.YearId</p>
+                            <p><strong>عدد الجلسات:</strong> @Model.InvoiceDetails.TotalSessions</p>
+                            <p><strong>إجمالي الساعات:</strong> @Model.InvoiceDetails.TotalHours</p>
+                            <p><strong>الإجمالي:</strong> @Model.InvoiceDetails.TotalAmount</p>
+                            <p><strong>صافي المبلغ:</strong> @Model.InvoiceDetails.NetAmount</p> 
+                        </td>
+                    </tr>
+
+                    
+
+                    <!-- PDF Download Button -->
+                    <tr>
+                        <td align="center" style="padding:20px;">
+                            <a href="@Model.PdfUrl" target="_blank" style="background-color:#007b83; color:white; text-decoration:none; padding:12px 25px; border-radius:25px; font-weight:bold; display:inline-block;">
+                                تحميل الفاتورة بصيغة PDF
+                            </a>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td align="center" bgcolor="#f1f1f1" style="padding:15px; font-size:12px; color:#777; border-radius:0 0 8px 8px;">
+                            <p style="margin:5px 0;">@Model.AcademyName © @Model.CurrentYear — Empowering Online Quran & Arabic Learning</p>
+                            <p style="margin:5px 0;">
+                                Email: <a href="mailto:@Model.AcademyEmail" style="color:#007b83;">@Model.AcademyEmail</a> |
+                                WhatsApp: <a href="https://wa.me/@Model.AcademyPhone" style="color:#007b83;">@Model.AcademyPhone</a>
+                            </p>
+                            <p style="margin:5px 0;">
+                                <a href="@Model.AcademyWebsite" target="_blank" style="color:#007b83; text-decoration:none;">@Model.AcademyWebsite</a>
+                            </p>
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

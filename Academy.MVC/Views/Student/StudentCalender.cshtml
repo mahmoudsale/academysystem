@@ -1,0 +1,131 @@
+﻿@model List<SelectListItem>
+@{
+    ViewData["Title"] = myLocalizer.GetLocalizedString("StudentCalender");
+    var user = (CurrentUser)ViewBag.CurrentUser;
+    bool isArabic = System.Threading.Thread.CurrentThread.CurrentUICulture.Name.StartsWith("ar");
+}
+
+<div class="card">
+    @if (user.IsAdmin)
+    {
+        <div class="card-header d-flex justify-content-between align-items-center">
+
+            <div class="form-inline">
+                <label for="studentSelect" class="mr-2 font-weight-bold">
+                    @myLocalizer.GetLocalizedString("Select Student:")
+                </label>
+                <select id="studentSelect" class="form-control select2" asp-items="Model">
+                    <option value="">@myLocalizer.GetLocalizedString("Please Select")</option>
+                </select>
+            </div>
+
+        </div>
+    }
+    <div class="card-header">
+        <ul class="nav nav-tabs card-header-tabs" id="calendarTabs" role="tablist">
+
+            <li class="nav-item">
+                <a class="nav-link active"
+                   id="timeline-tab"
+                   data-toggle="tab"
+                   href="#timelineTabContent"
+                   role="tab"
+                   aria-controls="timelineTabContent"
+                   aria-selected="false">
+                    @myLocalizer.GetLocalizedString("Timeline")
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link"
+                   id="calendar-tab"
+                   data-toggle="tab"
+                   href="#calendarTabContent"
+                   role="tab"
+                   aria-controls="calendarTabContent"
+                   aria-selected="true">
+                    @myLocalizer.GetLocalizedString("Calendar")
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="card-body">
+        <div class="tab-content" id="calendarTabsContent">
+            <div class="tab-pane fade show active"
+                 id="timelineTabContent"
+                 role="tabpanel"
+                 aria-labelledby="timeline-tab">
+
+                <div id="timelineMessage" class="text-center text-muted mt-5">
+                    @myLocalizer.GetLocalizedString("Please select a student to show the timeline.")
+                </div>
+
+                <div class="timelineView" style="display:none;"></div>
+
+                <input type="hidden" id="current-date" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+
+                 <div class="d-flex justify-content-between align-items-center mt-4 d-none">
+                <button id="prev-btn" class="btn btn-outline-primary btn-sm">
+                    @if (isArabic)
+                    {
+                        <i class="fas fa-chevron-right"></i> @myLocalizer.GetLocalizedString("Previous")
+                    }
+                    else
+                    {
+                        <i class="fas fa-chevron-left"></i> @myLocalizer.GetLocalizedString("Previous")
+                    }
+                </button>
+
+                <h6 id="timeline-date" class="mb-0 font-weight-bold text-center">
+                    @DateTime.Now.ToString("MMMM yyyy")
+                </h6>
+
+                <div>
+                    <button id="today-btn" class="btn btn-outline-secondary btn-sm">
+                        @myLocalizer.GetLocalizedString("Today")
+                    </button>
+
+                    <button id="next-btn" class="btn btn-outline-primary btn-sm">
+                        @if (isArabic)
+                        {
+                            @myLocalizer.GetLocalizedString("Next") <i class="fas fa-chevron-left"></i>
+                        }
+                        else
+                        {
+                            @myLocalizer.GetLocalizedString("Next") <i class="fas fa-chevron-right"></i>
+                        }
+                    </button>
+                </div>
+            </div>
+            </div>
+            <div class="tab-pane fade"
+                 id="calendarTabContent"
+                 role="tabpanel"
+                 aria-labelledby="calendar-tab">
+
+                <div id="calendarMessage" class="text-center text-muted mt-5">
+                    @myLocalizer.GetLocalizedString("Please select a student to show the calendar.")
+                </div>
+
+                <div id="calendarContainer" style="display:none;">
+                    <partial name="_Calender" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section Scripts {
+    <script>
+        var url = '@Url.Action("LoadSessionsTimeLine", "Session")';
+        var calenderUrl = '@Url.Action("LoadSessionsCalender", "Session")';
+        var isAdmin = @user.IsAdmin.ToString().ToLower(); // true or false
+        var currentUserContextId = @user.UserContextId; // number
+         var fromView="studentCalenderView";
+    </script>
+    <script src="~/assets/src/session/calenderandtimelineview.js"></script>
+}
+
+

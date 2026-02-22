@@ -1,0 +1,30 @@
+@{
+    Layout = "~/Views/Shared/WebsiteLayout/_WebsiteLayout.cshtml";
+    ViewData["Title"] = myLocalizer.GetLocalizedString("Our Expert Teachers");
+}
+
+@model List<Academy.Model.Dto.Teacher.TeacherResponseDto>
+
+<section class="teachers">
+    <div class="container">
+        <div class="teachers-header text-center">
+            <h1>@myLocalizer.GetLocalizedString("Our Expert Teachers")</h1>
+            <p>@myLocalizer.GetLocalizedString("Learn from the best educators in their fields.")</p>
+        </div>
+
+        <div class="teacher-grid">
+            @foreach (var teacher in Model)
+            {
+                <div class="teacher-card">
+                    <div class="teacher-image">
+                        <img src="@teacher.ImageUrl" alt="@teacher.FullName" class="img-fluid" />
+                    </div>
+                    <div class="teacher-content">
+                        <h3>@teacher.FullName</h3>
+                        <p class="teacher-specialty">@teacher.Description</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

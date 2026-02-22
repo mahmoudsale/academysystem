@@ -1,0 +1,39 @@
+﻿@model Academy.Model.Dto.Teacher.UnavailableSlotDto
+
+<form id="unavailableSlotForm"
+      method="post"
+      asp-action="UnavailableSlotForm"
+      asp-controller="Teacher">
+
+    <!-- Hidden fields for post -->
+    <input type="hidden" asp-for="TeacherId" />
+    <input type="hidden" asp-for="Start" />
+    <input type="hidden" asp-for="End" />
+
+    @if (Model != null)
+    {
+        <div class="p-3">
+
+            <h5 class="mb-3 text-primary">
+                @myLocalizer.GetLocalizedString("Unavailable Time Slot")
+            </h5>
+
+            <p class="mb-2">
+                <strong>@myLocalizer.GetLocalizedString("Start"):</strong>
+                <span>@Model.Start.ToString("yyyy-MM-dd HH:mm")</span>
+            </p>
+
+            <p class="mb-2">
+                <strong>@myLocalizer.GetLocalizedString("End"):</strong>
+                <span>@Model.End.ToString("yyyy-MM-dd HH:mm")</span>
+            </p>
+
+        </div>
+    }
+    else
+    {
+        <p class="text-muted">
+            @myLocalizer.GetLocalizedString("NoUnavailableSlots")
+        </p>
+    }
+</form>

@@ -1,0 +1,63 @@
+﻿@model List<Academy.Model.Dto.Calender.CalenderResponseDto>
+@{
+
+    bool IsArabic = true;
+}
+<table class="table table-hover text-nowrap">
+    <thead>
+        <tr>
+            <th>@myLocalizer.GetLocalizedString("Student Name")</th>
+            <th>@myLocalizer.GetLocalizedString("Course")</th>
+            <th>@myLocalizer.GetLocalizedString("StudentStatus")</th>
+            <th>@myLocalizer.GetLocalizedString("CalenderStatus")</th>
+            <th>@myLocalizer.GetLocalizedString("ShowTimetable")</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model == null || !Model.Any())
+        {
+            <tr>
+                <td colspan="6" class="text-center py-5">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="mt-2 text-muted">
+                            @myLocalizer.GetLocalizedString("No Rows")
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        }
+        else
+        {
+            foreach (var calender in Model)
+            {
+                <tr>
+                    <td>
+                        <a href="@Url.Action("Profile", "Student", new { id = calender.StudentId })"
+                           class="text-primary text-decoration-underline">
+                            @calender.StudentName
+                        </a>
+                    </td>
+                    <td>
+                        <a asp-action="CalenderDetails" asp-controller="Calender" asp-route-id="@calender.Id">
+                            @calender.CourseName
+                        </a>
+                    </td>
+                    <td>@calender.CalenderStatus</td>
+                    <td>@calender.CalenderStatus</td>
+                    <td>
+                        <a class="dropdown-item text-secondary open-modal"
+                           href="javascript:void(0)"
+                           data-url="@Url.Action("ManageCalender", "Calender", new { id = calender.Id, Type = "ShowTimeTable" })"
+                           data-title="@myLocalizer.GetLocalizedString("ShowTimetable")"
+                           data-size="modal"
+                           data-hide-save-button="true"
+                           data-callback='{"fn":"reloadCalendarTable"}'>
+                            <i class="fas fa-calendar-alt m-2"></i> 
+                        </a>
+                    </td>
+
+                </tr>
+            }
+        }
+    </tbody>
+</table>

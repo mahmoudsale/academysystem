@@ -1,0 +1,11 @@
+﻿@model int
+
+
+<form id="activateDeActivateTeacherForm" asp-action="DOActivateDeActivateTeacher" asp-controller="Teacher">
+    <input type="hidden" name="Id" asp-for="@Model" />
+
+    <div class="text-center p-3">
+        <h4>@myLocalizer.GetLocalizedString("ActivateDeactivateConfirmation")</h4>
+    </div>
+
+</form>

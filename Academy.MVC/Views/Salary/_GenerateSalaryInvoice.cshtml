@@ -1,0 +1,29 @@
+﻿@model Academy.Model.Dto.Salary.TeacherResponseSalaryDto
+
+<form id="generateSalaryInvoiceForm" method="post" asp-action="GenerateSalaryInvoice" asp-controller="Salary">
+    <div class="p-2 text-center">
+
+        <div class="text-center mb-5">
+            <i class="fas fa-file-invoice-dollar text-primary fa-3x mb-3"></i>
+            <h5 class="fw-bold mb-2">@myLocalizer.GetLocalizedString("GenerateSalaryInvoice")</h5>
+            <p class="text-muted fs-6 mb-3">
+                @myLocalizer.GetLocalizedString("ConfirmGenerateSalaryInvoicePart1")
+                <strong class="text-dark">@Model.TeacherName</strong>
+                <strong>@Model.Month/@Model.Year</strong>
+            </p>
+            <div class="fs-5 fw-bold text-dark">
+                @myLocalizer.GetLocalizedString("TotalSalary"): @Model.TotalSalary.ToString("0.00") @Model.CurrencyName
+            </div>
+        </div>
+         
+
+        <!-- Hidden fields to submit -->
+        <input type="hidden" name="TeacherId" value="@Model.TeacherId" />
+        <input type="hidden" name="Month" value="@Model.Month" />
+        <input type="hidden" name="Year" value="@Model.Year" />
+        <input type="hidden" name="TotalSessions" value="@Model.TotalSessions" />
+        <input type="hidden" name="TotalHours" value="@Model.TotalHours" />
+        <input type="hidden" name="TotalSalary" value="@Model.TotalSalary" />
+    </div>
+</form>
+

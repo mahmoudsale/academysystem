@@ -1,0 +1,2338 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="c" xml:space="preserve">
+    <value>يناير</value>
+  </data>
+  <data name="10" xml:space="preserve">
+    <value>أكتوبر</value>
+  </data>
+  <data name="11" xml:space="preserve">
+    <value>نوفمبر</value>
+  </data>
+  <data name="12" xml:space="preserve">
+    <value>ديسمبر</value>
+  </data>
+  <data name="2" xml:space="preserve">
+    <value>فبراير</value>
+  </data>
+  <data name="3" xml:space="preserve">
+    <value>مارس</value>
+  </data>
+  <data name="4" xml:space="preserve">
+    <value>أبريل</value>
+  </data>
+  <data name="5" xml:space="preserve">
+    <value>مايو</value>
+  </data>
+  <data name="6" xml:space="preserve">
+    <value>يونيو</value>
+  </data>
+  <data name="7" xml:space="preserve">
+    <value>يوليو</value>
+  </data>
+  <data name="8" xml:space="preserve">
+    <value>أغسطس</value>
+  </data>
+  <data name="9" xml:space="preserve">
+    <value>سبتمبر</value>
+  </data>
+  <data name="A user with this login already exists." xml:space="preserve">
+    <value>يوجد مستخدم بهذا الإسم المستخدم مسبقاً</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>من نحن</value>
+  </data>
+  <data name="AboutOurTeacher" xml:space="preserve">
+    <value>مدرسوا أكاديمية البيان</value>
+  </data>
+  <data name="AboutOurTeacherParagraph1" xml:space="preserve">
+    <value>أكاديمية البيان يتمتع بفريق عمل يضم العديد من المعلمين الذين هم خبراء في مجال اللغة العربية وتحفيظ القرآن الكريم والسيرة النبوية. يجب على كل معلم أن يكون متخصصًا في مجاله ويمتلك الخبرة اللازمة لتدريس الطلاب</value>
+  </data>
+  <data name="AboutOurTeacherParagraph2" xml:space="preserve">
+    <value>يتم اختيار المعلمين بعناية كبيرة من خلال المقابلات الشاملة التي تشمل المعرفة الأساسية لللغة العربية، الأداء في التحفيظ الصحيح للقرآن الكريم والسيرة النبوية، الخبرة التدريسية والمهارات التدريسية اللازمة</value>
+  </data>
+  <data name="AboutOurTeacherParagraph3" xml:space="preserve">
+    <value>يتم تدريب المعلمين بشكل دائم لتحسين الجودة التدريسية وتطوير المهارات التدريسية الخاصة بهم، كي يتمكنوا من تقديم الدروس التعليمية الأكثر فعالية للطلاب</value>
+  </data>
+  <data name="AboutOurTeacherParagraph4" xml:space="preserve">
+    <value>في الأساس، يشكل المعلمون في أكاديمية البيان الشعبة الرئيسية التي تدير الأنشطة التعليمية وتضمن الجودة العالية التي يتوقعها الطلاب</value>
+  </data>
+  <data name="Aboutus" xml:space="preserve">
+    <value>من نحن</value>
+  </data>
+  <data name="Academy" xml:space="preserve">
+    <value>أكاديمية البيان</value>
+  </data>
+  <data name="AcademyDescriptionHeader" xml:space="preserve">
+    <value>ماذا عن أكاديمية البيان ؟</value>
+  </data>
+  <data name="AcademyDescriptionParagraph" xml:space="preserve">
+    <value>أكاديمية البيان هي مؤسسة تعليمية متخصصة في تعليم اللغة العربية وتحفيظ القرءان الكريم والسيرة النبوية. هي تهدف إلى تزويد الطلاب بالمهارات اللغوية اللازمة لتحديد المعاني الدقيقة من النصوص العربية وتحفيظ القرءان الكريم والسيرة النبوية بشكل صحيح. يعتبر الطلاب الذين يدرسون في هذه الأكاديمية كثيراً من الشباب الذين يشتهرون بجدارة اللغة العربية والإحتراف في التحفيظ الصحيح للقرءان الكريم والسيرة النبوية</value>
+  </data>
+  <data name="AcademySliderDesc" xml:space="preserve">
+    <value>سهولة ومتعة تعلّم القرآن واللغة العربية مع شبكة البيان</value>
+  </data>
+  <data name="AcademySliderDesc2" xml:space="preserve">
+    <value>تعلّم وتدبر القرآن، وارتق بالدرجات مع كل آية تقرؤها.</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>غير مصرح لك</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>حسابك</value>
+  </data>
+  <data name="AccountSetting" xml:space="preserve">
+    <value>ضبط الحساب</value>
+  </data>
+  <data name="AccountStatement_CourseName" xml:space="preserve">
+    <value>المادة</value>
+  </data>
+  <data name="AccountStatement_StudentName" xml:space="preserve">
+    <value>الطالب</value>
+  </data>
+  <data name="AccountStatement_TeacherName" xml:space="preserve">
+    <value>المدرس</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>الإجراءات</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>نشط</value>
+  </data>
+  <data name="AddDocumentToUser" xml:space="preserve">
+    <value>إضافة كتب</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>مدير</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>كل</value>
+  </data>
+  <data name="AllCourses" xml:space="preserve">
+    <value>المواد</value>
+  </data>
+  <data name="AllCoursesList" xml:space="preserve">
+    <value>المواد</value>
+  </data>
+  <data name="An unknown failure has occurred." xml:space="preserve">
+    <value>حدث خطأ ما</value>
+  </data>
+  <data name="Arabic (Egypt)" xml:space="preserve">
+    <value>العربية</value>
+  </data>
+  <data name="Are You Sure To Delete" xml:space="preserve">
+    <value>متأكد من الحذف؟</value>
+  </data>
+  <data name="AreYouSureToActivate" xml:space="preserve">
+    <value>متأكد من تفعيل المستخدم ؟</value>
+  </data>
+  <data name="AreYouSureToDeactivateUser" xml:space="preserve">
+    <value>متأكد من قفل المستخدم ؟</value>
+  </data>
+  <data name="AreYouSureToEndMeeting" xml:space="preserve">
+    <value>هل أنت متأكد من إنهاء الجلسة</value>
+  </data>
+  <data name="AreYouSureToStartMeeting" xml:space="preserve">
+    <value>هل أنت متأكد من بدأ الاجتماع ؟</value>
+  </data>
+  <data name="AskQuestion" xml:space="preserve">
+    <value>اسأل سؤال</value>
+  </data>
+  <data name="AskQuestionTitle" xml:space="preserve">
+    <value>اسأل سؤال وسيتم الرد عليك</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>الخلف</value>
+  </data>
+  <data name="Back To List" xml:space="preserve">
+    <value>العودة للقائمة</value>
+  </data>
+  <data name="Blog" xml:space="preserve">
+    <value>مدونتنا</value>
+  </data>
+  <data name="Blogs" xml:space="preserve">
+    <value>أهم المقالات</value>
+  </data>
+  <data name="BookNow" xml:space="preserve">
+    <value>سجل الأن</value>
+  </data>
+  <data name="brandName" xml:space="preserve">
+    <value>أكاديمية البيان</value>
+  </data>
+  <data name="brandSubTitle" xml:space="preserve">
+    <value>عادة ما يتم الرد خلال ساعة</value>
+  </data>
+  <data name="btnDelete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="btnDraft" xml:space="preserve">
+    <value>مسودة</value>
+  </data>
+  <data name="btnEdit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="btnLogin" xml:space="preserve">
+    <value>دخول</value>
+  </data>
+  <data name="btnPublish" xml:space="preserve">
+    <value>تدشين</value>
+  </data>
+  <data name="btnSave" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="CancelSctudentSchedule" xml:space="preserve">
+    <value>إلغاء الجلسة</value>
+  </data>
+  <data name="CancelSessionNote" xml:space="preserve">
+    <value>ملاحظات إلغاء الجلسة</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>التتصنيفات</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>التصنيف</value>
+  </data>
+  <data name="CategoryId" xml:space="preserve">
+    <value>كود</value>
+  </data>
+  <data name="CategoryTitleAr" xml:space="preserve">
+    <value>العنوان العربي</value>
+  </data>
+  <data name="CategoryTitleEng" xml:space="preserve">
+    <value>العنوان الانجليزي</value>
+  </data>
+  <data name="ChangePassword" xml:space="preserve">
+    <value>تغيير كلمة السر</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>المدينة</value>
+  </data>
+  <data name="CityList" xml:space="preserve">
+    <value>قائمة المدن</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="CloseSessionNote" xml:space="preserve">
+    <value>ملاحظات أغلاق الجلسة</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>تأكيد</value>
+  </data>
+  <data name="ConfirmCancelSchedule" xml:space="preserve">
+    <value>تأكيد إلغاء الجلسة</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>تواص معنا</value>
+  </data>
+  <data name="ContactNumbers" xml:space="preserve">
+    <value>أرقام ووسائل التواصل</value>
+  </data>
+  <data name="Contactparagraph1" xml:space="preserve">
+    <value>أكاديمية البيان هي مؤسسة تعليمية مخصصة لتقديم تعليم إسلامي عالي الجودة للطلاب من جميع الأعمار. سواء كنت مسلمًا جديدًا تبحث عن تعلم أساسيات الدين، أو طالبًا متقدمًا في دراسات الإسلام تسعى إلى تعميق معرفتك، فإن أكاديمية البيان تقدم مجموعة واسعة من الدورات والبرامج لتلبية احتياجاتك.</value>
+  </data>
+  <data name="Contactparagraph2" xml:space="preserve">
+    <value>في أكاديمية البيان، نؤمن بأن التعليم الإسلامي ضروري لتطوير هوية مسلمة قوية وبناء أساس صلب للنمو الروحي. ولهذا السبب، نقدم مجموعة متنوعة من الدروس والبرامج التي تغطي مجالات مختلفة، بدءًا من دراسة القرآن الكريم واللغة العربية، وصولاً إلى تاريخ الإسلام والقضايا المعاصرة التي تواجه المسلمين اليوم.</value>
+  </data>
+  <data name="Contactparagraph3" xml:space="preserve">
+    <value>يعمل مدرسونا ذوو الخبرة والمعرفة على مساعدة الطلاب على تحقيق أهدافهم وتحقيق إمكاناتهم الكاملة. نحن نسعى لخلق بيئة تعليمية داعمة وودية تشجع على التفاعل والنقاش، وتعزز التعلم من بعضهم البعض.</value>
+  </data>
+  <data name="Contactparagraph4" xml:space="preserve">
+    <value>سواء كنت ترغب في الانضمام إلى دورة واحدة أو التسجيل في برنامج بدوام كامل، فإن أكاديمية البيان هنا لمساعدتك في رحلتك من التعلم والنمو الروحي. نحن نرحب بالطلاب من جميع الخلفيات ومستويات الخبرة، ونتطلع إلى التواصل معك. لا تتردد في الاتصال بنا إذا كان لديك أي أسئلة أو ترغب في معرفة المزيد عن برامجنا وخدماتنا.</value>
+  </data>
+  <data name="ContactUs" xml:space="preserve">
+    <value>تواصل معنا</value>
+  </data>
+  <data name="ContactusviaWhatsApp" xml:space="preserve">
+    <value>راسلنا من خلال الواتساب</value>
+  </data>
+  <data name="CourseDescription" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="CourseImage" xml:space="preserve">
+    <value>المادة</value>
+  </data>
+  <data name="CourseList" xml:space="preserve">
+    <value>قائمة المواد</value>
+  </data>
+  <data name="Courses" xml:space="preserve">
+    <value>المواد</value>
+  </data>
+  <data name="CoursesList" xml:space="preserve">
+    <value>قائمة المواد</value>
+  </data>
+  <data name="CourseTitle" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="CreateCategory" xml:space="preserve">
+    <value>إضافة تصنيف جديد</value>
+  </data>
+  <data name="CreateCity" xml:space="preserve">
+    <value>إضافة مدينة</value>
+  </data>
+  <data name="CreateCourse" xml:space="preserve">
+    <value>إضافة مادة جديدة</value>
+  </data>
+  <data name="CreateDocument" xml:space="preserve">
+    <value>إضافة وثيقة / كتاب</value>
+  </data>
+  <data name="CreateDocumentCategory" xml:space="preserve">
+    <value>إضافة تصنيف</value>
+  </data>
+  <data name="CreateNew" xml:space="preserve">
+    <value>إضافة جديد</value>
+  </data>
+  <data name="CreateNewSchedule" xml:space="preserve">
+    <value>إضافة جدول لطال</value>
+  </data>
+  <data name="CreateNewStudent" xml:space="preserve">
+    <value>إضافة طالب جديد</value>
+  </data>
+  <data name="CreateNewTeacher" xml:space="preserve">
+    <value>إضافة مدرس جديد</value>
+  </data>
+  <data name="CreateNewFamily" xml:space="preserve">
+    <value>إضافة عائلة جديدة</value>
+  </data>
+  <data name="CreateNewUser" xml:space="preserve">
+    <value>إضافة مستخدم جديد</value>
+  </data>
+  <data name="CreatePost" xml:space="preserve">
+    <value>إضافة مقال جديد</value>
+  </data>
+  <data name="CreatePostCategory" xml:space="preserve">
+    <value>إضافة تصنيف جديد</value>
+  </data>
+  <data name="CreatePriceList" xml:space="preserve">
+    <value>إضافة قائمة أسعار جديدة</value>
+  </data>
+  <data name="CreateQuestion" xml:space="preserve">
+    <value>إضافة سؤال جديد</value>
+  </data>
+  <data name="CreateSlider" xml:space="preserve">
+    <value>إضافة صورة</value>
+  </data>
+  <data name="CreateStudent" xml:space="preserve">
+    <value>إضافة بيانات طالب</value>
+  </data>
+  <data name="CreateTeacher" xml:space="preserve">
+    <value>إضافة مدرس</value>
+  </data>
+  <data name="CreateUser" xml:space="preserve">
+    <value>إضافة مستخدم جديد</value>
+  </data>
+  <data name="ctaText" xml:space="preserve">
+    <value>أبدأ المحادثة</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>لوحة المعلومات</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="dayago" xml:space="preserve">
+    <value>يوم</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="DeleteSchedule" xml:space="preserve">
+    <value>حذف جلسة</value>
+  </data>
+  <data name="DeleteScheduleDesc" xml:space="preserve">
+    <value>تم حذف جدول</value>
+  </data>
+  <data name="DescriptionArabic" xml:space="preserve">
+    <value>الوصف العربي</value>
+  </data>
+  <data name="DescriptionArabicIsRequired" xml:space="preserve">
+    <value>الوصف العربي مطلوب</value>
+  </data>
+  <data name="DescriptionEnglish" xml:space="preserve">
+    <value>الوصف الانجليزي</value>
+  </data>
+  <data name="DescriptionEnglishIsRequired" xml:space="preserve">
+    <value>الوصف الانجليزي مطلوب </value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>تفاصيل</value>
+  </data>
+  <data name="DiscoverMore" xml:space="preserve">
+    <value>استكشف المزيد</value>
+  </data>
+  <data name="DocumentCategoryList" xml:space="preserve">
+    <value>قائمة تصنيف الوثائق</value>
+  </data>
+  <data name="Documents" xml:space="preserve">
+    <value>الوثائق</value>
+  </data>
+  <data name="download" xml:space="preserve">
+    <value>pdf</value>
+  </data>
+  <data name="DownloadDocument" xml:space="preserve">
+    <value>تحميل</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>مسودة</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="EditCategory" xml:space="preserve">
+    <value>تعديل بيانات تصنيف</value>
+  </data>
+  <data name="EditCity" xml:space="preserve">
+    <value>تعديل مدينة</value>
+  </data>
+  <data name="EditCourse" xml:space="preserve">
+    <value>تعديل بيانات مادة</value>
+  </data>
+  <data name="EditDocument" xml:space="preserve">
+    <value>تعديل بيانات وثيقة / كتاب</value>
+  </data>
+  <data name="EditDocumentCategory" xml:space="preserve">
+    <value>تعديل تصنيف</value>
+  </data>
+  <data name="EditPost" xml:space="preserve">
+    <value>تعديل بيانات مقال</value>
+  </data>
+  <data name="EditPostCategory" xml:space="preserve">
+    <value>تعديل بيانات تصنيف</value>
+  </data>
+  <data name="EditPriceList" xml:space="preserve">
+    <value>تعديل قائمة أسعار</value>
+  </data>
+  <data name="EditQuestion" xml:space="preserve">
+    <value>تعديل سؤال</value>
+  </data>
+  <data name="EditSchedule" xml:space="preserve">
+    <value>تعديل جلسة</value>
+  </data>
+  <data name="EditScheduleDesc" xml:space="preserve">
+    <value>تم تعديل بيانات جدول لك</value>
+  </data>
+  <data name="EditSlider" xml:space="preserve">
+    <value>تعديل صورة</value>
+  </data>
+  <data name="EditStudent" xml:space="preserve">
+    <value>تعديل بيانات طالب</value>
+  </data>
+  <data name="EditStudentSchedule" xml:space="preserve">
+    <value>تعديل جدول طالب</value>
+  </data>
+  <data name="EditTeacher" xml:space="preserve">
+    <value>تعديل بيانات مدرس</value>
+  </data>
+  <data name="Email {0} is already taken." xml:space="preserve">
+    <value>البريد الالكتروني {0} محجوز بالفعل</value>
+  </data>
+  <data name="Email {0} is invalid." xml:space="preserve">
+    <value>البريد الإلكتروني {0} غير صالح</value>
+  </data>
+  <data name="EmailAlreadyExist" xml:space="preserve">
+    <value>البريد الالكتروني مسجل من قبل</value>
+  </data>
+  <data name="EmptyDataTable" xml:space="preserve">
+    <value>لا يوجد بيانات</value>
+  </data>
+  <data name="EndSchedule" xml:space="preserve">
+    <value>إنهاء الجلسة</value>
+  </data>
+  <data name="EndScheduleDesc" xml:space="preserve">
+    <value>تم إنهاء الجلسة</value>
+  </data>
+  <data name="entries" xml:space="preserve">
+    <value>سجلات</value>
+  </data>
+  <data name="FileName" xml:space="preserve">
+    <value>عنوان الكتاب</value>
+  </data>
+  <data name="FilteredFrom" xml:space="preserve">
+    <value>Filtered From</value>
+  </data>
+  <data name="First" xml:space="preserve">
+    <value>الاول</value>
+  </data>
+  <data name="ForgetPassword" xml:space="preserve">
+    <value>تذكرني لاحق؟</value>
+  </data>
+  <data name="Forgotpassword" xml:space="preserve">
+    <value>نسيت كلمة المرور</value>
+  </data>
+  <data name="FromTime" xml:space="preserve">
+    <value>من ساعة</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="generalSettingTab" xml:space="preserve">
+    <value>العامة</value>
+  </data>
+  <data name="HelpCenter" xml:space="preserve">
+    <value>مركز المساعدة</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="HomeWorkNote" xml:space="preserve">
+    <value>الواجب</value>
+  </data>
+  <data name="Hour" xml:space="preserve">
+    <value>ساعة</value>
+  </data>
+  <data name="hourago" xml:space="preserve">
+    <value>ساعة</value>
+  </data>
+  <data name="HourAmount" xml:space="preserve">
+    <value>سعر الساعة</value>
+  </data>
+  <data name="IhaveaquestionaboutAlBayanAcademy" xml:space="preserve">
+    <value>السلام عليكم. لدي استفسار حول أكاديمية البيان</value>
+  </data>
+  <data name="InActive" xml:space="preserve">
+    <value>غير نشط</value>
+  </data>
+  <data name="InActiveUser" xml:space="preserve">
+    <value>المستخدم غير نشط الرجاء الاتصال بالمدير</value>
+  </data>
+  <data name="Incorrect password." xml:space="preserve">
+    <value>كلمة مرور غير صحيحة</value>
+  </data>
+  <data name="InternalServerError" xml:space="preserve">
+    <value>حدث خطأ ما ز يرجي المحاولة لاحقا</value>
+  </data>
+  <data name="invaldusername" xml:space="preserve">
+    <value>من فضلك تأكد من إسم المستخدم</value>
+  </data>
+  <data name="Invalid token." xml:space="preserve">
+    <value>توكن خطأ</value>
+  </data>
+  <data name="InValiduserName" xml:space="preserve">
+    <value>اسم المستخدم أو كلمة المرور غير صحيحة.</value>
+  </data>
+  <data name="InValidUserPassword" xml:space="preserve">
+    <value>بيانات دخول غير صحيحة</value>
+  </data>
+  <data name="Last" xml:space="preserve">
+    <value>الاخير</value>
+  </data>
+  <data name="ListDocument" xml:space="preserve">
+    <value>قائمة الوثائق والكتب</value>
+  </data>
+  <data name="Lockout is not enabled for this user." xml:space="preserve">
+    <value>لم يتم تمكين الإغلاق الذاتي لهذا المستخدم</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="LoginAndStartYourSession" xml:space="preserve">
+    <value>سجل الدخول وأبدأ الجلسة</value>
+  </data>
+  <data name="LoginTitle" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="Logintoyour" xml:space="preserve">
+    <value>سجل دخول إلي</value>
+  </data>
+  <data name="Menu" xml:space="preserve">
+    <value>القائمة</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>الرسالة/ السؤال</value>
+  </data>
+  <data name="messageText" xml:space="preserve">
+    <value>مرحبا . لدي سؤال حول أكاديمية البيان</value>
+  </data>
+  <data name="minuteago" xml:space="preserve">
+    <value>دقيقة</value>
+  </data>
+  <data name="Month" xml:space="preserve">
+    <value>الشهر</value>
+  </data>
+  <data name="Month1" xml:space="preserve">
+    <value>Jan</value>
+  </data>
+  <data name="Month10" xml:space="preserve">
+    <value>Oct</value>
+  </data>
+  <data name="Month11" xml:space="preserve">
+    <value>Nov</value>
+  </data>
+  <data name="Month12" xml:space="preserve">
+    <value>Dec</value>
+  </data>
+  <data name="Month2" xml:space="preserve">
+    <value>Feb</value>
+  </data>
+  <data name="Month3" xml:space="preserve">
+    <value>Mar</value>
+  </data>
+  <data name="Month4" xml:space="preserve">
+    <value>Apr</value>
+  </data>
+  <data name="Month5" xml:space="preserve">
+    <value>May</value>
+  </data>
+  <data name="Month6" xml:space="preserve">
+    <value>Jun</value>
+  </data>
+  <data name="Month7" xml:space="preserve">
+    <value>Jul</value>
+  </data>
+  <data name="Month8" xml:space="preserve">
+    <value>Aug</value>
+  </data>
+  <data name="Month9" xml:space="preserve">
+    <value>Sep</value>
+  </data>
+  <data name="MonthlyAccountDetails" xml:space="preserve">
+    <value>تفاصيل الحساب الشهري</value>
+  </data>
+  <data name="MtTeacherAccountStatementTotal" xml:space="preserve">
+    <value>الحساب إجمالي</value>
+  </data>
+  <data name="MyBooks" xml:space="preserve">
+    <value>كتبي</value>
+  </data>
+  <data name="MyCalender" xml:space="preserve">
+    <value>جدولي</value>
+  </data>
+  <data name="MyDashboard" xml:space="preserve">
+    <value>لوحة معلوماتي</value>
+  </data>
+  <data name="MyStudentAccountStatement" xml:space="preserve">
+    <value>الحساب تفصيلي</value>
+  </data>
+  <data name="MyStudentAccountStatementTotal" xml:space="preserve">
+    <value>الحساب إجمالي</value>
+  </data>
+  <data name="MyTeacherAccountStatement" xml:space="preserve">
+    <value>الحساب تفصيلي</value>
+  </data>
+  <data name="natureofourworkandapproach" xml:space="preserve">
+    <value>طبيعة عملنا ومنهجنا</value>
+  </data>
+  <data name="natureofourworkandapproachParagraph" xml:space="preserve">
+    <value>تم تصميم دوراتنا وفقًا لأهداف طلابنا ومستوى معرفتهم. نلبي احتياجات الجميع الصغار والكبار، الناطقين بالعربية وغير الناطقين بها، بأسعار في متناول الجميع. نحرص على اختيار أفضل المعلمين والأكثر كفاءة من خلال مقابلتهم ثم تدريبهم لزيادة جودتهم، ليتمتع طلابنا بأفضل رحلة تعليمية ممتعة ومثمرة</value>
+  </data>
+  <data name="NewNote" xml:space="preserve">
+    <value>الجديد</value>
+  </data>
+  <data name="NewSchedule" xml:space="preserve">
+    <value>جلسة جديدة</value>
+  </data>
+  <data name="NewScheduleDesc" xml:space="preserve">
+    <value>تم إضافة جدول جديد لك</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>لا</value>
+  </data>
+  <data name="nobookslisted" xml:space="preserve">
+    <value>للأسف لا يوجد كتب في مكتبتك</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>ملاحظات</value>
+  </data>
+  <data name="NoteDesc" xml:space="preserve">
+    <value>الملاحظة</value>
+  </data>
+  <data name="NoteType" xml:space="preserve">
+    <value>نوع الملاحظة</value>
+  </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>إشعار</value>
+  </data>
+  <data name="Of" xml:space="preserve">
+    <value>من</value>
+  </data>
+  <data name="OpenSession" xml:space="preserve">
+    <value>ملاحظات فتح الجلسة</value>
+  </data>
+  <data name="Optimistic concurrency failure, object has been modified." xml:space="preserve">
+    <value>فشل في التحديث الإيجابي، قد تم تعديل الكائن</value>
+  </data>
+  <data name="Ourvisionandmission" xml:space="preserve">
+    <value>رؤيتنا ومهمتنا</value>
+  </data>
+  <data name="OurvisionandmissionParagraph" xml:space="preserve">
+    <value>لمواكبة التطور في عصرنا الحالي، أصبح التحدي لتطبيق تعاليم القرآن في حياتنا أمرًا صعبًا، لذا كان واجبًا علينا في أكاديمية البيان أن نجعل الوصول إلى المعرفة الإسلامية أكثر سهولة بطريقة ممتعة ولا تنسى من خلال التطبيقات العملية لها وربطها بالمواقف الحياتية</value>
+  </data>
+  <data name="OutSidePortal" xml:space="preserve">
+    <value>البوابة الخارجية</value>
+  </data>
+  <data name="OutTeachers" xml:space="preserve">
+    <value>المعلمون المميزون</value>
+  </data>
+  <data name="OutTeachersPageTitle" xml:space="preserve">
+    <value>تنتقي البيان أفضل المعلمين من أرقى مراكز تعليم اللغة العربية والدراسات الإسلامية لتعليم وتوجيه الطلاب خلال كل دورة
+
+نختار كلًا من مدرسين اللغة العربية والقرآن الكريم من جامعة الأزهر، والتي تعد من أقدم وأعرق الجامعات الإسلامية في مصر والعالم العربي لتعليم الدراسات الإسلامية</value>
+  </data>
+  <data name="OutTeachersPageTitle2" xml:space="preserve">
+    <value>يتميز كل معلم للغة العربية أو القرآن الكريم معتمد لدى شبكة البيان بالاحترافية، فهو مؤهل لتعليمك أنت وعائلتك، كما يتميز معلمونا بإتقان تلاوة القرآن الكريم وتحفيظه، بالإضافة إلى المهارة العالية في تعليم قواعد اللغة العربية</value>
+  </data>
+  <data name="OutTeachersPageTitle3" xml:space="preserve">
+    <value>إلى جانب احترافية وتأهيل معلمون البيان فهم أيضًا يمتلكون الخلفية العالية والخبرة في تدريس اللغة العربية والفقه الإسلامي، والتفسير والتجويد والتاريخ الإسلامي</value>
+  </data>
+  <data name="OutTeachersPageTitle4" xml:space="preserve">
+    <value>كما نوفر معلم أو معلمة للقرآن عبر الانترنت بما يتناسب واحتياجاتك. جميع المدرسين مدربون على التعامل مع الأطفال من سن 5-15 عامًا، وخلق بيئة تعليمية ممتعة ومرحة لتلبية احتياجات وقدرات أسرتك.</value>
+  </data>
+  <data name="OutTeachersPageTitle5" xml:space="preserve">
+    <value>يخضع المعلمون المرشحون لمجموعة من الإجراءات الصارمة قبل التعيين، من خلال عمل المقابلات والتأكد من أهلية المعلم وخلفيته الأكاديمية، وبذلك نحاول اختيار أفضل المعلمين لمشاركتكم رحلة تعلم اللغة العربية والقرآن الكريم
+
+للتأكد من تقديم معلمين البيان أداءً عالي الجودة، يجب عليهم المشاركة في تقييمات مستمرة لمتابعة أدائهم بما يتناسب مع معايير الشبكة</value>
+  </data>
+  <data name="OutTeachersPageTitle6" xml:space="preserve">
+    <value>الإرشادات المميزة</value>
+  </data>
+  <data name="OutTeachersPageTitle7" xml:space="preserve">
+    <value>مصممة لمساعدة الطلاب على تحقيق النجاح
+
+تتميز البيان بتقديم دورات تدريبية فريدة من نوعها للمعلمين والتي تؤهلهم لبدء العمل عبر الانترنت. وتعتبر شبكة البيان من أهم مواقع تعليم اللغة العربية والقرآن الكريم فعالية بسبب منصتنا الرقمية المبتكرة التي تميزنا عن الآخرين، والتي تسمح بخلق بيئة تفاعلية تساعدك على تعلم اللغة العربية والقرآن بكل سهولة بما يتناسب مع وقتك وقدراتك. المدرسون متاحون على مدار الساعة في اليوم لسبعة أيام في الأسبوع لتقديم التوجيه والتعليم لك ولعائلتك. كما توفر اقرأ جلسات فيديو تفاعلية فردية تساعد الطلاب على فهم وإتقان المعلومات الجديدة، وتتيح ميزة الوسائط المتعددة للطلاب الحصول على تعليقات فورية من معلميهم، الذين يقدمون الدعم والتحفيز اللازم لتشجيع الطلاب على التقدم والتطور بما يتناسب وقدراتهم. كل ذلك يتم من خلال اختيار أفضل المناهج التعليمية المصممة لتحقيق أفضل النتائج باستخدام أدوات التعلم الإلكتروني الجذابة والممتعة بشهادة فريق من الخبراء وعلماء القرآن القائمين على المراجعة والمتابعة والتقييم لمواكبة العصر الإلكتروني الحديث لضمان الجودة والنجاح.</value>
+  </data>
+  <data name="OutTeachersPageTitle8" xml:space="preserve">
+    <value>لماذا ترغب في أن تصبح مدرسًا لدى شبكة البيان؟</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="Passwords must be at least {0} characters." xml:space="preserve">
+    <value>يجب أن تتكون كلمة المرور من {0} أحرف على الأقل</value>
+  </data>
+  <data name="Passwords must have at least one digit ('0'-'9')." xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على رقم ('0'-'9') على الأقل</value>
+  </data>
+  <data name="Passwords must have at least one lowercase ('a'-'z')." xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على حرف صغير ('a'-'z') على الأقل</value>
+  </data>
+  <data name="Passwords must have at least one non alphanumeric character." xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على حرف غير رقمي أو حروفي على الأقل</value>
+  </data>
+  <data name="Passwords must have at least one uppercase ('A'-'Z')." xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على حرف كبير ('A'-'Z') على الأقل</value>
+  </data>
+  <data name="Please Select" xml:space="preserve">
+    <value>يرجي الإختيار...</value>
+  </data>
+  <data name="PleasePayNextSentMonthFirst" xml:space="preserve">
+    <value>يوجد شهور قادمة مرسله ولم تدفع من فضلط إدفعها أولا</value>
+  </data>
+  <data name="PopularCourses" xml:space="preserve">
+    <value>أشهر الدورات التدريبية</value>
+  </data>
+  <data name="PopularFAQ" xml:space="preserve">
+    <value>الأسئلة الأكثر شيوعا</value>
+  </data>
+  <data name="PostbtnView" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="PostCategories" xml:space="preserve">
+    <value>قائمة تصنيف المقالات</value>
+  </data>
+  <data name="PostCategoryAr" xml:space="preserve">
+    <value>التصنيف</value>
+  </data>
+  <data name="PostCategoryEng" xml:space="preserve">
+    <value>التصنيف انجليزي</value>
+  </data>
+  <data name="PostCategoryList" xml:space="preserve">
+    <value>قائمة تصنيفات المقالات</value>
+  </data>
+  <data name="PostContentAr" xml:space="preserve">
+    <value>المحتوي</value>
+  </data>
+  <data name="PostContentEng" xml:space="preserve">
+    <value>المحتوي أنجليزي</value>
+  </data>
+  <data name="PostHeaderHeaderAr" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="PostHeaderHeaderEng" xml:space="preserve">
+    <value>العنوان الانجليزي</value>
+  </data>
+  <data name="PostList" xml:space="preserve">
+    <value>قائمة المقالات</value>
+  </data>
+  <data name="Posts" xml:space="preserve">
+    <value>المقالات</value>
+  </data>
+  <data name="PostStatus" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>السابق</value>
+  </data>
+  <data name="PreviousMonthSentAndNotPaid" xml:space="preserve">
+    <value>يوجد شهورة سابقة مرسلة ولم تدفع من فضلك أدفعها أولا</value>
+  </data>
+  <data name="PriceList" xml:space="preserve">
+    <value>قائمة الأسعار</value>
+  </data>
+  <data name="PriceListTitle" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Prices" xml:space="preserve">
+    <value>الأسعار</value>
+  </data>
+  <data name="Print" xml:space="preserve">
+    <value>طباعة</value>
+  </data>
+  <data name="Processing" xml:space="preserve">
+    <value>جاي المعالجة......</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>مدشن</value>
+  </data>
+  <data name="QuestionList" xml:space="preserve">
+    <value>قائمة الأسئلة</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>المزيد</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>تسجيل</value>
+  </data>
+  <data name="RegisterAndWeWillContactyou" xml:space="preserve">
+    <value>سجل ولترك رسالة وسيتم التواصل معك فوار</value>
+  </data>
+  <data name="RegisteredOrder" xml:space="preserve">
+    <value>الأسئلة والرسائل</value>
+  </data>
+  <data name="registerEmailTemplate" xml:space="preserve">
+    <value>بريد التسجيل</value>
+  </data>
+  <data name="RegisterFailed" xml:space="preserve">
+    <value>للأسف فشلت عملية التسجيل .حاول مرة أخري</value>
+  </data>
+  <data name="RegisterSuccess" xml:space="preserve">
+    <value>تمت عملية التسجيل بنجاح</value>
+  </data>
+  <data name="RejoinToMeeting" xml:space="preserve">
+    <value>إنضمام</value>
+  </data>
+  <data name="RememberMe" xml:space="preserve">
+    <value>تذكرني</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>إجابة</value>
+  </data>
+  <data name="replyEmailTemplate" xml:space="preserve">
+    <value>بريد الرد</value>
+  </data>
+  <data name="ReplyOnQuestion" xml:space="preserve">
+    <value>الرد علي السؤال</value>
+  </data>
+  <data name="Report" xml:space="preserve">
+    <value>التقارير</value>
+  </data>
+  <data name="ReturnToHome" xml:space="preserve">
+    <value>العودة للرئيسية</value>
+  </data>
+  <data name="RevisionNote" xml:space="preserve">
+    <value>المراجعة</value>
+  </data>
+  <data name="Role name {0} is already taken." xml:space="preserve">
+    <value>إسم الدور {0} مأخوذ مسبقاً</value>
+  </data>
+  <data name="Role name {0} is invalid." xml:space="preserve">
+    <value>إسم الدور {0} غير صالح</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="SavedFaild" xml:space="preserve">
+    <value>فشل في إتمام العملية</value>
+  </data>
+  <data name="SavedSuccessfully" xml:space="preserve">
+    <value>تمت العملية بنجاح</value>
+  </data>
+  <data name="SaveOperationResult" xml:space="preserve">
+    <value>نتيجة عملية الحفظ</value>
+  </data>
+  <data name="ScheduledCourseName" xml:space="preserve">
+    <value>المادة</value>
+  </data>
+  <data name="ScheduledStudentName" xml:space="preserve">
+    <value>الطالب</value>
+  </data>
+  <data name="ScheduledTeacherName" xml:space="preserve">
+    <value>المدرس</value>
+  </data>
+  <data name="Schedules" xml:space="preserve">
+    <value>جدول الجلسات</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="secondago" xml:space="preserve">
+    <value>ثانية</value>
+  </data>
+  <data name="SeeAllNotifications" xml:space="preserve">
+    <value>عرض كل الإشعارات</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>إرسال</value>
+  </data>
+  <data name="Session" xml:space="preserve">
+    <value>حصة</value>
+  </data>
+  <data name="SessionCount" xml:space="preserve">
+    <value>عدد الجلسات</value>
+  </data>
+  <data name="SessionsHistory" xml:space="preserve">
+    <value>سجل الجلسات</value>
+  </data>
+  <data name="ShareTitle" xml:space="preserve">
+    <value> أكاديمية البيان لتعليم اللغة العربية وتحفيظ القرءان الكريم والمناهج الاسلامية</value>
+  </data>
+  <data name="Showing" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="ShowMore" xml:space="preserve">
+    <value>المزيد</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="SiteSettings" xml:space="preserve">
+    <value>إعدادات النظام</value>
+  </data>
+  <data name="SliderFileName" xml:space="preserve">
+    <value>اسم الملف</value>
+  </data>
+  <data name="SliderImagesList" xml:space="preserve">
+    <value>قائمة الصور</value>
+  </data>
+  <data name="SOCIAL MEDIA" xml:space="preserve">
+    <value>وسائل التواصل الاجتماعي</value>
+  </data>
+  <data name="SorryInvoiceAlreadyPaid" xml:space="preserve">
+    <value>عفوا الفاتورة مدفوعة بالفعل من فضل إعمل تحديث</value>
+  </data>
+  <data name="StartSchedule" xml:space="preserve">
+    <value>بدأ الجلسة</value>
+  </data>
+  <data name="StartScheduleDesc" xml:space="preserve">
+    <value>تم بدء الجلسة</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="StatusCanceled" xml:space="preserve">
+    <value>مغلي</value>
+  </data>
+  <data name="StatusCurrentlyRunning" xml:space="preserve">
+    <value>جاري</value>
+  </data>
+  <data name="StatusFinshed" xml:space="preserve">
+    <value>منتهي</value>
+  </data>
+  <data name="StatusNotStartedYet" xml:space="preserve">
+    <value>لم يبدأ</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>طالب</value>
+  </data>
+  <data name="StudentAccountStatement" xml:space="preserve">
+    <value>حساب أولياء الأمور تفصيلي</value>
+  </data>
+  <data name="StudentAccountStatementTotal" xml:space="preserve">
+    <value>حساب أولياء الأمور إجمالي</value>
+  </data>
+  <data name="StudentEmail" xml:space="preserve">
+    <value>البريد الالكتروني</value>
+  </data>
+  <data name="StudentList" xml:space="preserve">
+    <value>قائمة الطلاب</value>
+  </data>
+  <data name="StudentName" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="StudentPhone" xml:space="preserve">
+    <value>رقم التليفون</value>
+  </data>
+  <data name="Students" xml:space="preserve">
+    <value>الطلاب</value>
+  </data>
+  <data name="Families" xml:space="preserve">
+    <value>العائلات</value>
+  </data>
+  <data name="StudentSchedule" xml:space="preserve">
+    <value>قائمة جداول الطلاب</value>
+  </data>
+  <data name="StudentsList" xml:space="preserve">
+    <value>قائمة الطلاب</value>
+  </data>
+  <data name="SumOfWorkHourAmount" xml:space="preserve">
+    <value>إجملي سعاعات العمل</value>
+  </data>
+  <data name="SumOfWorkHours" xml:space="preserve">
+    <value>عدد ساعات العمل</value>
+  </data>
+  <data name="Teacher" xml:space="preserve">
+    <value>مدرس</value>
+  </data>
+  <data name="TeacherAccountStatement" xml:space="preserve">
+    <value>حساب المعلمون تفصيلي</value>
+  </data>
+  <data name="TeacherAccountStatementTotal" xml:space="preserve">
+    <value>حساب المعلمون إجمالي</value>
+  </data>
+  <data name="TeacherEmail" xml:space="preserve">
+    <value>البريد الالكتروني</value>
+  </data>
+  <data name="TeacherList" xml:space="preserve">
+    <value>قائمة المعلومون</value>
+  </data>
+  <data name="TeacherName" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="TeacherPhone" xml:space="preserve">
+    <value>رقم التليفون</value>
+  </data>
+  <data name="TeacherProfile" xml:space="preserve">
+    <value>ملف المعلم</value>
+  </data>
+  <data name="Teachers" xml:space="preserve">
+    <value>مدرسونا</value>
+  </data>
+  <data name="TeachersList" xml:space="preserve">
+    <value>قائمة المدرسون</value>
+  </data>
+  <data name="TheResurceNotFound" xml:space="preserve">
+    <value>المصدر غير موجود</value>
+  </data>
+  <data name="TimeZoneTitle" xml:space="preserve">
+    <value>المنطقة الزمنية</value>
+  </data>
+  <data name="TitleArabic" xml:space="preserve">
+    <value>العنوان العربي</value>
+  </data>
+  <data name="TitleArabicIsRequired" xml:space="preserve">
+    <value>العنوان العربي مطلوب</value>
+  </data>
+  <data name="TitleEnglish" xml:space="preserve">
+    <value>العنوان الانجليزي</value>
+  </data>
+  <data name="TitleEnglishIsRequired" xml:space="preserve">
+    <value>العنوان الانجليزي مطلوب</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>الي</value>
+  </data>
+  <data name="TotalSessionsToDay" xml:space="preserve">
+    <value>جلساتي اليوم</value>
+  </data>
+  <data name="TotalWorkHoursWithAmountPerMonth" xml:space="preserve">
+    <value>عدد الساعات / إجمالي المبلغ</value>
+  </data>
+  <data name="ToTime" xml:space="preserve">
+    <value>إلي ساعة</value>
+  </data>
+  <data name="UploadFileFaild" xml:space="preserve">
+    <value>فشل تحميل الملف</value>
+  </data>
+  <data name="Export PDF" xml:space="preserve">
+    <value>تصدير PDF</value>
+  </data>
+  <data name="ForStudent" xml:space="preserve">
+    <value>للطالب</value>
+  </data>
+  <data name="TotalAmountDue" xml:space="preserve">
+    <value>إجمالي المبلغ المستحق</value>
+  </data>
+  <data name="CurrencySAR" xml:space="preserve">
+    <value>ريال سعودي</value>
+  </data>
+  <data name="UploadFileSucceeded" xml:space="preserve">
+    <value>تم تحميل الملف بنجاح</value>
+  </data>
+  <data name="User already has a password set." xml:space="preserve">
+    <value>لدى المستخدم كلمة مرور مضبوطة بالفعل</value>
+  </data>
+  <data name="User already in role {0}." xml:space="preserve">
+    <value>المستخدم في الدور {0} بالفعل</value>
+  </data>
+  <data name="User is not in role {0}." xml:space="preserve">
+    <value>المستخدم ليس في الدور {0}</value>
+  </data>
+  <data name="User Name {0} is already taken." xml:space="preserve">
+    <value>إسم المستخدم {0} مأخوذ مسبقاً</value>
+  </data>
+  <data name="User name {0} is invalid, can only contain letters or digits." xml:space="preserve">
+    <value>إسم المستخدم {0} غير صالح، يمكن أن يحتوي فقط على حروف أو أرقام</value>
+  </data>
+  <data name="UserActions" xml:space="preserve">
+    <value>الاحداث</value>
+  </data>
+  <data name="UserEmail" xml:space="preserve">
+    <value>البريد الالكتروني</value>
+  </data>
+  <data name="UserFullName" xml:space="preserve">
+    <value>الاسم الكامل</value>
+  </data>
+  <data name="UserImage" xml:space="preserve">
+    <value>المستخدم</value>
+  </data>
+  <data name="UserIsLockedOut" xml:space="preserve">
+    <value>تم قفل المستخدم حاولا لاحقا</value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value>اسم المستخدم</value>
+  </data>
+  <data name="UserPhone" xml:space="preserve">
+    <value>رقم الجوال</value>
+  </data>
+  <data name="UserProfile" xml:space="preserve">
+    <value>ملف المستخدم</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>المستخدمين</value>
+  </data>
+  <data name="UsersList" xml:space="preserve">
+    <value>قائمة المستخدمين</value>
+  </data>
+  <data name="UserStatus" xml:space="preserve">
+    <value>حالة المستخدم</value>
+  </data>
+  <data name="UserType" xml:space="preserve">
+    <value>نوع المستخدم</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="ViewSessionReport" xml:space="preserve">
+    <value>تقرير الجلسة</value>
+  </data>
+  <data name="ViewStudentSchedule" xml:space="preserve">
+    <value>عرض بيانات الجلسة</value>
+  </data>
+  <data name="welcomeText" xml:space="preserve">
+    <value>مرحبا !\nكيف يمكني مساعدتك؟</value>
+  </data>
+  <data name="WelcomeTo" xml:space="preserve">
+    <value>مرحبا في</value>
+  </data>
+  <data name="WhatsetstheAcademyofBayanapartfromothers" xml:space="preserve">
+    <value>ما الذي يميز أكاديمية البيان عن غيرها ؟</value>
+  </data>
+  <data name="WhatsetstheAcademyofBayanapartfromothersParagraph" xml:space="preserve">
+    <value>هناك العديد من البرامج على الإنترنت للقرآن والتعليم الإسلامي ، لكن لا يوجد منها ما يتطابق مع السيرة الذاتية لأكاديمية البيان. نحمل أرقى اعتماد لتلاوة القرآن الكريم</value>
+  </data>
+  <data name="WorkHoursAmount" xml:space="preserve">
+    <value>إجمالي مبلغ ساعات العمل</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>نعم</value>
+  </data>
+  <data name="CalenderDetails" xml:space="preserve">
+    <value>تفاصيل الجدول</value>
+  </data>
+  <data name="Calendars" xml:space="preserve">
+    <value>الجداول</value>
+  </data>
+  <data name="CitiesList" xml:space="preserve">
+    <value>قائمة المدن</value>
+  </data>
+  <data name="CreateCurrency" xml:space="preserve">
+    <value>إنشاء عملة</value>
+  </data>
+  <data name="Currencies" xml:space="preserve">
+    <value>العملات</value>
+  </data>
+  <data name="InvoiceDetails" xml:space="preserve">
+    <value>تفاصيل الفاتورة</value>
+  </data>
+  <data name="Invoices" xml:space="preserve">
+    <value>الفواتير</value>
+  </data>
+  <data name="CreateMonthlyReport" xml:space="preserve">
+    <value>إنشاء تقرير شهري</value>
+  </data>
+  <data name="FillReport" xml:space="preserve">
+    <value>تعبئة التقرير</value>
+  </data>
+  <data name="MonthlyAchievementReports" xml:space="preserve">
+    <value>تقارير الإنجاز الشهري</value>
+  </data>
+  <data name="UpdateReport" xml:space="preserve">
+    <value>تحديث التقرير</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>خطأ</value>
+  </data>
+  <data name="BackToList" xml:space="preserve">
+    <value>العودة إلى القائمة</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>جديد</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>تصدير</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>الإصدار</value>
+  </data>
+  <data name="All rights reserved." xml:space="preserve">
+    <value>جميع الحقوق محفوظة</value>
+  </data>
+  <data name="Copyright" xml:space="preserve">
+    <value>حقوق النشر</value>
+  </data>
+  <data name="LOOKUPS" xml:space="preserve">
+    <value>القوائم المرجعية</value>
+  </data>
+  <data name="Countries" xml:space="preserve">
+    <value>الدول</value>
+  </data>
+  <data name="Transactions" xml:space="preserve">
+    <value>المعاملات</value>
+  </data>
+  <data name="Student List" xml:space="preserve">
+    <value>قائمة الطلاب</value>
+  </data>
+  <data name="Add New Student" xml:space="preserve">
+    <value>إضافة طالب جديد</value>
+  </data>
+  <data name="Add New Teacher" xml:space="preserve">
+    <value>إضافة معلم جديد</value>
+  </data>
+  <data name="Schedule" xml:space="preserve">
+    <value>الجدول</value>
+  </data>
+  <data name="Calenders" xml:space="preserve">
+    <value>التقويمات</value>
+  </data>
+  <data name="Student Calender" xml:space="preserve">
+    <value>تقويم الطالب</value>
+  </data>
+  <data name="Teacher Calender" xml:space="preserve">
+    <value>تقويم المعلم</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>التقارير</value>
+  </data>
+  <data name="Achivement Report" xml:space="preserve">
+    <value>تقرير الإنجاز</value>
+  </data>
+  <data name="Add Report" xml:space="preserve">
+    <value>إضافة تقرير</value>
+  </data>
+  <data name="Sessions Reports" xml:space="preserve">
+    <value>تقارير الجلسات</value>
+  </data>
+  <data name="Students Invoices" xml:space="preserve">
+    <value>فواتير الطلاب</value>
+  </data>
+  <data name="Salaries" xml:space="preserve">
+    <value>الرواتب</value>
+  </data>
+  <data name="Library" xml:space="preserve">
+    <value>المكتبة</value>
+  </data>
+  <data name="Document Categories" xml:space="preserve">
+    <value>فئات المستندات</value>
+  </data>
+  <data name="Website" xml:space="preserve">
+    <value>الموقع الإلكتروني</value>
+  </data>
+  <data name="Post Categories" xml:space="preserve">
+    <value>فئات المنشورات</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="System Settings" xml:space="preserve">
+    <value>إعدادات النظام</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="Full Name" xml:space="preserve">
+    <value>الاسم الكامل</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>الهاتف</value>
+  </data>
+  <data name="FamilyName" xml:space="preserve">
+    <value>اسم العائلة</value>
+  </data>
+  <data name="Hourly Rate" xml:space="preserve">
+    <value>سعر الساعة</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="Zoom Link" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Students Count" xml:space="preserve">
+    <value>عدد الطلاب</value>
+  </data>
+  <data name="Teaching Hours" xml:space="preserve">
+    <value>ساعات التدريس</value>
+  </data>
+  <data name="ProgramDetails" xml:space="preserve">
+    <value>تفاصيل البرنامج</value>
+  </data>
+  <data name="StartDate" xml:space="preserve">
+    <value>تاريخ البدء</value>
+  </data>
+  <data name="ShowTimetable" xml:space="preserve">
+    <value>عرض الجدول</value>
+  </data>
+  <data name="PhysicalHours" xml:space="preserve">
+    <value>الساعات الفعلية</value>
+  </data>
+  <data name="CourseHoursCount" xml:space="preserve">
+    <value>عدد ساعات الجدول</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>المدة</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>مدة بالدقائق</value>
+  </data>
+  <data name="SessionDate" xml:space="preserve">
+    <value>تاريخ الجلسة</value>
+  </data>
+  <data name="SessionEnd" xml:space="preserve">
+    <value>انتهاء الجلسة</value>
+  </data>
+  <data name="SessionDuration" xml:space="preserve">
+    <value>مدة الجلسة</value>
+  </data>
+  <data name="SessionLink" xml:space="preserve">
+    <value>رابط الجلسة</value>
+  </data>
+  <data name="JoinSession" xml:space="preserve">
+    <value>الانضمام للجلسة</value>
+  </data>
+  <data name="Timeline" xml:space="preserve">
+    <value>الجدول الزمني</value>
+  </data>
+  <data name="Calendar" xml:space="preserve">
+    <value>التقويم</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="CourseName" xml:space="preserve">
+    <value>اسم الدورة</value>
+  </data>
+  <data name="Course" xml:space="preserve">
+    <value>الدورة</value>
+  </data>
+  <data name="Homework" xml:space="preserve">
+    <value>الواجب المنزلي</value>
+  </data>
+  <data name="CreationNote" xml:space="preserve">
+    <value>ملاحظة الإنشاء</value>
+  </data>
+  <data name="StartNote" xml:space="preserve">
+    <value>ملاحظة البداية</value>
+  </data>
+  <data name="SerialNumber" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="OrderedNumber" xml:space="preserve">
+    <value>رقم مرتب</value>
+  </data>
+  <data name="TotalHours" xml:space="preserve">
+    <value>إجمالي الساعات</value>
+  </data>
+  <data name="TotalAmount" xml:space="preserve">
+    <value>المبلغ الإجمالي</value>
+  </data>
+  <data name="NetAmount" xml:space="preserve">
+    <value>الصافي</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>السعر</value>
+  </data>
+  <data name="StudentAmount" xml:space="preserve">
+    <value>سعر الساعة</value>
+  </data>
+  <data name="TeacherAmount" xml:space="preserve">
+    <value>سعر الساعة</value>
+  </data>
+  <data name="Invoice" xml:space="preserve">
+    <value>فاتورة</value>
+  </data>
+  <data name="InvoiceNumber" xml:space="preserve">
+    <value>رقم الفاتورة</value>
+  </data>
+  <data name="TotalSessions" xml:space="preserve">
+    <value>إجمالي الجلسات</value>
+  </data>
+  <data name="InvoiceItems" xml:space="preserve">
+    <value>بنود الفاتورة</value>
+  </data>
+  <data name="Serial" xml:space="preserve">
+    <value>مسلسل</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>المبلغ</value>
+  </data>
+  <data name="FixedSalary" xml:space="preserve">
+    <value>الراتب الثابت</value>
+  </data>
+  <data name="TotalSalary" xml:space="preserve">
+    <value>إجمالي الراتب</value>
+  </data>
+  <data name="GenerateSalaryInvoice" xml:space="preserve">
+    <value>توليد الراتب</value>
+  </data>
+  <data name="DeleteSalaryInvoice" xml:space="preserve">
+    <value>إلغاء الراتب</value>
+  </data>
+  <data name="GenerateInvoicesSelected" xml:space="preserve">
+    <value>توليد الرواتب المحددة</value>
+  </data>
+  <data name="SessionsList" xml:space="preserve">
+    <value>قائمة الجلسات</value>
+  </data>
+  <data name="AttendanceStatus" xml:space="preserve">
+    <value>حالة الحضور</value>
+  </data>
+  <data name="Attendence" xml:space="preserve">
+    <value>الحضور</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>السجل التاريخي</value>
+  </data>
+  <data name="Start Session" xml:space="preserve">
+    <value>بدء الجلسة</value>
+  </data>
+  <data name="End Session" xml:space="preserve">
+    <value>إنهاء الجلسة</value>
+  </data>
+  <data name="Reschedule Session" xml:space="preserve">
+    <value>إعادة جدولة الجلسة</value>
+  </data>
+  <data name="Delete Session" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Send Notification" xml:space="preserve">
+    <value>إرسال إشعار</value>
+  </data>
+  <data name="View Details" xml:space="preserve">
+    <value>عرض التفاصيل</value>
+  </data>
+  <data name="NoSessionsToDisplay" xml:space="preserve">
+    <value>لا توجد جلسات للعرض</value>
+  </data>
+  <data name="NewReport" xml:space="preserve">
+    <value>تقرير جديد</value>
+  </data>
+  <data name="ViewMonthlyAchievement" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="ApproveReport" xml:space="preserve">
+    <value>الموافقة على التقرير</value>
+  </data>
+  <data name="ConfirmApproveReport" xml:space="preserve">
+    <value>تأكيد الموافقة على التقرير</value>
+  </data>
+  <data name="DeleteReport" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="ConfirmDeleteReport" xml:space="preserve">
+    <value>تأكيد الموافقة على التقرير</value>
+  </data>
+  <data name="NA" xml:space="preserve">
+    <value>غير متاح</value>
+  </data>
+  <data name="User profile picture" xml:space="preserve">
+    <value>صورة ملف المستخدم</value>
+  </data>
+  <data name="Not Added" xml:space="preserve">
+    <value>لم يُضاف</value>
+  </data>
+  <data name="No records found." xml:space="preserve">
+    <value>لا توجد سجلات.</value>
+  </data>
+  <data name="No Rows" xml:space="preserve">
+    <value>لا توجد صفوف</value>
+  </data>
+  <data name="NoCalendersFound" xml:space="preserve">
+    <value>لم يتم العثور على تقاويم</value>
+  </data>
+  <data name="CalendersList" xml:space="preserve">
+    <value>قائمة التقويمات</value>
+  </data>
+  <data name="AddCalender" xml:space="preserve">
+    <value>إضافة تقويم</value>
+  </data>
+  <data name="Students List" xml:space="preserve">
+    <value>قائمة الطلاب</value>
+  </data>
+  <data name="Student Name" xml:space="preserve">
+    <value>اسم الطالب</value>
+  </data>
+  <data name="Calender Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Fixed" xml:space="preserve">
+    <value>ثابت</value>
+  </data>
+  <data name="Classes" xml:space="preserve">
+    <value>الحصص</value>
+  </data>
+  <data name="Hours" xml:space="preserve">
+    <value>الساعات</value>
+  </data>
+  <data name="Deducted" xml:space="preserve">
+    <value>المخصوم</value>
+  </data>
+  <data name="Gift" xml:space="preserve">
+    <value>هدية</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>الإجمالي</value>
+  </data>
+  <data name="Confirm Action" xml:space="preserve">
+    <value>تأكيد الإجراء</value>
+  </data>
+  <data name="Are you sure you want to perform this action?" xml:space="preserve">
+    <value>هل أنت متأكد أنك تريد تنفيذ هذا الإجراء؟</value>
+  </data>
+  <data name="Export Excel" xml:space="preserve">
+    <value>تصدير إكسل</value>
+  </data>
+  <data name="Archive" xml:space="preserve">
+    <value>أرشيف</value>
+  </data>
+  <data name="Select Student" xml:space="preserve">
+    <value>اختر الطالب</value>
+  </data>
+  <data name="Please select a student to show the timeline." xml:space="preserve">
+    <value>يرجى اختيار طالب لعرض الجدول الزمني.</value>
+  </data>
+  <data name="Please select a student to show the calendar." xml:space="preserve">
+    <value>يرجى اختيار طالب لعرض التقويم.</value>
+  </data>
+  <data name="ConfirmDeleteSalaryInvoicePart1" xml:space="preserve">
+    <value>تأكيد إلغاء الراتب</value>
+  </data>
+  <data name="CityName" xml:space="preserve">
+    <value>اسم المدينة</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>الإسم</value>
+  </data>
+  <data name="Rate" xml:space="preserve">
+    <value>سعر الصرف</value>
+  </data>
+  <data name="Calendar Information" xml:space="preserve">
+    <value>معلومات الجدول</value>
+  </data>
+  <data name="Weekly Schedule" xml:space="preserve">
+    <value>الجدول الأسبوعي</value>
+  </data>
+  <data name="Student Information" xml:space="preserve">
+    <value>بيانات الطالب</value>
+  </data>
+  <data name="Main Information" xml:space="preserve">
+    <value>البيانات الرئيسية</value>
+  </data>
+  <data name="StudentCalender" xml:space="preserve">
+    <value>جدول الطالب</value>
+  </data>
+  <data name="Select Student:" xml:space="preserve">
+    <value>أختر الطالب</value>
+  </data>
+  <data name="Select Teacher" xml:space="preserve">
+    <value>أختر المعلم</value>
+  </data>
+  <data name="TeacherCalender" xml:space="preserve">
+    <value>جدول المعلم</value>
+  </data>
+  <data name="Select Month" xml:space="preserve">
+    <value>أختر الشهر</value>
+  </data>
+  <data name="Select Year" xml:space="preserve">
+    <value>أختر السنة</value>
+  </data>
+  <data name="Select Status" xml:space="preserve">
+    <value>أختر الحالة</value>
+  </data>
+  <data name="TeacherSalaryList" xml:space="preserve">
+    <value>الرواتب</value>
+  </data>
+  <data name="StudentType" xml:space="preserve">
+    <value>طالب</value>
+  </data>
+  <data name="TeacherType" xml:space="preserve">
+    <value>معلم</value>
+  </data>
+  <data name="AdminType" xml:space="preserve">
+    <value>مدير</value>
+  </data>
+  <data name="FamilyType" xml:space="preserve">
+    <value>عائلة</value>
+  </data>
+  <data name="TeacherConflictMessage" xml:space="preserve">
+    <value>يوجد تعارض في جدول المعلم مع التقويم رقم {0}. تفاصيل التعارض: {1}  .</value>
+  </data>
+  <data name="StudentConflictMessage" xml:space="preserve">
+    <value>يوجد تعارض في جدول الطالب مع التقويم رقم {0}. تفاصيل التعارض: {1} .</value>
+  </data>
+  <data name="conflicts with" xml:space="preserve">
+    <value>يتعارض معي</value>
+  </data>
+  <data name="OverlapDetailMessage" xml:space="preserve">
+    <value>{0}: من {1} إلى {2} يتعارض مع من {3} إلى {4}</value>
+  </data>
+  <data name="UpdateStudent" xml:space="preserve">
+    <value>تعديل بيانات طالب</value>
+  </data>
+  <data name="UpdateTeacher" xml:space="preserve">
+    <value>تعديل بيانات معلم</value>
+  </data>
+  <data name="DeleteSessionConfirmation" xml:space="preserve">
+    <value>هل انت متأكد من حذف الحصة ؟</value>
+  </data>
+  <data name="RevokeInvoiceConfirmation" xml:space="preserve">
+    <value>هل أنت منأكد من التراجع عن إرسال الفاتورة ؟</value>
+  </data>
+  <data name="SendSessionNotificationConfirmation" xml:space="preserve">
+    <value>هل تريد إرسال الإشعار الآن؟</value>
+  </data>
+  <data name="My Calendar" xml:space="preserve">
+    <value>جدولي</value>
+  </data>
+  <data name="My Sessions" xml:space="preserve">
+    <value>جلساتي</value>
+  </data>
+  <data name="My Students" xml:space="preserve">
+    <value>طلابي</value>
+  </data>
+  <data name="My Salaries" xml:space="preserve">
+    <value>رواتبي</value>
+  </data>
+  <data name="My Monthly Achievement" xml:space="preserve">
+    <value>التقارير الشهرية</value>
+  </data>
+  <data name="My Books" xml:space="preserve">
+    <value>كتبي</value>
+  </data>
+  <data name="My Invoices" xml:space="preserve">
+    <value>فواتيري</value>
+  </data>
+  <data name="DashboardSessionSummary" xml:space="preserve">
+    <value>ملخص الجلسات</value>
+  </data>
+  <data name="Achievement %" xml:space="preserve">
+    <value>نسبة الانجاز %</value>
+  </data>
+  <data name="AchivementRequired" xml:space="preserve">
+    <value>المطلوب تحقيقه</value>
+  </data>
+  <data name="Another Note" xml:space="preserve">
+    <value>ملاحظات</value>
+  </data>
+  <data name="Initial Note" xml:space="preserve">
+    <value>المطلوب إنجازه</value>
+  </data>
+  <data name="Memorization" xml:space="preserve">
+    <value>الحفظ</value>
+  </data>
+  <data name="Revision" xml:space="preserve">
+    <value>المراجعة</value>
+  </data>
+  <data name="Recitation" xml:space="preserve">
+    <value>التلاوة</value>
+  </data>
+  <data name="QaidaBaghdadyah" xml:space="preserve">
+    <value>القاعدة البغدادية</value>
+  </data>
+  <data name="TajweedRules" xml:space="preserve">
+    <value>التجويد</value>
+  </data>
+  <data name="Aqidah" xml:space="preserve">
+    <value>العقيدة</value>
+  </data>
+  <data name="Fiqh" xml:space="preserve">
+    <value>الفقه</value>
+  </data>
+  <data name="Sirah" xml:space="preserve">
+    <value>السيرة</value>
+  </data>
+  <data name="Hadith" xml:space="preserve">
+    <value>الحديث</value>
+  </data>
+  <data name="Tafseer" xml:space="preserve">
+    <value>التفسير</value>
+  </data>
+  <data name="Dua" xml:space="preserve">
+    <value>الدعاء</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>أخري</value>
+  </data>
+  <data name="AlarabiyaBaynYadaik" xml:space="preserve">
+    <value>العربية بين يديك</value>
+  </data>
+  <data name="Nahw" xml:space="preserve">
+    <value>النحو</value>
+  </data>
+  <data name="Sarf" xml:space="preserve">
+    <value>الصرف</value>
+  </data>
+  <data name="Total Classes" xml:space="preserve">
+    <value>عدد الحصص</value>
+  </data>
+  <data name="Attended" xml:space="preserve">
+    <value>حضور</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>منتظرة</value>
+  </data>
+  <data name="Student Absent" xml:space="preserve">
+    <value>غياب الطالب</value>
+  </data>
+  <data name="Teacher Absent" xml:space="preserve">
+    <value>غياب المعلم</value>
+  </data>
+  <data name="Student Apologized" xml:space="preserve">
+    <value>اعتذار الطالب</value>
+  </data>
+  <data name="Teacher Apologized" xml:space="preserve">
+    <value>اعتذار الملعم</value>
+  </data>
+  <data name="Admin Cancelled" xml:space="preserve">
+    <value>ملغي من المدير</value>
+  </data>
+  <data name="Rescheduled" xml:space="preserve">
+    <value>جدولت</value>
+  </data>
+  <data name="Alternate" xml:space="preserve">
+    <value>بديلة</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>غير مدفوعة</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>جارية</value>
+  </data>
+  <data name="SignInToStartYourSession" xml:space="preserve">
+    <value>تسجيل الدخول لبدء الجلسة</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="RegisterNewMembership" xml:space="preserve">
+    <value>تسجيل عضوية جديدة</value>
+  </data>
+  <data name="CreateCaledner" xml:space="preserve">
+    <value>إنشاء جدول</value>
+  </data>
+  <data name="AcademyInfo" xml:space="preserve">
+    <value>معلومات الأكاديمية</value>
+  </data>
+  <data name="EmailAndWhatsApp" xml:space="preserve">
+    <value>البريد الإلكتروني وواتساب</value>
+  </data>
+  <data name="SessionSettings" xml:space="preserve">
+    <value>إعدادات الجلسة</value>
+  </data>
+  <data name="BankAccounts" xml:space="preserve">
+    <value>الحسابات البنكية</value>
+  </data>
+  <data name="Miscellaneous" xml:space="preserve">
+    <value>متنوع</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>الحالي</value>
+  </data>
+  <data name="StudentsCount" xml:space="preserve">
+    <value>عدد الطلاب</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>المدينة</value>
+  </data>
+  <data name="WhatsAppGroup" xml:space="preserve">
+    <value>مجموعة الواتساب</value>
+  </data>
+  <data name="ZoomEmail" xml:space="preserve">
+    <value>إيميل الزووم</value>
+  </data>
+  <data name="ZoomMeetingLink" xml:space="preserve">
+    <value>رابط الزووم</value>
+  </data>
+  <data name="ZoomPassword" xml:space="preserve">
+    <value>كلمة سر الزووم</value>
+  </data>
+  <data name="Timezone" xml:space="preserve">
+    <value>المنطقة الزمنية</value>
+  </data>
+  <data name="TimeDifferenceUTC" xml:space="preserve">
+    <value>الفرق الزمني بالتوقيت العالمي</value>
+  </data>
+  <data name="TimeDifferenceLocaltime" xml:space="preserve">
+    <value>الفرق الزمني بالتوقيت المحلي</value>
+  </data>
+  <data name="HourRate" xml:space="preserve">
+    <value>سعر الساعة</value>
+  </data>
+  <data name="NotAdded" xml:space="preserve">
+    <value>لم يُضف</value>
+  </data>
+  <data name="CalenderStatus" xml:space="preserve">
+    <value>حالة الجدول</value>
+  </data>
+  <data name="StartSession" xml:space="preserve">
+    <value>بدء الجلسة</value>
+  </data>
+  <data name="CloseSession" xml:space="preserve">
+    <value>إغلاق الجلسة</value>
+  </data>
+  <data name="UpdateSessionReport" xml:space="preserve">
+    <value>تحديث تقرير الجلسة</value>
+  </data>
+  <data name="ResendSessionReport" xml:space="preserve">
+    <value>إعادة إرسال تقرير الجلسة</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>ملاحظات</value>
+  </data>
+  <data name="PayInvoiceConfirmation" xml:space="preserve">
+    <value>تأكيد دفع الفاتورة</value>
+  </data>
+  <data name="ConfirmPayMessage" xml:space="preserve">
+    <value>تأكيد رسالة الدفع</value>
+  </data>
+  <data name="ConfirmGenerateSalaryInvoicePart1" xml:space="preserve">
+    <value>تأكيد إنشاء راتب لهذا المعلم ؟</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>السنة</value>
+  </data>
+  <data name="StudentProfile" xml:space="preserve">
+    <value>ملف الطالب</value>
+  </data>
+  <data name="SalaryTillNow" xml:space="preserve">
+    <value>الراتب</value>
+  </data>
+  <data name="SessionsReport" xml:space="preserve">
+    <value>تقرير الجلسات</value>
+  </data>
+  <data name="StudentInvoiceSummary" xml:space="preserve">
+    <value>ملخص الفواتير</value>
+  </data>
+  <data name="TitleAr" xml:space="preserve">
+    <value>العنوان العربي</value>
+  </data>
+  <data name="TitleEn" xml:space="preserve">
+    <value>العنوان الانجليزي</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="sessionwith" xml:space="preserve">
+    <value>مع</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>بدأ</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>إنهاء</value>
+  </data>
+  <data name="Reschedule" xml:space="preserve">
+    <value>جدولة</value>
+  </data>
+  <data name="Minute" xml:space="preserve">
+    <value>دقيقة</value>
+  </data>
+  <data name="NoAttachmentsFound" xml:space="preserve">
+    <value>لا توجد مرفات</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>الحجم</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>نوع الملف</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>المرفقات</value>
+  </data>
+  <data name="NotSentInvoice" xml:space="preserve">
+    <value>لم ترسل</value>
+  </data>
+  <data name="SentInvoice" xml:space="preserve">
+    <value>أرسلت</value>
+  </data>
+  <data name="PaidInvoices" xml:space="preserve">
+    <value>مدفوعة</value>
+  </data>
+  <data name="Report Information" xml:space="preserve">
+    <value>معلومات التقرير</value>
+  </data>
+  <data name="InvoicePeriod" xml:space="preserve">
+    <value>فترة الفاتورة</value>
+  </data>
+  <data name="CreditHoursAmount" xml:space="preserve">
+    <value>رصيد دائن</value>
+  </data>
+  <data name="DebitHoursAmount" xml:space="preserve">
+    <value>رصيد مدين</value>
+  </data>
+  <data name="InvoiceStatus" xml:space="preserve">
+    <value>حالة الفاتورة</value>
+  </data>
+  <data name="invoiceType" xml:space="preserve">
+    <value>حالة السعر</value>
+  </data>
+  <data name="SessionDebitCredit" xml:space="preserve">
+    <value>مدين/دائن</value>
+  </data>
+  <data name="PayInvoice" xml:space="preserve">
+    <value>تأكيد الدفع</value>
+  </data>
+  <data name="Pay" xml:space="preserve">
+    <value>دفع</value>
+  </data>
+  <data name="SendInvoice" xml:space="preserve">
+    <value>تأكيد إرسال الفاتورة</value>
+  </data>
+  <data name="NewUserCreated" xml:space="preserve">
+    <value>تم إنشاء مستخدم جديد</value>
+  </data>
+  <data name="SessionReminder" xml:space="preserve">
+    <value>تذكير بالجلسة</value>
+  </data>
+  <data name="SessionReport" xml:space="preserve">
+    <value>تقرير الجلسة</value>
+  </data>
+  <data name="CalenderCreated" xml:space="preserve">
+    <value>تم إنشاء التقويم</value>
+  </data>
+  <data name="CalenderUpdated" xml:space="preserve">
+    <value>تم تحديث التقويم</value>
+  </data>
+  <data name="StudentInvoiceDetails" xml:space="preserve">
+    <value>تفاصيل فاتورة الطالب</value>
+  </data>
+  <data name="TeacherSalary" xml:space="preserve">
+    <value>راتب المعلم</value>
+  </data>
+  <data name="CurrentBalance" xml:space="preserve">
+    <value>الرصيد</value>
+  </data>
+  <data name="OperationCompletedSuccessfully" xml:space="preserve">
+    <value>تم إتمام العملية بنجاح.</value>
+  </data>
+  <data name="InvoiceSentSuccessfully" xml:space="preserve">
+    <value>تم إرسال الفاتورة بنجاح.</value>
+  </data>
+  <data name="SalaryDataNotFound" xml:space="preserve">
+    <value>لم يتم العثور على بيانات الراتب.</value>
+  </data>
+  <data name="FailedToGenerateSalaryInvoice" xml:space="preserve">
+    <value>فشل في إنشاء فاتورة الراتب.</value>
+  </data>
+  <data name="NoSalaryFound" xml:space="preserve">
+    <value>لم يتم العثور على راتب.</value>
+  </data>
+  <data name="FailedToDeleteSalary" xml:space="preserve">
+    <value>فشل في حذف الراتب.</value>
+  </data>
+  <data name="EndSessionSuccessfully" xml:space="preserve">
+    <value>تم إنهاء الجلسة بنجاح.</value>
+  </data>
+  <data name="AttachmentNotFound" xml:space="preserve">
+    <value>لم يتم العثور على المرفق.</value>
+  </data>
+  <data name="FailedToEndSession" xml:space="preserve">
+    <value>فشل في إنهاء الجلسة.</value>
+  </data>
+  <data name="ClosedSessionSuccessfully" xml:space="preserve">
+    <value>تم إغلاق الجلسة بنجاح.</value>
+  </data>
+  <data name="ErrorDownloadingAttachment" xml:space="preserve">
+    <value>خطأ في تحميل المرفق:</value>
+  </data>
+  <data name="CannotCloseSession" xml:space="preserve">
+    <value>لا يمكنك إغلاق هذه الجلسة.</value>
+  </data>
+  <data name="CanNotStartSession" xml:space="preserve">
+    <value>لا يمكن بدء الجلسة.</value>
+  </data>
+  <data name="CanNotEndSession" xml:space="preserve">
+    <value>لا يمكن إنهاء الجلسة.</value>
+  </data>
+  <data name="CanNotUpdateSessionReport" xml:space="preserve">
+    <value>لا يمكن تحديث تقرير الجلسة.</value>
+  </data>
+  <data name="CanNotRescheduleSession" xml:space="preserve">
+    <value>لا يمكن إعادة جدولة الجلسة.</value>
+  </data>
+  <data name="CanNotDeleteSession" xml:space="preserve">
+    <value>لا يمكن حذف الجلسة.</value>
+  </data>
+  <data name="CanNotSendNotification" xml:space="preserve">
+    <value>لا يمكن إرسال الإشعار.</value>
+  </data>
+  <data name="ThereISAnActiveCalenderForThisTeacher" xml:space="preserve">
+    <value>يوجد جداول نشطة لهذا المعلم يرجي إيقافها أولا</value>
+  </data>
+  <data name="ActivateDeactivateConfirmation" xml:space="preserve">
+    <value>هل متأكد من تغير حالة التنشيط ؟</value>
+  </data>
+  <data name="UserIsInActive" xml:space="preserve">
+    <value>المستخدم متوقف من قبل المدير</value>
+  </data>
+  <data name="InCorrectUserName" xml:space="preserve">
+    <value>اسم المستخدم أو كلمة المرور غير صحيحة.</value>
+  </data>
+  <data name="SessionDetails" xml:space="preserve">
+    <value>تفاصيل الجلسات</value>
+  </data>
+  <data name="UpdateCaledner" xml:space="preserve">
+    <value>تعديل الجدول</value>
+  </data>
+  <data name="Day" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Duration(hours)" xml:space="preserve">
+    <value>المدة بالساعة</value>
+  </data>
+  <data name="ALreadyHasuser" xml:space="preserve">
+    <value>لديه حساب بالفعل</value>
+  </data>
+  <data name="CanNotAddAccount" xml:space="preserve">
+    <value>لا يمكن إضافة حساب</value>
+  </data>
+  <data name="Undefinedtype" xml:space="preserve">
+    <value>نوع مستخدم غير معروف</value>
+  </data>
+  <data name="AddAccountConfirmation" xml:space="preserve">
+    <value>تأكيد إضافة حساب ؟</value>
+  </data>
+  <data name="FeesStructure" xml:space="preserve">
+    <value>هيكل الرسوم</value>
+  </data>
+  <data name="FeesDescription" xml:space="preserve">
+    <value>تعرف على خطط الأسعار الميسورة التي تجعل التعليم عالي الجودة متاحًا للجميع.</value>
+  </data>
+  <data name="BasicPlan" xml:space="preserve">
+    <value>الخطة الأساسية</value>
+  </data>
+  <data name="Price99" xml:space="preserve">
+    <value>99 دولار</value>
+  </data>
+  <data name="PerMonth" xml:space="preserve">
+    <value>شهريًا</value>
+  </data>
+  <data name="AccessToBasicCourses" xml:space="preserve">
+    <value>الوصول إلى الدورات الأساسية</value>
+  </data>
+  <data name="EmailSupport" xml:space="preserve">
+    <value>دعم البريد الإلكتروني</value>
+  </data>
+  <data name="CommunityAccess" xml:space="preserve">
+    <value>الوصول إلى المجتمع</value>
+  </data>
+  <data name="StandardPlan" xml:space="preserve">
+    <value>الخطة القياسية</value>
+  </data>
+  <data name="Price199" xml:space="preserve">
+    <value>199 دولار</value>
+  </data>
+  <data name="AccessToAllCourses" xml:space="preserve">
+    <value>الوصول إلى جميع الدورات</value>
+  </data>
+  <data name="PrioritySupport" xml:space="preserve">
+    <value>دعم ذو أولوية</value>
+  </data>
+  <data name="CertificateUponCompletion" xml:space="preserve">
+    <value>شهادة عند الانتهاء</value>
+  </data>
+  <data name="PremiumPlan" xml:space="preserve">
+    <value>الخطة المميزة</value>
+  </data>
+  <data name="Price299" xml:space="preserve">
+    <value>299 دولار</value>
+  </data>
+  <data name="AllStandardFeatures" xml:space="preserve">
+    <value>جميع الميزات القياسية</value>
+  </data>
+  <data name="OneOnOneMentoring" xml:space="preserve">
+    <value>إرشاد فردي</value>
+  </data>
+  <data name="LifetimeAccess" xml:space="preserve">
+    <value>وصول مدى الحياة</value>
+  </data>
+  <data name="ChoosePlan" xml:space="preserve">
+    <value>اختر الخطة</value>
+  </data>
+  <data name="GetInTouch" xml:space="preserve">
+    <value>تواصل معنا. نحب أن نسمع منك!</value>
+  </data>
+  <data name="SendUsAMessage" xml:space="preserve">
+    <value>أرسل لنا رسالة</value>
+  </data>
+  <data name="Subject" xml:space="preserve">
+    <value>الموضوع</value>
+  </data>
+  <data name="ContactInformation" xml:space="preserve">
+    <value>معلومات الاتصال</value>
+  </data>
+  <data name="AcademyAddress" xml:space="preserve">
+    <value>123 شارع الأكاديمية، مدينة التعليم</value>
+  </data>
+  <data name="Our Courses" xml:space="preserve">
+    <value>برامجنا</value>
+  </data>
+  <data name="Discovecourses" xml:space="preserve">
+    <value>انطلق في رحلة تعليمية مميزة من خلال مجموعة دوراتنا الشاملة، المصممة بعناية لتطوير مهاراتك ورفع مستوى معرفتك في مختلف المجالات.</value>
+  </data>
+  <data name="Contact Us" xml:space="preserve">
+    <value>اتصل بنا</value>
+  </data>
+  <data name="Our Expert Teachers" xml:space="preserve">
+    <value>مدرسونا</value>
+  </data>
+  <data name="Learn from the best educators in their fields." xml:space="preserve">
+    <value>تعلّم على أيدي نخبة من أفضل المعلّمين المتخصصين، الذين يجمعون بين الخبرة العميقة والأساليب التعليمية الحديثة لضمان أفضل تجربة تعليمية.</value>
+  </data>
+  <data name="Fees" xml:space="preserve">
+    <value>الأسعار</value>
+  </data>
+  <data name="Latest Posts &amp; News" xml:space="preserve">
+    <value>آخر المقالات والأخبار</value>
+  </data>
+  <data name="Stay updated with our latest announcements and educational insights." xml:space="preserve">
+    <value>ابقَ على اطلاع بآخر الإعلانات وأحدث الرؤى التعليمية.</value>
+  </data>
+  <data name="WelcomeToOurAcademy" xml:space="preserve">
+    <value>مرحبا بك في أكاديميتنا</value>
+  </data>
+  <data name="EmpoweringMinds" xml:space="preserve">
+    <value>تمكين العقول من خلال التعليم عالي الجودة والتجارب التعليمية المبتكرة.</value>
+  </data>
+  <data name="ExploreCourses" xml:space="preserve">
+    <value>استكشف الدورات</value>
+  </data>
+  <data name="WhyChooseOurAcademy" xml:space="preserve">
+    <value>لماذا تختار أكاديميتنا؟</value>
+  </data>
+  <data name="ExpertTeachers" xml:space="preserve">
+    <value>معلمون خبراء</value>
+  </data>
+  <data name="LearnFromExperiencedEducators" xml:space="preserve">
+    <value>تعلم من المعلمين ذوي الخبرة مع سنوات من الخبرة في التدريس.</value>
+  </data>
+  <data name="QualityEducation" xml:space="preserve">
+    <value>تعليم عالي الجودة</value>
+  </data>
+  <data name="ComprehensiveCurriculum" xml:space="preserve">
+    <value>منهج شامل مصمم لتلبية المعايير التعليمية الحديثة.</value>
+  </data>
+  <data name="InteractiveLearning" xml:space="preserve">
+    <value>التعلم التفاعلي</value>
+  </data>
+  <data name="EngagingLessons" xml:space="preserve">
+    <value>دروس جذابة وأنشطة عملية لفهم أفضل.</value>
+  </data>
+  <data name="AboutUsParagraph" xml:space="preserve">
+    <value>تلتزم أكاديميتنا بتوفير فرص تعليمية استثنائية للطلاب من جميع الأعمار. نحن نؤمن بتعزيز بيئة تعليمية داعمة حيث يمكن لكل طالب الازدهار والوصول إلى إمكاناته الكاملة.</value>
+  </data>
+  <data name="Follow Us" xml:space="preserve">
+    <value>تابعنا</value>
+  </data>
+  <data name="Quick Links" xml:space="preserve">
+    <value>روابط سريعة</value>
+  </data>
+  <data name="Post Details" xml:space="preserve">
+    <value>تفاصيل الخبر</value>
+  </data>
+  <data name="OurTeachers" xml:space="preserve">
+    <value>مدرسونا</value>
+  </data>
+  <data name="Cost per month" xml:space="preserve">
+    <value>التكلفة / الشهر</value>
+  </data>
+  <data name="minutes per session" xml:space="preserve">
+    <value>دقيقة / الجلسة</value>
+  </data>
+  <data name="IfEmailExists" xml:space="preserve">
+    <value>تأكد من البريد الصحيح</value>
+  </data>
+  <data name="InvalidResetLink" xml:space="preserve">
+    <value>رابط غير صحيح</value>
+  </data>
+  <data name="InvalidOrExpiredToken" xml:space="preserve">
+    <value>توكن منتهي أو غير صحيح</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>المستخدم غير موجود</value>
+  </data>
+  <data name="PasswordUpdateFailed" xml:space="preserve">
+    <value>فشل تغيير كلمة المرور</value>
+  </data>
+  <data name="PasswordResetSuccess" xml:space="preserve">
+    <value>تم إعادة كلمة المرور بنجاح</value>
+  </data>
+  <data name="Create Document Category" xml:space="preserve">
+    <value>إضافة تنصنيف</value>
+  </data>
+  <data name="Update Document Category" xml:space="preserve">
+    <value>تعديل تصنيف</value>
+  </data>
+  <data name="Create Document" xml:space="preserve">
+    <value>إضافة وثيقة</value>
+  </data>
+  <data name="Update Document" xml:space="preserve">
+    <value>تعديل وثيقة</value>
+  </data>
+  <data name="Category Information" xml:space="preserve">
+    <value>بيانات التصنيف</value>
+  </data>
+  <data name="Document Information" xml:space="preserve">
+    <value>معلومات الوثيقة</value>
+  </data>
+  <data name="DocumentCategories" xml:space="preserve">
+    <value>فئات الوثائق</value>
+  </data>
+  <data name="NewCategory" xml:space="preserve">
+    <value>فئة جديدة</value>
+  </data>
+  <data name="NewDocument" xml:space="preserve">
+    <value>وثيقة جديدة</value>
+  </data>
+  <data name="FamilyProfile" xml:space="preserve">
+    <value>ملف العائلة</value>
+  </data>
+</root>

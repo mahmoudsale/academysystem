@@ -1,0 +1,47 @@
+﻿@model Academy.Model.Dto.City.CityDto
+@{
+    ViewData["Title"] = @myLocalizer.GetLocalizedString("UpdateCity");
+}
+<form asp-controller="City" asp-action="Update" method="post" enctype="multipart/form-data">
+    <div class="card bg-white border rounded shadow-sm h-50">
+        <div class="card-body">
+            <div asp-validation-summary="ModelOnly" id="validationSummary"
+                 class="alert alert-warning border-start border-4 border-warning"
+                 role="alert">
+            </div>
+            <div class="row">
+                <!-- Section Header -->
+                <div class="col-md-12 mb-3">
+                    <h5 class="font-weight-bold border-bottom pb-2">@myLocalizer.GetLocalizedString("CityInformation")</h5>
+                </div>
+                <input type="hidden" asp-for="Id" />
+                <!-- City Name -->
+                <div class="form-group col-md-6">
+                    <label asp-for="CityName"></label>
+                    <input asp-for="CityName" class="form-control" />
+                    <span asp-validation-for="CityName" class="text-danger"></span>
+                </div>
+
+                <!-- City Time Zone -->
+                <div class="form-group col-md-6">
+                    <label asp-for="CityTimeZoneId"></label>
+                    <select asp-for="CityTimeZoneId" class="form-control select2" asp-items="Model.TimeZonesList">
+                        <option value="">@myLocalizer.GetLocalizedString("please select")</option>
+                    </select>
+                    <span asp-validation-for="CityTimeZoneId" class="text-danger"></span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <button type="submit" class="btn btn-success btn-sm">@myLocalizer.GetLocalizedString("Save")</button>
+            <a asp-action="Index" asp-controller="City" class="btn btn-default btn-sm">@myLocalizer.GetLocalizedString("BackToList")</a>
+        </div>
+    </div>
+</form>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

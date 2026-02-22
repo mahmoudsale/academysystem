@@ -1,0 +1,31 @@
+@{
+    Layout = "~/Views/Shared/WebsiteLayout/_WebsiteLayout.cshtml";
+    ViewData["Title"] = myLocalizer.GetLocalizedString("Courses");  
+}
+
+@model List<Academy.Model.Dto.Course.CourseResponseDto>
+
+<section class="courses">
+    <div class="container">
+        <div class="courses-header text-center">
+            <h1>@myLocalizer.GetLocalizedString("Our Courses")</h1>
+            <p>@myLocalizer.GetLocalizedString("Discovecourses")</p>
+        </div>
+
+        <div class="course-grid">
+            @foreach (var course in Model)
+            {
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="@course.ImageUrl" alt="@course.TitleEng" class="img-fluid" />
+                    </div>
+                    <div class="course-content">
+                        <h3>@course.TitleEng</h3>
+                        <p>@course.DescriptionEng</p>
+                        <a href="#" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

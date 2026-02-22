@@ -1,0 +1,228 @@
+﻿@model Academy.Model.Dto.Calender.CalenderDto
+@{
+    ViewData["Title"] = @myLocalizer.GetLocalizedString("UpdateCaledner");
+}
+<form asp-controller="Calender" asp-action="Update" method="post" asp-route-StudentName="@ViewBag.StudentName">
+
+     
+    <div class="card bg-white border rounded shadow-sm h-50">
+        <div class="card-body">
+            <div asp-validation-summary="ModelOnly" id="validationSummary"
+                 class="alert alert-warning border-start border-4 border-warning"
+                 role="alert">
+            </div>
+            <div class="row">
+
+                <!-- Section Header -->
+                <div class="col-md-12 mb-3">
+                    <h5 class="font-weight-bold border-bottom pb-2">
+                        @myLocalizer.GetLocalizedString("Calendar Information")  (
+                        <a asp-controller="Student" asp-action="Profile" asp-route-id="@Model.StudentId">
+                            @ViewBag.StudentName
+                        </a>
+                        )
+                    </h5>
+
+                </div>
+
+                <input type="hidden" asp-for="Id" />
+                <!-- Student -->
+                <input type="hidden" asp-for="StudentId" />
+                <!-- Teacher -->
+                <div class="form-group col-md-6">
+                    <label asp-for="TeacherId"></label>
+                    <select asp-for="TeacherId" class="form-control select2" asp-items="Model.TeacherList">
+                        <option value="">@myLocalizer.GetLocalizedString("Please Select")</option>
+                    </select>
+                    <span asp-validation-for="TeacherId" class="text-danger"></span>
+                </div>
+
+                <!-- Course -->
+                <div class="form-group col-md-6">
+                    <label asp-for="CourseId"></label>
+                    <select asp-for="CourseId" class="form-control select2" asp-items="Model.CourseList">
+                        <option value="">@myLocalizer.GetLocalizedString("Please Select")</option>
+                    </select>
+                    <span asp-validation-for="CourseId" class="text-danger"></span>
+                </div>
+
+                <!-- Date -->
+                <div class="form-group col-md-6">
+                    <label asp-for="Date"></label>
+                    <input asp-for="Date" type="date" class="form-control" />
+                    <span asp-validation-for="Date" class="text-danger"></span>
+                </div>
+
+                <!-- Zoom Link -->
+                <div class="form-group col-md-12">
+                    <label asp-for="SessionLink"></label>
+                    <input asp-for="SessionLink" class="form-control" />
+                    <span asp-validation-for="SessionLink" class="text-danger"></span>
+                </div>
+
+                <!-- Note -->
+                <div class="form-group col-md-12">
+                    <label asp-for="CreationNote"></label>
+                    <textarea asp-for="CreationNote" class="form-control"></textarea>
+                </div>
+
+                <!-- Section Header -->
+                <div class="col-md-12 mb-3 mt-3">
+                    <h5 class="font-weight-bold border-bottom pb-2">@myLocalizer.GetLocalizedString("Weekly Schedule") </h5>
+                </div>
+
+                <div class="form-group col-md-6 d-flex">
+                    <div class="custom-control custom-checkbox col-md-2">
+                        <input class="custom-control-input" asp-for="SaturDay" type="checkbox">
+                        <label asp-for="SaturDay" class="custom-control-label">   </label>
+                    </div>
+                    <div class="form-group col-md-5">
+                        <input asp-for="SaturDayFromTime" class="form-control pickatime" type="text" />
+                        <span asp-validation-for="SaturDayFromTime" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-5">
+                        <input asp-for="SaturDayToTime" class="form-control pickatime" type="text" />
+                        <span asp-validation-for="SaturDayToTime" class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <div class="form-group col-md-6  d-flex">
+                    <div class="custom-control custom-checkbox col-md-2">
+                        <input class="custom-control-input" asp-for="SunDay" type="checkbox">
+                        <label asp-for="SunDay" class="custom-control-label">   </label>
+                    </div>
+                    <div class="form-group col-md-5">
+                        <input asp-for="SunDayFromTime" class="form-control pickatime" type="text" />
+                        <span asp-validation-for="SunDayFromTime" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-5">
+                        <input asp-for="SunDayToTime" class="form-control pickatime" type="text" />
+                        <span asp-validation-for="SunDayToTime" class="text-danger"></span>
+                    </div>
+                </div>
+
+
+                <div class="form-group  col-md-6  d-flex">
+                    <div class="custom-control custom-checkbox col-md-2">
+                        <input class="custom-control-input" asp-for="MonDay" type="checkbox">
+                        <label asp-for="MonDay" class="custom-control-label">   </label>
+                    </div>
+                    <div class="form-group col-md-5">
+                        <input asp-for="MonDayFromTime" class="form-control pickatime" type="text" />
+                        <span asp-validation-for="MonDayFromTime" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-5">
+                        <input asp-for="MonDayToTime" class="form-control pickatime" type="text" />
+                        <span asp-validation-for="MonDayToTime" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="form-group  col-md-6  d-flex">
+                    <div class="custom-control custom-checkbox col-md-2">
+                        <input class="custom-control-input" asp-for="Tuesday" type="checkbox">
+                        <label asp-for="Tuesday" class="custom-control-label">   </label>
+                    </div>
+                    <div class="form-group col-md-5">
+                        <input asp-for="TuesDayFromTime" class="form-control pickatime" type="text" />
+                        <span asp-validation-for="TuesDayFromTime" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-5">
+                        <input asp-for="TuesDayToTime" class="form-control pickatime" type="text" />
+                        <span asp-validation-for="TuesDayToTime" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="form-group  col-md-6  d-flex">
+                    <div class="custom-control custom-checkbox col-md-2">
+                        <input class="custom-control-input" asp-for="Wednesday" type="checkbox">
+                        <label asp-for="Wednesday" class="custom-control-label">   </label>
+                    </div>
+                    <div class="form-group col-md-5">
+                        <input asp-for="WednesdayFromTime" class="form-control pickatime" type="text" />
+                        <span asp-validation-for="WednesdayFromTime" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-5">
+                        <input asp-for="WednesdayToTime" class="form-control pickatime" type="text" />
+                        <span asp-validation-for="WednesdayToTime" class="text-danger"></span>
+                    </div>
+                </div>
+
+
+                <div class="form-group  col-md-6  d-flex">
+                    <div class="custom-control custom-checkbox col-md-2">
+                        <input class="custom-control-input" asp-for="Thursday" type="checkbox">
+                        <label asp-for="Thursday" class="custom-control-label">   </label>
+                    </div>
+                    <div class="form-group col-md-5">
+                        <input asp-for="ThursdayFromTime" class="form-control pickatime" type="text" />
+                        <span asp-validation-for="ThursdayFromTime" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-5">
+                        <input asp-for="ThursdayToTime" class="form-control pickatime" type="text" />
+                        <span asp-validation-for="ThursdayToTime" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="form-group  col-md-6  d-flex">
+                    <div class="custom-control custom-checkbox col-md-2">
+                        <input class="custom-control-input" asp-for="Friday" type="checkbox">
+                        <label asp-for="Friday" class="custom-control-label">   </label>
+                    </div>
+                    <div class="form-group col-md-5">
+                        <input asp-for="FridayFromTime" class="form-control pickatime" type="text" />
+                        <span asp-validation-for="FridayFromTime" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-5">
+                        <input asp-for="FridayToTime" class="form-control pickatime" type="text" />
+                        <span asp-validation-for="FridayToTime" class="text-danger"></span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card-footer text-end">
+            <button type="submit" class="btn btn-success btn-sm">@myLocalizer.GetLocalizedString("Save")</button>
+            <a asp-action="Index" asp-controller="Calender" class="btn btn-default btn-sm">@myLocalizer.GetLocalizedString("Back To List")</a>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+              // Time Picker Initialization
+              $('.pickatime').pickatime({
+                  clear: 'Clear',          // Clear button
+                  format: 'HH:i',          // Time format
+                  interval: 15,            // Time intervals in minutes
+                  editable: true,          // Allow typing in the input
+                  closeOnSelect: true,
+                  closeOnClear: true,
+                  klass: {
+                      input: 'picker__input',
+                      active: 'picker__input--active',
+                      picker: 'picker picker--time',
+                      opened: 'picker--opened',
+                      focused: 'picker--focused',
+                      holder: 'picker__holder',
+                      frame: 'picker__frame',
+                      wrap: 'picker__wrap',
+                      box: 'picker__box',
+                      list: 'picker__list',
+                      listItem: 'picker__list-item',
+                      disabled: 'picker__list-item--disabled',
+                      selected: 'picker__list-item--selected',
+                      highlighted: 'picker__list-item--highlighted',
+                      viewset: 'picker__list-item--viewset',
+                      now: 'picker__list-item--now',
+                      buttonClear: 'picker__button--clear'
+                  }
+              });
+
+
+          });
+    </script>
+}

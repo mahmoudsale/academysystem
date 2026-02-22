@@ -1,0 +1,143 @@
+﻿@model IEnumerable<Academy.Model.Dto.Session.SessionResponseDto>
+@using Microsoft.AspNetCore.Localization
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+
+    var cultureFeature = HttpContextAccessor.HttpContext.Features.Get<IRequestCultureFeature>();
+    var culture = cultureFeature?.RequestCulture.Culture.Name ?? "en"; // fallback to English
+    var IsRtl = culture.StartsWith("ar"); // Arabic => RTL
+    var user = (CurrentUser)ViewBag.CurrentUser;
+}
+@if(Model.Any())
+{
+    <section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="timeline">
+
+                    @foreach (var session in Model)
+                    {
+                        <!-- Time label for session date -->
+                        <div class="time-label">
+                            <span class="@(session.Status == 0 ? "bg-gray" : "bg-blue")">
+                                @session.Date.ToString("dd MMM yyyy")
+                            </span>
+                        </div>
+
+                        <!-- Timeline item -->
+                        <div>
+                            <i class="fas fa-user bg-@(session.Status == 0 ? "gray" : "green")"></i>
+                            <div class="timeline-item">
+                                <span class="time">
+                                    <i class="fas fa-clock"></i> @session.Date.ToString("hh:mm tt")
+                                </span>
+                                <h3 class="timeline-header">
+                                    @if (user.IsAdmin)
+                                    {
+                                        <a asp-controller="Teacher" asp-action="Profile" asp-route-id="@session.TeacherId">
+                                            @session.TeacherName
+                                        </a>
+                                        <span>@myLocalizer.GetLocalizedString("sessionwith")</span>
+                                        <a asp-controller="Student" asp-action="Profile" asp-route-id="@session.StudentId">
+                                            @session.StudentName
+                                        </a>
+                                        @*   @(IsRtl? session.StatusAr: session.StatusEng) *@
+                                        }
+                                    @if (user.IsTeacher)
+                                    {
+                                        <span>@myLocalizer.GetLocalizedString("sessionwith")</span>
+                                        @session.StudentName
+                                        @*                        @(IsRtl? session.StatusAr: session.StatusEng) *@
+                                        }
+
+                                    @if (user.IsStudent)
+                                    {
+                                        <span>@myLocalizer.GetLocalizedString("sessionwith")</span>
+                                        @session.TeacherName
+                                        @*   @(IsRtl? session.StatusAr: session.StatusEng) *@
+                                        }
+
+                                </h3>
+
+                                <div class="timeline-body">
+                                    <p><strong>@myLocalizer.GetLocalizedString("Course"):</strong> @(IsRtl?
+                                                                        session.CourseName: session.CourseNameEng)</p>
+                                    <p><strong>@myLocalizer.GetLocalizedString("Status"):</strong> @(IsRtl?
+                                                                        session.StatusAr: session.StatusEng)</p>
+                                    <p><strong>@myLocalizer.GetLocalizedString("Duration"):</strong>
+                                        @session.SessionDurationInMinutes @myLocalizer.GetLocalizedString("Minute")</p>
+                                </div>
+
+                                <div class="timeline-footer">
+                                    @if (session.Status == SessionStatus.NotStarted)
+                                    {
+                                        <a class="btn btn-success btn-sm open-modal" href="javascript:void(0)"
+                                            data-url="@Url.Action("ManageSessions", "Session", new { id = session.Id, Type = "StartSession" })"
+                                            data-title=@myLocalizer.GetLocalizedString("StartSession") data-size="modal"
+                                            data-callback='@Html.Raw(Json.Serialize(new { fn = "loadTimeline", args = new object[] { session.StudentId, session.Date.ToString("yyyy-MM-dd"), "fromStudentView" } }))'>
+                                            <i class="fas fa-play mr-1"></i> @myLocalizer.GetLocalizedString("Start")
+                                        </a>
+                                    }
+                                    @if (session.Status == SessionStatus.Running)
+                                    {
+                                        <a class="btn btn-primary btn-sm open-modal" href="javascript:void(0)"
+                                            data-url="@Url.Action("ManageSessions", "Session", new { id = session.Id, Type = "EndSession" })"
+                                            data-title=@myLocalizer.GetLocalizedString("EndSession") data-size="modal"
+                                            data-callback='@Html.Raw(Json.Serialize(new { fn = "loadTimeline", args = new object[] { session.StudentId, session.Date.ToString("yyyy-MM-dd"), "fromStudentView" } }))'>
+                                            <i class="fas fa-stopwatch mr-1"></i> @myLocalizer.GetLocalizedString("Re-Join")
+                                        </a>
+                                    }
+                                    @if (user.IsAdmin || user.IsTeacher)
+                                    {
+                                        <a class="btn btn-primary btn-sm open-modal" href="javascript:void(0)"
+                                            data-url="@Url.Action("ManageSessions", "Session", new { id = session.Id, Type = "EndSession" })"
+                                            data-title=@myLocalizer.GetLocalizedString("EndSession") data-size="modal-lg"
+                                            data-callback='@Html.Raw(Json.Serialize(new { fn = "loadTimeline", args = new object[] { session.StudentId, session.Date.ToString("yyyy-MM-dd"), "fromStudentView" } }))'>
+                                            <i class="fas fa-stopwatch mr-1"></i>@myLocalizer.GetLocalizedString("End")
+                                        </a>
+                                        <a class="btn btn-primary btn-sm open-modal" href="javascript:void(0)"
+                                            data-url="@Url.Action("ManageSessions", "Session", new { id = session.Id, Type = "CloseSession" })"
+                                            data-title=@myLocalizer.GetLocalizedString("CloseSession") data-size="modal"
+                                            data-callback='@Html.Raw(Json.Serialize(new { fn = "loadTimeline", args = new object[] { session.StudentId, session.Date.ToString("yyyy-MM-dd"), "fromStudentView" } }))'>
+                                            <i class="fas fa-stopwatch mr-1"></i>@myLocalizer.GetLocalizedString("Close")
+                                        </a>
+                                    }
+                                    @if (user.IsAdmin)
+                                    {
+                                        <a class="btn btn-warning btn-sm open-modal" href="javascript:void(0)"
+                                            data-url="@Url.Action("ManageSessions", "Session", new { id = session.Id, Type = "RescheduleSession" })"
+                                            data-title=@myLocalizer.GetLocalizedString("RescheduleSession") data-size="modal">
+                                            <i class="fas fa-calendar-alt mr-1"></i>
+                                            @myLocalizer.GetLocalizedString("Reschedule")
+                                        </a>
+
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <!-- Timeline end -->
+                    <div>
+                        <i class="fas fa-clock bg-gray"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    </section>
+}
+else
+{
+    <div id="timelineMessage" class="text-center text-muted mt-5">
+        @myLocalizer.GetLocalizedString("there is no sessions in the selected date.")
+    </div>
+}
+
+
+<script>
+    $('#current-date').val('@ViewBag.CurrentDateValue');
+    $('#timeline-date').text('@ViewBag.CurrentSelectedDate');
+</script>

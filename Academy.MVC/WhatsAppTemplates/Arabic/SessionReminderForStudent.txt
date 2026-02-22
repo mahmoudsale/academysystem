@@ -1,0 +1,15 @@
+مرحباً {StudentName}،
+
+هذا تذكير ودي بجلستك القادمة في {AcademyName}.
+
+تفاصيل الجلسة:
+📚 الدورة: {CourseName}
+👨‍🏫 المعلم: {TeacherName}
+📅 التاريخ: {SessionDate}
+⏰ الوقت: {SessionTime}
+⏱️ المدة: {SessionDuration} دقيقة
+
+يرجى التأكد من أنك جاهز ومتصل قبل 5 دقائق من بدء الجلسة.
+
+مع خالص التحية،
+فريق {AcademyName}

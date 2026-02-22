@@ -1,0 +1,17 @@
+﻿مرحباً {StudentName}،
+
+إليك تقرير جلستك في {AcademyName}:
+
+📚 الدورة: {CourseName}  
+👨‍🏫 المعلم: {TeacherName}  
+👤 الطالب: {StudentName}  
+📅 التاريخ: {SessionDate}  
+⏰ الوقت: {SessionTime}  
+✅ حالة الحضور: {AttendenceStatus}  
+📝 الملاحظات / الواجب المنزلي: {HomeWork}
+
+الملفات المرفقة:  
+{AttachmentsList}
+
+مع خالص التحية،  
+فريق {AcademyName}

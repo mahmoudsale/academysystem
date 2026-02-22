@@ -1,0 +1,20 @@
+﻿@{
+    ViewData["Title"] = @myLocalizer.GetLocalizedString("Dashboard");
+    CurrentUser user = (CurrentUser)ViewBag.CurrentUser;
+}
+
+<div class="row mt-2">
+    <div class="col-md-12">
+        <div id="dashboard-summary-container"></div>
+    </div>
+</div>
+<div class="row mt-2">
+    <div class="col-md-12">
+        <div id="today-session-container"></div>
+    </div>
+</div>
+ 
+@section scripts { 
+    <script src="~/assets/src/home/index.js"></script>
+}
+ 

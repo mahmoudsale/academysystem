@@ -1,0 +1,1572 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AcademyEmail" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="AcademyEmailIsRequired" xml:space="preserve">
+    <value>Academy Email Is Required</value>
+  </data>
+  <data name="AcademyName" xml:space="preserve">
+    <value>Academy Name</value>
+  </data>
+  <data name="AcademyNameIsRequired" xml:space="preserve">
+    <value>Academy Name Is Required</value>
+  </data>
+  <data name="AcademyPhoneNumber" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
+  <data name="AcademyPhoneNumberIsRequired" xml:space="preserve">
+    <value>Phone Number Is Required</value>
+  </data>
+  <data name="AcademyYoutubeVideoUrl" xml:space="preserve">
+    <value>Academy Youtube Video Url</value>
+  </data>
+  <data name="AchievmentPercentage" xml:space="preserve">
+    <value>Achievment Percentage</value>
+  </data>
+  <data name="AchievmentPercentageIsRequired" xml:space="preserve">
+    <value>Achievment Percentage Is Required</value>
+  </data>
+  <data name="AchivementRequired" xml:space="preserve">
+    <value>Achivement Required</value>
+  </data>
+  <data name="AddDocumentCategoryToUser" xml:space="preserve">
+    <value>Share Category</value>
+  </data>
+  <data name="AdditionalAmount" xml:space="preserve">
+    <value>Additional Amount</value>
+  </data>
+  <data name="Afwah" xml:space="preserve">
+    <value>Al Rahman</value>
+  </data>
+  <data name="AfwahStudents" xml:space="preserve">
+    <value>Afwah Students</value>
+  </data>
+  <data name="AfwahTeachers" xml:space="preserve">
+    <value>Afwah Teachers</value>
+  </data>
+  <data name="AlarabiyaBaynYadaikInitialNote" xml:space="preserve">
+    <value>AlarabiyaBaynYadaik</value>
+  </data>
+  <data name="AlarabiyaBaynYadaikInitialNoteIsRequired" xml:space="preserve">
+    <value>AlarabiyaBaynYadaik Initial Note Is Required</value>
+  </data>
+  <data name="AllowedExtension" xml:space="preserve">
+    <value>Allowed Extension  {0}</value>
+  </data>
+  <data name="AllowedMinutesBeforeAutomaticSessionCancellation" xml:space="preserve">
+    <value>Allowed Minutes Before Automatic Session Cancellation</value>
+  </data>
+  <data name="AllowedMinutesBeforeCancellation" xml:space="preserve">
+    <value>Allowed Minutes Before Session Cancellation</value>
+  </data>
+  <data name="AllowedMinutesBeforeEndSessionNotEnded" xml:space="preserve">
+    <value>Allowed Minutes Before End Sessions Not Ended</value>
+  </data>
+  <data name="AllowedMinutesBeforeReminder" xml:space="preserve">
+    <value>Allowed Minutes Before Session Reminder</value>
+  </data>
+  <data name="AllowedMinutesBeforeSessionStart" xml:space="preserve">
+    <value>Allowed Minutes Before Session Start</value>
+  </data>
+  <data name="AllowSupervisorToCancelSession" xml:space="preserve">
+    <value>Allow Supervisor To Cancel Session</value>
+  </data>
+  <data name="AllowSupervisorToChangeSessionInvoiceType" xml:space="preserve">
+    <value>Allow Supervisor To Change Session Invoice Type</value>
+  </data>
+  <data name="AllowSupervisorToPostPoneSession" xml:space="preserve">
+    <value>Allow Supervisor To Post PoneSession</value>
+  </data>
+  <data name="AllowSupervisorToRescheduleSession" xml:space="preserve">
+    <value>Allow Supervisor To Reschedule Session</value>
+  </data>
+  <data name="AllowSupervisorToSendSessionReminder" xml:space="preserve">
+    <value>Allow Supervisor To Send Session Reminder</value>
+  </data>
+  <data name="AllowSupervisorToShowPayButtonAtTeacherAccountStatementTotal" xml:space="preserve">
+    <value>Allow Supervisor To Show Pay Button At Teacher Account Statement Total</value>
+  </data>
+  <data name="AllowSupervisorToShowSettlementButtonAtStudentAccountStatementTotal" xml:space="preserve">
+    <value>Allow Supervisor To Show Settlement Button At Student Account Statement Total</value>
+  </data>
+  <data name="AllowSupervisorToShowStudentAccountStatementDetails" xml:space="preserve">
+    <value>Allow Supervisor To Show Student Account Statement Details</value>
+  </data>
+  <data name="AllowSupervisorToShowStudentAccountStatementTotal" xml:space="preserve">
+    <value>Allow Supervisor To Show Student Account Statement Total</value>
+  </data>
+  <data name="AllowSupervisorToShowStudentPayment" xml:space="preserve">
+    <value>Allow Supervisor To Show Student Payment</value>
+  </data>
+  <data name="AllowSupervisorToShowStudentTotalBalance" xml:space="preserve">
+    <value>Allow Supervisor To Show Student Total Balance</value>
+  </data>
+  <data name="AllowSupervisorToShowTeacherAccountStatementDetails" xml:space="preserve">
+    <value>Allow Supervisor To Show Teacher Account Statement Details</value>
+  </data>
+  <data name="AllowSupervisorToShowTeacherAccountStatementTotal" xml:space="preserve">
+    <value>Allow Supervisor To Show Teacher Account Statement Total</value>
+  </data>
+  <data name="AllowSupervisorToShowTeacherPayment" xml:space="preserve">
+    <value>Allow Supervisor To Show Teacher Payment</value>
+  </data>
+  <data name="AllowTeacherToPostPoneSession" xml:space="preserve">
+    <value>Allow Teacher To PostPone Session</value>
+  </data>
+  <data name="AllowTeacherToSendSessionReminder" xml:space="preserve">
+    <value>Allow Teacher To Send Session Reminder</value>
+  </data>
+  <data name="Always" xml:space="preserve">
+    <value>Repeated</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="AmountIsRequired" xml:space="preserve">
+    <value>Amount Is Required</value>
+  </data>
+  <data name="AnotherEmail" xml:space="preserve">
+    <value>Another Email</value>
+  </data>
+  <data name="AnotherNote" xml:space="preserve">
+    <value>Another Note</value>
+  </data>
+  <data name="AnotherNoteIsRequired" xml:space="preserve">
+    <value>Another Note Is Required</value>
+  </data>
+  <data name="AnotherpaypalEmail" xml:space="preserve">
+    <value>Another paypal Email</value>
+  </data>
+  <data name="AnotherpaypalEmailName" xml:space="preserve">
+    <value>Another paypal Email Name</value>
+  </data>
+  <data name="AnotherPhone" xml:space="preserve">
+    <value>Another Phone</value>
+  </data>
+  <data name="AnotherRelativePhoneNumber" xml:space="preserve">
+    <value>Another Relative Phone Number</value>
+  </data>
+  <data name="AnotherWalletNumber" xml:space="preserve">
+    <value>Another Wallet Number</value>
+  </data>
+  <data name="Answer" xml:space="preserve">
+    <value>Answer</value>
+  </data>
+  <data name="AnswerAr" xml:space="preserve">
+    <value>Answer Arabic</value>
+  </data>
+  <data name="AnswerArIsRequired" xml:space="preserve">
+    <value>Answer Arabic Is Required</value>
+  </data>
+  <data name="AnswerEng" xml:space="preserve">
+    <value>Answer English</value>
+  </data>
+  <data name="AnswerEngIsRequired" xml:space="preserve">
+    <value>Answer English Is Required</value>
+  </data>
+  <data name="AnswerIsRequired" xml:space="preserve">
+    <value>Answer Is Required</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>Approved</value>
+  </data>
+  <data name="Apr" xml:space="preserve">
+    <value>Apr</value>
+  </data>
+  <data name="AqidahInitialNote" xml:space="preserve">
+    <value>Aqidah</value>
+  </data>
+  <data name="AqidahInitialNoteIsRequired" xml:space="preserve">
+    <value>Aqidah Initial Note Is Required</value>
+  </data>
+  <data name="Atended" xml:space="preserve">
+    <value>Atended</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>Attachments</value>
+  </data>
+  <data name="Aug" xml:space="preserve">
+    <value>Aug</value>
+  </data>
+  <data name="Balance" xml:space="preserve">
+    <value>Balance</value>
+  </data>
+  <data name="BalanceIsRequired" xml:space="preserve">
+    <value>Balance Is Required</value>
+  </data>
+  <data name="BankAccount1" xml:space="preserve">
+    <value>Bank Account 1</value>
+  </data>
+  <data name="BankAccount2" xml:space="preserve">
+    <value>Bank Account 2</value>
+  </data>
+  <data name="BankAccount3" xml:space="preserve">
+    <value>Bank Account 3</value>
+  </data>
+  <data name="BookIsRequired" xml:space="preserve">
+    <value>Book Is Required</value>
+  </data>
+  <data name="CalculateCancelledSessionForStudent" xml:space="preserve">
+    <value>Canceled Session Included Student Account Statement</value>
+  </data>
+  <data name="CalculateCancelledSessionForTeacher" xml:space="preserve">
+    <value>Canceled Session Included Teacher Account Statement</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="CategoryIsRequired" xml:space="preserve">
+    <value>Category Is Required</value>
+  </data>
+  <data name="CategoryNameArabic" xml:space="preserve">
+    <value>Arabic Title</value>
+  </data>
+  <data name="CategoryNameArabic1" xml:space="preserve">
+    <value>Arabic Title</value>
+  </data>
+  <data name="CategoryNameArabicIsRequired" xml:space="preserve">
+    <value>Arabic Title Is Required</value>
+  </data>
+  <data name="CategoryNameArabicIsRequired1" xml:space="preserve">
+    <value>Arabic Title Is Required</value>
+  </data>
+  <data name="CategoryNameEnglish" xml:space="preserve">
+    <value>English Title</value>
+  </data>
+  <data name="CategoryNameEnglish1" xml:space="preserve">
+    <value>English Titile</value>
+  </data>
+  <data name="CategoryNameEnglishIsRequired" xml:space="preserve">
+    <value>English Title Is Required</value>
+  </data>
+  <data name="CategoryNameEnglishIsRequired1" xml:space="preserve">
+    <value>English Titile Is Required</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="CityIsRequired" xml:space="preserve">
+    <value>City Is Required</value>
+  </data>
+  <data name="Class" xml:space="preserve">
+    <value>Class</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="CodeIsRequired" xml:space="preserve">
+    <value>Code Is Required</value>
+  </data>
+  <data name="Create Document Category" xml:space="preserve">
+    <value>Create Document Category</value>
+  </data>
+  <data name="ConfirmNewPassword" xml:space="preserve">
+    <value>Confirm New Password</value>
+  </data>
+  <data name="ConfirmNewPassword_Is_Required" xml:space="preserve">
+    <value>New Password is Required</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>Confirm Password</value>
+  </data>
+  <data name="ConfirmPasswordIsRequired" xml:space="preserve">
+    <value>Confirm Password Is Required</value>
+  </data>
+  <data name="ConfirmPasswordNotMatched" xml:space="preserve">
+    <value>Passwords Not Matched</value>
+  </data>
+  <data name="ContactUsImage" xml:space="preserve">
+    <value>Contact Us Image</value>
+  </data>
+  <data name="ContactUsImageIsRequired" xml:space="preserve">
+    <value>Contact Us Image Is Required</value>
+  </data>
+  <data name="ContentArabic" xml:space="preserve">
+    <value>Content Arabic</value>
+  </data>
+  <data name="ContentArabicIsRequired" xml:space="preserve">
+    <value>Content Arabic Is Required</value>
+  </data>
+  <data name="ContentEnglish" xml:space="preserve">
+    <value>Content English</value>
+  </data>
+  <data name="ContentEnglishIsRequired" xml:space="preserve">
+    <value>Content English Is Required</value>
+  </data>
+  <data name="Course" xml:space="preserve">
+    <value>Course</value>
+  </data>
+  <data name="CourseIsRequired" xml:space="preserve">
+    <value>CourseIsRequired</value>
+  </data>
+  <data name="CourseName" xml:space="preserve">
+    <value>Course Name</value>
+  </data>
+  <data name="CreationNote" xml:space="preserve">
+    <value>Creation Note</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>Currency</value>
+  </data>
+  <data name="CurrencyIsRequired" xml:space="preserve">
+    <value>Currency Is Required</value>
+  </data>
+  <data name="CurrentMonthInvoiceAmount" xml:space="preserve">
+    <value>Invoice Amount</value>
+  </data>
+  <data name="CurrentSessionEvaluation" xml:space="preserve">
+    <value>Session Evaluation</value>
+  </data>
+  <data name="CurrentSessionEvaluationIsRequired" xml:space="preserve">
+    <value>Session Evaluation Is Required</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="DateIsRequired" xml:space="preserve">
+    <value>DateIsRequired</value>
+  </data>
+  <data name="Datemustbegreaterthanorequesltoday" xml:space="preserve">
+    <value>Date must be greater than or equesl today</value>
+  </data>
+  <data name="DateStudent" xml:space="preserve">
+    <value>Date For Student</value>
+  </data>
+  <data name="DateStudentIsRequired" xml:space="preserve">
+    <value>Date For Student Is Required</value>
+  </data>
+  <data name="DayOfWeek" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="DayOfWeekRequired" xml:space="preserve">
+    <value>Day Is Required</value>
+  </data>
+  <data name="Dec" xml:space="preserve">
+    <value>Dec</value>
+  </data>
+  <data name="Deducted" xml:space="preserve">
+    <value>Deducted</value>
+  </data>
+  <data name="DefaultCourseImage" xml:space="preserve">
+    <value>Default Course Image</value>
+  </data>
+  <data name="DefaultCourseImageIsRequired" xml:space="preserve">
+    <value>Default Course Image Is Required</value>
+  </data>
+  <data name="DescriptionArabic" xml:space="preserve">
+    <value>Description Arabic</value>
+  </data>
+  <data name="DescriptionArabicIsRequired" xml:space="preserve">
+    <value>Description Arabic Is Required</value>
+  </data>
+  <data name="DescriptionEnglish" xml:space="preserve">
+    <value>Description English</value>
+  </data>
+  <data name="DescriptionEnglishIsRequired" xml:space="preserve">
+  <value>Description English Is Required</value>
+  </data>
+  <data name="DescriptionAr" xml:space="preserve">
+  <value>Arabic Description</value>
+  </data>
+  <data name="DescriptionArIsRequired" xml:space="preserve">
+  <value>Arabic Description Is Required</value>
+  </data>
+  <data name="DescriptionEng" xml:space="preserve">
+  <value>English Description</value>
+  </data>
+  <data name="DescriptionEngIsRequired" xml:space="preserve">
+  <value>English Description Is Required</value>
+  </data>
+  <data name="DescriptionList" xml:space="preserve">
+    <value>Descriptions</value>
+  </data>
+  <data name="DescriptionListIsRequired" xml:space="preserve">
+    <value>Description List Mandatory</value>
+  </data>
+  <data name="DisountAmount" xml:space="preserve">
+    <value>Disount Amount</value>
+  </data>
+  <data name="DuaInitialNote" xml:space="preserve">
+    <value>Dua</value>
+  </data>
+  <data name="DuaInitialNoteIsRequired" xml:space="preserve">
+    <value>Dua Initial Note Is Required</value>
+  </data>
+  <data name="Due" xml:space="preserve">
+    <value>Due</value>
+  </data>
+  <data name="EducationBaseHeader" xml:space="preserve">
+    <value>Education Base Header</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="EmailIsRequired" xml:space="preserve">
+    <value>Email Is Required</value>
+  </data>
+  <data name="Email_Is_Required" xml:space="preserve">
+    <value>Email Is Required</value>
+  </data>
+  <data name="EnableCloudervice" xml:space="preserve">
+    <value>Enable Cloud service</value>
+  </data>
+  <data name="EnableMegaService" xml:space="preserve">
+    <value>Enable Mega NZ</value>
+  </data>
+  <data name="EndDate" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="EndHour" xml:space="preserve">
+    <value>End Hour</value>
+  </data>
+  <data name="EndMonthForTeacherToDay" xml:space="preserve">
+    <value>End Month For Teacher To Day</value>
+  </data>
+  <data name="EndMonthToDay" xml:space="preserve">
+    <value>End Month at Day</value>
+  </data>
+  <data name="EndNote1" xml:space="preserve">
+    <value>Report</value>
+  </data>
+  <data name="EndNote2" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="EndNote3" xml:space="preserve">
+    <value>Home Work</value>
+  </data>
+  <data name="EndSessionNotEndedAfterMinues" xml:space="preserve">
+    <value>End Session Automaticaly After (Minutes)</value>
+  </data>
+  <data name="Excellent" xml:space="preserve">
+    <value>Excellent</value>
+  </data>
+  <data name="FacebookLink" xml:space="preserve">
+    <value>Facebook Link</value>
+  </data>
+  <data name="Family" xml:space="preserve">
+    <value>Family</value>
+  </data>
+  <data name="FamilyInvoices" xml:space="preserve">
+    <value>Family Invoices</value>
+  </data>
+  <data name="FamilyIsRequired" xml:space="preserve">
+    <value>Family Is Required</value>
+  </data>
+  <data name="Back To List" xml:space="preserve">
+    <value>Back To List</value>
+  </data>
+  <data name="CreateFamily" xml:space="preserve">
+    <value>Create Family</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="FamiliesList" xml:space="preserve">
+    <value>Families</value>
+  </data>
+  <data name="Family Information" xml:space="preserve">
+    <value>Family Information</value>
+  </data>
+  <data name="FamilyProfile" xml:space="preserve">
+    <value>Family Profile</value>
+  </data>
+  <data name="Not Added" xml:space="preserve">
+    <value>Not Added</value>
+  </data>
+  <data name="Students under this Family" xml:space="preserve">
+    <value>Students under this Family</value>
+  </data>
+  <data name="UpdateFamily" xml:space="preserve">
+    <value>Update Family</value>
+  </data>
+  <data name="User profile picture" xml:space="preserve">
+    <value>User profile picture</value>
+  </data>
+  <data name="Feb" xml:space="preserve">
+    <value>Feb</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Attachments (only .png images and .pdf file with max size 3.0 mb)</value>
+  </data>
+  <data name="FileIsRequired" xml:space="preserve">
+    <value>File Is Required</value>
+  </data>
+  <data name="FinalAmount" xml:space="preserve">
+    <value>Final Amount</value>
+  </data>
+  <data name="FiqhInitialNote" xml:space="preserve">
+    <value>Fiqh</value>
+  </data>
+  <data name="FiqhInitialNoteIsRequired" xml:space="preserve">
+    <value>Fiqh Initial Note Is Required</value>
+  </data>
+  <data name="FirstName" xml:space="preserve">
+    <value>First Name</value>
+  </data>
+  <data name="FirstNameRequired" xml:space="preserve">
+    <value>First Name is Required</value>
+  </data>
+  <data name="FirstQuarter" xml:space="preserve">
+    <value>15 Minutes</value>
+  </data>
+  <data name="Free" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="Friday" xml:space="preserve">
+    <value>Friday</value>
+  </data>
+  <data name="FridayFromTime" xml:space="preserve">
+    <value>From Time</value>
+  </data>
+  <data name="FridayToTime" xml:space="preserve">
+    <value>To Time</value>
+  </data>
+  <data name="FromTime" xml:space="preserve">
+    <value>FromTime</value>
+  </data>
+  <data name="FromTimeIsRequired" xml:space="preserve">
+    <value>FromTimeIsRequired</value>
+  </data>
+  <data name="FromTimeStudent" xml:space="preserve">
+    <value>From Time Form Student</value>
+  </data>
+  <data name="FromTimeStudentIsRequired" xml:space="preserve">
+    <value>From Time Form Student Is Required</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="FullNameIsRequired" xml:space="preserve">
+    <value>Full Name Is Required</value>
+  </data>
+  <data name="GeneralNote" xml:space="preserve">
+    <value>General Note</value>
+  </data>
+  <data name="GenerateSessionsForNextWeeksCount" xml:space="preserve">
+    <value>Generate Sessions For Next Weeks Count</value>
+  </data>
+  <data name="Good" xml:space="preserve">
+    <value>Good</value>
+  </data>
+  <data name="HadithInitialNote" xml:space="preserve">
+    <value>Hadith</value>
+  </data>
+  <data name="HadithInitialNoteIsRequired" xml:space="preserve">
+    <value>Hadith Initial Note Is Required</value>
+  </data>
+  <data name="HeaderArabic" xml:space="preserve">
+    <value>Header Arabic</value>
+  </data>
+  <data name="HeaderArabicIsRequired" xml:space="preserve">
+    <value>Header Arabic Is Required</value>
+  </data>
+  <data name="HeaderEnglish" xml:space="preserve">
+    <value>Header English</value>
+  </data>
+  <data name="HeaderEnglishIsRequired" xml:space="preserve">
+    <value>Header English Is Required</value>
+  </data>
+  <data name="HomeImage" xml:space="preserve">
+    <value>Home Image</value>
+  </data>
+  <data name="HomeImageIsRequired" xml:space="preserve">
+    <value>Home Image Is Required</value>
+  </data>
+  <data name="HomeWork" xml:space="preserve">
+    <value>HomeWork</value>
+  </data>
+  <data name="HomeWorkIsRequired" xml:space="preserve">
+    <value>Home Work Is Required</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="ImageWraper" xml:space="preserve">
+    <value>Image Wraper</value>
+  </data>
+  <data name="InstagramLink" xml:space="preserve">
+    <value>Instagram Link</value>
+  </data>
+  <data name="InvoiceDetails" xml:space="preserve">
+    <value>Invoice Details</value>
+  </data>
+  <data name="InvoiceType" xml:space="preserve">
+    <value>Invoice Type</value>
+  </data>
+  <data name="InvoiceTypeForTeacher" xml:space="preserve">
+    <value>Invoice Type For Teacher</value>
+  </data>
+  <data name="InvoiceTypeFreeOrPaid" xml:space="preserve">
+    <value>Free / Paid</value>
+  </data>
+  <data name="InvoiceTypeFreeOrPaidIsRequired" xml:space="preserve">
+    <value>Free / Paid Is Required</value>
+  </data>
+  <data name="InvoiceTypeIsRequired" xml:space="preserve">
+    <value>Invoice Type Is Required</value>
+  </data>
+  <data name="IsEmailMessageEnabled" xml:space="preserve">
+    <value>Is Email Message Enabled</value>
+  </data>
+  <data name="IsWhatsAppEnabled" xml:space="preserve">
+    <value>Is WhatsApp Enabled ?</value>
+  </data>
+  <data name="IsWinterTime" xml:space="preserve">
+    <value>Activate Winter Time ?</value>
+  </data>
+  <data name="Jan" xml:space="preserve">
+    <value>Jan</value>
+  </data>
+  <data name="Jul" xml:space="preserve">
+    <value>Jul</value>
+  </data>
+  <data name="June" xml:space="preserve">
+    <value>June</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="LanguageIsRequired" xml:space="preserve">
+    <value>Language Is Required</value>
+  </data>
+  <data name="LastName" xml:space="preserve">
+    <value>Last Name</value>
+  </data>
+  <data name="LastNameRequired" xml:space="preserve">
+    <value>Last Name Required</value>
+  </data>
+  <data name="LinkRef" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="LinkRefIsRequired" xml:space="preserve">
+    <value>Link Is Required</value>
+  </data>
+  <data name="LinkRelatedTo" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="LinkRelatedToIsRequired" xml:space="preserve">
+    <value>Category Is Required</value>
+  </data>
+  <data name="LogoImage" xml:space="preserve">
+    <value>Logo </value>
+  </data>
+  <data name="LogoImageIsRequired" xml:space="preserve">
+    <value>Logo Is Required</value>
+  </data>
+  <data name="Mar" xml:space="preserve">
+    <value>Mar</value>
+  </data>
+  <data name="Maxlength" xml:space="preserve">
+    <value>This  field must be a string with a maximum length of {0} characters.</value>
+  </data>
+  <data name="MaxSizeAllowedSize" xml:space="preserve">
+    <value>Max Size Allowed Size</value>
+  </data>
+  <data name="May" xml:space="preserve">
+    <value>May</value>
+  </data>
+  <data name="MemorizationInitialNote" xml:space="preserve">
+    <value>Memorization</value>
+  </data>
+  <data name="MemorizationInitialNoteIsRequired" xml:space="preserve">
+    <value>Memorization Initial Note Is Required</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="MessageIsRequired" xml:space="preserve">
+    <value>Message Is Required</value>
+  </data>
+  <data name="MinutesCategory" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="MinutesCategoryIsRequired" xml:space="preserve">
+    <value>Category Is Required</value>
+  </data>
+  <data name="MonDay" xml:space="preserve">
+    <value>MonDay</value>
+  </data>
+  <data name="MonDayFromTime" xml:space="preserve">
+    <value>From Time</value>
+  </data>
+  <data name="MonDayToTime" xml:space="preserve">
+    <value>To Time</value>
+  </data>
+  <data name="Month" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="MonthIsRequired" xml:space="preserve">
+    <value>Month Is Required</value>
+  </data>
+  <data name="MustBeEmailAderess" xml:space="preserve">
+    <value>Must Be Email Aderess</value>
+  </data>
+  <data name="Must_Be_Email_Adress" xml:space="preserve">
+    <value>Must be EmailAddress</value>
+  </data>
+  <data name="NahwInitialNote" xml:space="preserve">
+    <value>Nahw</value>
+  </data>
+  <data name="NahwInitialNoteIsRequired" xml:space="preserve">
+    <value>Nahw Initial Note Is Required</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="NameIsRequired" xml:space="preserve">
+    <value>Name Is Required</value>
+  </data>
+  <data name="NewDate" xml:space="preserve">
+    <value>New Date</value>
+  </data>
+  <data name="NewDateIsRequired" xml:space="preserve">
+    <value>New Date Is Required</value>
+  </data>
+  <data name="NewDayOfWeek" xml:space="preserve">
+    <value>New Day</value>
+  </data>
+  <data name="NewDayOfWeekRequired" xml:space="preserve">
+    <value>New Day Is Required</value>
+  </data>
+  <data name="NewMonthInvoiceAmount" xml:space="preserve">
+    <value>Required Amount (Editable)</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>New Password</value>
+  </data>
+  <data name="NewPassword_Is_Required" xml:space="preserve">
+    <value>New Password Is Required</value>
+  </data>
+  <data name="NewTime" xml:space="preserve">
+    <value>New Time</value>
+  </data>
+  <data name="NewTimeIsRequired" xml:space="preserve">
+    <value>New Time Is Required</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="NoteIsRequired" xml:space="preserve">
+    <value>Note Is Required</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="NoteSent" xml:space="preserve">
+    <value>Not Sent</value>
+  </data>
+  <data name="Nov" xml:space="preserve">
+    <value>Nov</value>
+  </data>
+  <data name="NumberOfClassPerMonth" xml:space="preserve">
+    <value>Classes Per Month</value>
+  </data>
+  <data name="NumberOfClassPerMonthIsRequired" xml:space="preserve">
+    <value>Classes Per Month Is Required</value>
+  </data>
+  <data name="Oct" xml:space="preserve">
+    <value>Oct</value>
+  </data>
+  <data name="OldHomeWork" xml:space="preserve">
+    <value>Old HomeWork</value>
+  </data>
+  <data name="OldHomeWorkEvaluation" xml:space="preserve">
+    <value>Old HomeWork Evaluation</value>
+  </data>
+  <data name="OldHomeWorkEvaluationIsRequired" xml:space="preserve">
+    <value>Old HomeWork Evaluation Is Required</value>
+  </data>
+  <data name="OldHomeWorkIsRequired" xml:space="preserve">
+    <value>Old Home Work Is Required</value>
+  </data>
+  <data name="OldSessionCount" xml:space="preserve">
+    <value>Previous Sessions</value>
+  </data>
+  <data name="OldSessionEvaluation" xml:space="preserve">
+    <value>Old Homework Evaluation</value>
+  </data>
+  <data name="OldSessionEvaluationIsRequired" xml:space="preserve">
+    <value>Old HomeWork Evaluation Is Required</value>
+  </data>
+  <data name="OldSessionHoursCount" xml:space="preserve">
+    <value>Previous Hours</value>
+  </data>
+  <data name="Old_Password" xml:space="preserve">
+    <value>Old Password</value>
+  </data>
+  <data name="Old_Password_Is_Required" xml:space="preserve">
+    <value>Old Password Is Required</value>
+  </data>
+  <data name="OneHour" xml:space="preserve">
+    <value>60 Minutes</value>
+  </data>
+  <data name="OneHourAndFifteenMinutes" xml:space="preserve">
+    <value>75 Minutes</value>
+  </data>
+  <data name="OneHourAndHalf" xml:space="preserve">
+    <value>90 Minutes</value>
+  </data>
+  <data name="OneHourAndThreeQuarters" xml:space="preserve">
+    <value>105 Minutes</value>
+  </data>
+  <data name="OneMonth" xml:space="preserve">
+    <value>For One Month</value>
+  </data>
+  <data name="OneTime" xml:space="preserve">
+    <value>For one Time</value>
+  </data>
+  <data name="OtherInitialNote" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="OtherInitialNoteIsRequired" xml:space="preserve">
+    <value>Other Initial Note Is Required</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Paid</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="PasswordIsRequired" xml:space="preserve">
+    <value>Password Is Required</value>
+  </data>
+  <data name="PasswordNotMatched" xml:space="preserve">
+    <value>Password Not Matched</value>
+  </data>
+  <data name="paypalEmail" xml:space="preserve">
+    <value>paypal Email</value>
+  </data>
+  <data name="paypalEmailName" xml:space="preserve">
+    <value>paypal Email Name</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="PercentageMustBeFromZeroToHundrad" xml:space="preserve">
+    <value>Must Be integer Number From 0 to 100</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
+  <data name="PhoneIsRequired" xml:space="preserve">
+    <value>Phone Number Is Required</value>
+  </data>
+  <data name="PhoneNumberMustStartWith00" xml:space="preserve">
+    <value>Phone Number Must Start With 00</value>
+  </data>
+  <data name="PleaseSelect" xml:space="preserve">
+    <value>Please Select</value>
+  </data>
+  <data name="Poor" xml:space="preserve">
+    <value>Poor</value>
+  </data>
+  <data name="PostPoned" xml:space="preserve">
+    <value>PostPoned</value>
+  </data>
+  <data name="PreventSessionCancellation" xml:space="preserve">
+    <value>Prevent Session Cancellation at Specified Period</value>
+  </data>
+  <data name="PreventSessionCancellationBeforeMinutes" xml:space="preserve">
+    <value>Prevent Session Cancellation Before( 60 minutes)</value>
+  </data>
+  <data name="PriceNote" xml:space="preserve">
+    <value>Price </value>
+  </data>
+  <data name="PriceNoteIsRequired" xml:space="preserve">
+    <value>Price Is Required</value>
+  </data>
+  <data name="QaidaBaghdadyahInitialNote" xml:space="preserve">
+    <value>Qaida Baghdadyah</value>
+  </data>
+  <data name="QaidaBaghdadyahInitialNoteIsRequired" xml:space="preserve">
+    <value>Qaida Baghdadyah Initial Note Is Required</value>
+  </data>
+  <data name="Rate" xml:space="preserve">
+    <value>Rate</value>
+  </data>
+  <data name="RateIsRequired" xml:space="preserve">
+    <value>Change Rate Is Required</value>
+  </data>
+  <data name="RecitationInitialNote" xml:space="preserve">
+    <value>Recitation</value>
+  </data>
+  <data name="RecitationInitialNoteIsRequired" xml:space="preserve">
+    <value>Recitation Initial Note Is Required</value>
+  </data>
+  <data name="ReciveWhatsAppMessages" xml:space="preserve">
+    <value>Recive WhatsApp Messages ?</value>
+  </data>
+  <data name="RegisterMessageEmailTempateAr" xml:space="preserve">
+    <value>Arabic Template</value>
+  </data>
+  <data name="RegisterMessageEmailTempateEng" xml:space="preserve">
+    <value>English Template</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+  <data name="RelatedAcademy" xml:space="preserve">
+    <value>Related Academy</value>
+  </data>
+  <data name="RelativePhoneNumber" xml:space="preserve">
+    <value>Relative Phone Number</value>
+  </data>
+  <data name="Rememberme" xml:space="preserve">
+    <value>Remember me?</value>
+  </data>
+  <data name="ReplyMessageEmailTempateAr" xml:space="preserve">
+    <value>Reply Message Email Tempate Arabic</value>
+  </data>
+  <data name="ReplyMessageEmailTempateEng" xml:space="preserve">
+    <value>Reply Message Email Tempate English</value>
+  </data>
+  <data name="RequiredAmount" xml:space="preserve">
+    <value>Required Amount</value>
+  </data>
+  <data name="RevisionInitialNote" xml:space="preserve">
+    <value>Revision</value>
+  </data>
+  <data name="RevisionInitialNoteIsRequired" xml:space="preserve">
+    <value>Revision Initial Note Is Required</value>
+  </data>
+  <data name="RoleName" xml:space="preserve">
+    <value>Role Name</value>
+  </data>
+  <data name="RoleNameIsRequired" xml:space="preserve">
+    <value>Role Name Is Required</value>
+  </data>
+  <data name="SarfInitialNote" xml:space="preserve">
+    <value>Sarf</value>
+  </data>
+  <data name="SarfInitialNoteIsRequired" xml:space="preserve">
+    <value>Sarf Initial Note Is Required</value>
+  </data>
+  <data name="SaturDay" xml:space="preserve">
+    <value>SaturDay</value>
+  </data>
+  <data name="SaturDayFromTime" xml:space="preserve">
+    <value>From Time</value>
+  </data>
+  <data name="SaturDayToTime" xml:space="preserve">
+    <value>To Time</value>
+  </data>
+  <data name="Scheduled" xml:space="preserve">
+    <value>Scheduled</value>
+  </data>
+  <data name="ScheduleType" xml:space="preserve">
+    <value>Schedule Type</value>
+  </data>
+  <data name="ScheduleTypeIsRequired" xml:space="preserve">
+    <value>Schedule Type Is Required</value>
+  </data>
+  <data name="SecondEmail" xml:space="preserve">
+    <value>Second Email</value>
+  </data>
+  <data name="SecondpaypalEmail" xml:space="preserve">
+    <value>Another paypal Email</value>
+  </data>
+  <data name="SecondpaypalEmailName" xml:space="preserve">
+    <value>Another paypal Email Name</value>
+  </data>
+  <data name="SecondPhone" xml:space="preserve">
+    <value>Second Phone</value>
+  </data>
+  <data name="SecondQuarter" xml:space="preserve">
+    <value>30 Minutes</value>
+  </data>
+  <data name="SecondWalletNumber" xml:space="preserve">
+    <value>Another Wallet Number</value>
+  </data>
+  <data name="SelectBook" xml:space="preserve">
+    <value>Select Book</value>
+  </data>
+  <data name="SelectFile" xml:space="preserve">
+    <value>Files (.png,.pdf) with max size 5.0 mb</value>
+  </data>
+  <data name="SelectFileIsRequired" xml:space="preserve">
+    <value>SelectFileIsRequired</value>
+  </data>
+  <data name="SenderEmailAddress" xml:space="preserve">
+    <value>Sender Email Address</value>
+  </data>
+  <data name="SenderEmailPassword" xml:space="preserve">
+    <value>Sender Email Password</value>
+  </data>
+  <data name="SenderEmailSmtpServer" xml:space="preserve">
+    <value>Sender Email Smtp Server</value>
+  </data>
+  <data name="SenderPhoneNumberUsedatWhatsApp" xml:space="preserve">
+    <value>Whatsapp Sender Phone Number</value>
+  </data>
+  <data name="SendNotification" xml:space="preserve">
+    <value>Send Notification ?</value>
+  </data>
+  <data name="SendSessionReminderBeforeSessionStartTimeInMinutes" xml:space="preserve">
+    <value>Send Session Reminder Before (In Minutes)</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>Sent</value>
+  </data>
+  <data name="Sep" xml:space="preserve">
+    <value>Sep</value>
+  </data>
+  <data name="SessionAttendenceStatus" xml:space="preserve">
+    <value>Attendence Status</value>
+  </data>
+  <data name="SessionAttendenceStatusIsRequired" xml:space="preserve">
+    <value>Attendence Status Is Required</value>
+  </data>
+  <data name="SessionCancellationAutomatic" xml:space="preserve">
+    <value>Cancel Not Started Session Automatic</value>
+  </data>
+  <data name="SessionCancellationAutomaticAfterMinutes" xml:space="preserve">
+    <value>Cancel Not Started Session Automatic After (30 Minutes)</value>
+  </data>
+  <data name="SessionCount" xml:space="preserve">
+    <value>Session Count</value>
+  </data>
+  <data name="SessionCountIsRequired" xml:space="preserve">
+    <value>Session Count Is Required</value>
+  </data>
+  <data name="SessionDurationForStudent" xml:space="preserve">
+    <value>Duration For Student</value>
+  </data>
+  <data name="SessionDurationForStudentIsRequired" xml:space="preserve">
+    <value>Duration For Student Is Required</value>
+  </data>
+  <data name="SessionDurationForTeacher" xml:space="preserve">
+    <value>Duration For Teacher</value>
+  </data>
+  <data name="SessionDurationForTeacherIsRequired" xml:space="preserve">
+    <value>Duration For Teacher Is Required</value>
+  </data>
+  <data name="SessionMinutes" xml:space="preserve">
+    <value>Session Minutes</value>
+  </data>
+  <data name="SessionMinutesIsRequired" xml:space="preserve">
+    <value>Session Minutes Is Required</value>
+  </data>
+  <data name="SessionOutSideAvaialblePeriod" xml:space="preserve">
+    <value>Allow to Start Session Before (Minutes)</value>
+  </data>
+  <data name="SessionPeriod" xml:space="preserve">
+    <value>Session Period</value>
+  </data>
+  <data name="SessionPeriodIsRequired" xml:space="preserve">
+    <value>Session Period Is Required</value>
+  </data>
+  <data name="SessionPolicyAr" xml:space="preserve">
+    <value>Session Policy Arabic</value>
+  </data>
+  <data name="SessionPolicyArForTeacher" xml:space="preserve">
+    <value>Session Policy For Teacher Arabic</value>
+  </data>
+  <data name="SessionPolicyEng" xml:space="preserve">
+    <value>Session Policy English</value>
+  </data>
+  <data name="SessionPolicyEngForTeacher" xml:space="preserve">
+    <value>Session Policy  For Teacher English</value>
+  </data>
+  <data name="SessionPolicyForStudentAr" xml:space="preserve">
+    <value>Session Policy For Student Arabic</value>
+  </data>
+  <data name="SessionPolicyStudentEng" xml:space="preserve">
+    <value>Session Policy Student English</value>
+  </data>
+  <data name="ShareFolder" xml:space="preserve">
+    <value>Share Folder</value>
+  </data>
+  <data name="Shorouq" xml:space="preserve">
+    <value>Al Rahman</value>
+  </data>
+  <data name="ShorouqStudents" xml:space="preserve">
+    <value>Shorouq Students</value>
+  </data>
+  <data name="ShorouqTeachers" xml:space="preserve">
+    <value>Shorouq Teachers</value>
+  </data>
+  <data name="ShowOnlyFreeTeacherWhenCreatingNewSession" xml:space="preserve">
+    <value>Show Only Free Teacher When Creating New Session</value>
+  </data>
+  <data name="SirahInitialNote" xml:space="preserve">
+    <value>Sirah</value>
+  </data>
+  <data name="SirahInitialNoteIsRequired" xml:space="preserve">
+    <value>Sirah Initial Note Is Required</value>
+  </data>
+  <data name="SmtpPortNumber" xml:space="preserve">
+    <value>Smtp Port Number</value>
+  </data>
+  <data name="StartDate" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="StartHour" xml:space="preserve">
+    <value>Start Hour</value>
+  </data>
+  <data name="StartMonthForTeacherFromDay" xml:space="preserve">
+    <value>Start Month For Teacher From Day</value>
+  </data>
+  <data name="StartMonthFromDay" xml:space="preserve">
+    <value>Start Month From Day</value>
+  </data>
+  <data name="StartNote" xml:space="preserve">
+    <value>Start Session Note</value>
+  </data>
+  <data name="StartSessionNote" xml:space="preserve">
+    <value>StartSessionNote</value>
+  </data>
+  <data name="StartSessionNoteIsRequired" xml:space="preserve">
+    <value>StartSessionNoteIsRequired</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Session Status</value>
+  </data>
+  <data name="StatusIsRequired" xml:space="preserve">
+    <value>Status Is Required</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Student</value>
+  </data>
+  <data name="StudentAbsented" xml:space="preserve">
+    <value>Student Absented</value>
+  </data>
+  <data name="StudentApplogized" xml:space="preserve">
+    <value>Student Applogized</value>
+  </data>
+  <data name="StudentEmail" xml:space="preserve">
+    <value>Student Email</value>
+  </data>
+  <data name="StudentFullName" xml:space="preserve">
+    <value>Student Name</value>
+  </data>
+  <data name="StudentHourAmount" xml:space="preserve">
+    <value>Hour Amount</value>
+  </data>
+  <data name="StudentHourAmountIsRequired" xml:space="preserve">
+    <value>Hour Amount Is Required</value>
+  </data>
+  <data name="StudentId" xml:space="preserve">
+    <value>Student</value>
+  </data>
+  <data name="StudentIdIsRequired" xml:space="preserve">
+    <value>Student Is Required</value>
+  </data>
+  <data name="StudentIsRequired" xml:space="preserve">
+    <value>StudentIsRequired</value>
+  </data>
+  <data name="StudentName" xml:space="preserve">
+    <value>Student Name</value>
+  </data>
+  <data name="StudentNameIsRequired" xml:space="preserve">
+    <value>Student Name Is Required</value>
+  </data>
+  <data name="StudentNote" xml:space="preserve">
+    <value>Report Notes</value>
+  </data>
+  <data name="StudentNoteAfterTeacherFillReport" xml:space="preserve">
+    <value>Student Notes About Report</value>
+  </data>
+  <data name="StudentPhone" xml:space="preserve">
+    <value>Student Phone</value>
+  </data>
+  <data name="StudentReply" xml:space="preserve">
+    <value>Comment/Reply</value>
+  </data>
+  <data name="StudentUrl" xml:space="preserve">
+    <value>Url</value>
+  </data>
+  <data name="Subject" xml:space="preserve">
+    <value>Subject</value>
+  </data>
+  <data name="SubjectIsRequired" xml:space="preserve">
+    <value>Subject Is Required</value>
+  </data>
+  <data name="SubjectRegisterEmailTemplateAr" xml:space="preserve">
+    <value>Arabic Subject</value>
+  </data>
+  <data name="SubjectRegisterEmailTemplateEng" xml:space="preserve">
+    <value>English Subject</value>
+  </data>
+  <data name="SubjectReplyEmailTemplateAr" xml:space="preserve">
+    <value>Subject Reply Email Template Arabic</value>
+  </data>
+  <data name="SubjectReplyEmailTemplateEng" xml:space="preserve">
+    <value>Subject Reply Email Template English</value>
+  </data>
+  <data name="Subledger" xml:space="preserve">
+    <value>Subledger</value>
+  </data>
+  <data name="SubledgerIsRequired" xml:space="preserve">
+    <value>Subledger Is Required</value>
+  </data>
+  <data name="SubledgerName" xml:space="preserve">
+    <value>Student Name</value>
+  </data>
+  <data name="SubledgerType" xml:space="preserve">
+    <value>Subledger Type</value>
+  </data>
+  <data name="SubledgerTypeIsRequired" xml:space="preserve">
+    <value>Subledger Type Is Required</value>
+  </data>
+  <data name="SunDay" xml:space="preserve">
+    <value>SunDay</value>
+  </data>
+  <data name="SunDayFromTime" xml:space="preserve">
+    <value>From Time</value>
+  </data>
+  <data name="SunDayToTime" xml:space="preserve">
+    <value>To Time</value>
+  </data>
+  <data name="TafseerInitialNote" xml:space="preserve">
+    <value>Tafseer</value>
+  </data>
+  <data name="TafseerInitialNoteIsRequired" xml:space="preserve">
+    <value>Tafseer Initial Note Is Required</value>
+  </data>
+  <data name="TajweedRulesInitialNote" xml:space="preserve">
+    <value>Tajweed Rules</value>
+  </data>
+  <data name="TajweedRulesInitialNoteIsRequired" xml:space="preserve">
+    <value>Tajweed Rules Initial Note Is Required</value>
+  </data>
+  <data name="Teacher" xml:space="preserve">
+    <value>Teacher</value>
+  </data>
+  <data name="TeacherAbsented" xml:space="preserve">
+    <value>Teacher Absented</value>
+  </data>
+  <data name="TeacherApplogized" xml:space="preserve">
+    <value>Teacher Applogized</value>
+  </data>
+  <data name="TeacherHourAmount" xml:space="preserve">
+    <value>Hour Rate</value>
+  </data>
+  <data name="TeacherHourAmountIsRequired" xml:space="preserve">
+    <value>Hour Rate Is Required</value>
+  </data>
+  <data name="TeacherIsRequired" xml:space="preserve">
+    <value>TeacherIsRequired</value>
+  </data>
+  <data name="TeacherName" xml:space="preserve">
+    <value>Teacher Name</value>
+  </data>
+  <data name="TeacherNameIsRequired" xml:space="preserve">
+    <value>Teacher Name Is Required</value>
+  </data>
+  <data name="TeascherDescription" xml:space="preserve">
+    <value>Preifly CV</value>
+  </data>
+  <data name="TeascherUrl" xml:space="preserve">
+    <value>Youtube Video Url</value>
+  </data>
+  <data name="Temetmonialtext" xml:space="preserve">
+    <value>Temetmonial</value>
+  </data>
+  <data name="TemetmonialtextIsRequired" xml:space="preserve">
+    <value>Temetmonial Is Required</value>
+  </data>
+  <data name="TestmonialImage" xml:space="preserve">
+    <value>Testmonial Image</value>
+  </data>
+  <data name="TestmonialImageIsRequired" xml:space="preserve">
+    <value>Testmonial Image Is Required</value>
+  </data>
+  <data name="ThirdEmail" xml:space="preserve">
+    <value>Third Email</value>
+  </data>
+  <data name="ThirdQuarter" xml:space="preserve">
+    <value>45 Minutes</value>
+  </data>
+  <data name="ThreeHours" xml:space="preserve">
+    <value>180 Minutes</value>
+  </data>
+  <data name="Thursday" xml:space="preserve">
+    <value>Thursday</value>
+  </data>
+  <data name="ThursdayFromTime" xml:space="preserve">
+    <value>From Time</value>
+  </data>
+  <data name="ThursdayToTime" xml:space="preserve">
+    <value>To Time</value>
+  </data>
+  <data name="TimemZone" xml:space="preserve">
+    <value>TimemZone</value>
+  </data>
+  <data name="TimeZone" xml:space="preserve">
+    <value>Time Zone</value>
+  </data>
+  <data name="TimeZoneIsRequired" xml:space="preserve">
+    <value>Time Zone Is Required</value>
+  </data>
+  <data name="TitleAr" xml:space="preserve">
+    <value>Arabic Title</value>
+  </data>
+  <data name="TitleArabic" xml:space="preserve">
+    <value>Title Arabic</value>
+  </data>
+  <data name="TitleArabicIsRequired" xml:space="preserve">
+    <value>Title ArabicI s Required</value>
+  </data>
+  <data name="TitleArIsRequired" xml:space="preserve">
+    <value>Arabic Title Is Required</value>
+  </data>
+  <data name="TitleEng" xml:space="preserve">
+    <value>Title English</value>
+  </data>
+  <data name="TitleEngIsRequired" xml:space="preserve">
+    <value>Title English Is Required</value>
+  </data>
+  <data name="TitleEnglish" xml:space="preserve">
+    <value>Title English</value>
+  </data>
+  <data name="TitleEnglishIsRequired" xml:space="preserve">
+    <value>Title English Is Required</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="ToTime" xml:space="preserve">
+    <value>ToTime</value>
+  </data>
+  <data name="ToTimeIsRequired" xml:space="preserve">
+    <value>ToTimeIsRequired</value>
+  </data>
+  <data name="ToTimeStudent" xml:space="preserve">
+    <value>To Time From Student</value>
+  </data>
+  <data name="ToTimeStudentIsRequired" xml:space="preserve">
+    <value>To Time From Student Is Required</value>
+  </data>
+  <data name="Tuesday" xml:space="preserve">
+    <value>Tuesday</value>
+  </data>
+  <data name="TuesDayFromTime" xml:space="preserve">
+    <value>From Time</value>
+  </data>
+  <data name="TuesDayToTime" xml:space="preserve">
+    <value>To Time</value>
+  </data>
+  <data name="TwoHours" xml:space="preserve">
+    <value>120 Minutes</value>
+  </data>
+  <data name="TwoHoursAndFifteenMinutes" xml:space="preserve">
+    <value>135 Minutes</value>
+  </data>
+  <data name="TwoHoursAndHalf" xml:space="preserve">
+    <value>150 Minutes</value>
+  </data>
+  <data name="TwoHoursAndThreeQuarters" xml:space="preserve">
+    <value>165 Minutes</value>
+  </data>
+  <data name="UnPaidAmount" xml:space="preserve">
+    <value>Un Paid Amount</value>
+  </data>
+  <data name="UserType" xml:space="preserve">
+    <value>User Type</value>
+  </data>
+  <data name="UserTypeId" xml:space="preserve">
+    <value>Link User To</value>
+  </data>
+  <data name="UserTypeIdIsRequired" xml:space="preserve">
+    <value>Link User To Is Required</value>
+  </data>
+  <data name="UserTypeIsRequired" xml:space="preserve">
+    <value>User Type Is Required</value>
+  </data>
+  <data name="VeryGood" xml:space="preserve">
+    <value>VeryGood</value>
+  </data>
+  <data name="VisitorName" xml:space="preserve">
+    <value>Visitor Name</value>
+  </data>
+  <data name="VisitorNameIsRequired" xml:space="preserve">
+    <value>Please Enter Your Name To Contact You</value>
+  </data>
+  <data name="WalletNumber" xml:space="preserve">
+    <value>Wallet Number</value>
+  </data>
+  <data name="WebSiteHomeContent" xml:space="preserve">
+    <value>Home Content</value>
+  </data>
+  <data name="WebsiteLink" xml:space="preserve">
+    <value>Website</value>
+  </data>
+  <data name="WebSiteWelcomeParagraph" xml:space="preserve">
+    <value>Welcome Paragraph</value>
+  </data>
+  <data name="Wednesday" xml:space="preserve">
+    <value>Wednesday</value>
+  </data>
+  <data name="WednesdayFromTime" xml:space="preserve">
+    <value>From Time</value>
+  </data>
+  <data name="WednesdayToTime" xml:space="preserve">
+    <value>To Time</value>
+  </data>
+  <data name="WelcomHomeImage" xml:space="preserve">
+    <value>Welcom Image</value>
+  </data>
+  <data name="WelcomHomeImageIsRequired" xml:space="preserve">
+    <value>Welcom Image Is Required</value>
+  </data>
+  <data name="WhatsAppLink" xml:space="preserve">
+    <value>WhatsApp Link</value>
+  </data>
+  <data name="WhatsAppSenderPhoneNumber" xml:space="preserve">
+    <value>WhatsApp Sender Phone Number</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>Year</value>
+  </data>
+  <data name="Year2023" xml:space="preserve">
+    <value>2023</value>
+  </data>
+  <data name="Year2024" xml:space="preserve">
+    <value>2024</value>
+  </data>
+  <data name="Year2025" xml:space="preserve">
+    <value>2025</value>
+  </data>
+  <data name="Year2026" xml:space="preserve">
+    <value>2026</value>
+  </data>
+  <data name="YearIsRequired" xml:space="preserve">
+    <value>Year Is Required</value>
+  </data>
+  <data name="YouTubeLink" xml:space="preserve">
+    <value>YouTube Link</value>
+  </data>
+  <data name="ZoomEmail" xml:space="preserve">
+    <value>Zoom Email</value>
+  </data>
+  <data name="ZoomLink" xml:space="preserve">
+    <value>Zoom Link</value>
+  </data>
+  <data name="ZoomLinkIsRequired" xml:space="preserve">
+    <value>Zoom Link Is Required</value>
+  </data>
+  <data name="ZoomPassword" xml:space="preserve">
+    <value>Zoom Password</value>
+  </data>
+</root>

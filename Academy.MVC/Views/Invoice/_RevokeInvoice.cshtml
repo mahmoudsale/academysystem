@@ -1,0 +1,11 @@
+﻿@model Academy.Model.Dto.StudentInvoice.StudentInvoiceResponseDto
+
+<form asp-action="DoRevokeInvoice"
+      asp-controller="Invoice"
+      asp-route-Id="@Model.Id">
+
+
+<div class="text-center p-3">
+    <h4>@myLocalizer.GetLocalizedString("RevokeInvoiceConfirmation")</h4>
+</div>
+</form>

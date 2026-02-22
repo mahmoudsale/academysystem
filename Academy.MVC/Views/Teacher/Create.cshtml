@@ -1,0 +1,145 @@
+﻿@model Academy.Model.Dto.Teacher.TeacherDto
+@{
+    ViewData["Title"] = myLocalizer.GetLocalizedString("CreateTeacher");
+}
+<form asp-controller="Teacher" asp-action="Create" method="post">
+    <div class="card bg-white border rounded shadow-sm h-50">
+        <div class="card-body">
+            <div asp-validation-summary="ModelOnly" id="validationSummary"
+                 class="alert alert-warning border-start border-4 border-warning"
+                 role="alert">
+            </div>
+            <div class="row">
+                <!-- Section Header -->
+                <div class="col-md-12 mb-3">
+                    <h5 class="font-weight-bold border-bottom pb-2">@myLocalizer.GetLocalizedString("Main Information")</h5>
+                </div>
+
+                <!-- Full Name -->
+                <div class="form-group col-md-6">
+                    <label asp-for="FullName"></label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+
+
+                <!-- City -->
+                <div class="form-group col-md-6">
+                    <label asp-for="CityId"></label>
+                    <select asp-for="CityId" class="form-control select2" asp-items="Model.CityList">
+                        <option value="">@myLocalizer.GetLocalizedString("Please Select")</option>
+                    </select>
+                    <span asp-validation-for="CityId" class="text-danger"></span>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group col-md-6">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <!-- Phone -->
+                <div class="form-group col-md-6">
+                    <label asp-for="Phone"></label>
+                    <input asp-for="Phone" class="form-control" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+
+                <!-- Teacher Hour Amount -->
+                <div class="form-group col-md-6">
+                    <label asp-for="TeacherHourAmount"></label>
+                    <input asp-for="TeacherHourAmount" class="form-control" type="number" step="0.01" />
+                </div>
+                <!-- Currency -->
+                <div class="form-group col-md-6">
+                    <label asp-for="CurrencyId"></label>
+                    <select asp-for="CurrencyId" class="form-control select2" asp-items="Model.CurrencyList">
+                        <option value="">@myLocalizer.GetLocalizedString("Please Select")</option>
+                    </select>
+                    <span asp-validation-for="CurrencyId" class="text-danger"></span>
+                </div>
+
+
+                <!-- Language -->
+                <div class="form-group col-md-6">
+                    <label asp-for="Language"></label>
+                    <select asp-for="Language" class="form-control select2" asp-items="Model.LanguageList">
+                        <option value="">@myLocalizer.GetLocalizedString("Please Select")</option>
+                    </select>
+                    <span asp-validation-for="Language" class="text-danger"></span>
+                </div>
+
+                <!-- Another Phone -->
+                <div class="form-group col-md-6">
+                    <label asp-for="AnotherPhone"></label>
+                    <input asp-for="AnotherPhone" class="form-control" />
+                </div>
+
+                <!-- Another Email -->
+                <div class="form-group col-md-6">
+                    <label asp-for="AnotherEmail"></label>
+                    <input asp-for="AnotherEmail" class="form-control" />
+                </div>
+
+                <!-- Wallet -->
+                <div class="form-group col-md-6">
+                    <label asp-for="WalletNumber"></label>
+                    <input asp-for="WalletNumber" class="form-control" />
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label asp-for="AnotherWalletNumber"></label>
+                    <input asp-for="AnotherWalletNumber" class="form-control" />
+                </div>
+
+                <!-- Relative Phones -->
+                <div class="form-group col-md-6">
+                    <label asp-for="RelativePhoneNumber"></label>
+                    <input asp-for="RelativePhoneNumber" class="form-control" />
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label asp-for="AnotherRelativePhoneNumber"></label>
+                    <input asp-for="AnotherRelativePhoneNumber" class="form-control" />
+                </div>
+
+
+                <!-- Zoom Link -->
+                <div class="form-group col-md-6">
+                    <label asp-for="ZoomEmail"></label>
+                    <input asp-for="ZoomEmail" class="form-control" />
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label asp-for="ZoomPassword"></label>
+                    <input asp-for="ZoomPassword" class="form-control" />
+                </div>
+
+
+
+
+                <div class="form-group col-md-12">
+                    <label asp-for="ZoomLink"></label>
+                    <input asp-for="ZoomLink" class="form-control" />
+                </div>
+
+                <!-- Image -->
+                <div class="form-group col-md-12">
+                    <label asp-for="Image">Image</label>
+                    <input asp-for="Image" type="file" class="form-control" />
+                    <span asp-validation-for="Image" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <button type="submit" class="btn btn-success btn-sm">@myLocalizer.GetLocalizedString("Save")</button>
+            <a asp-action="Index" asp-controller="Teacher" class="btn btn-default btn-sm">@myLocalizer.GetLocalizedString("Back To List")</a>
+        </div>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+}

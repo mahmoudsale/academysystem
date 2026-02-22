@@ -1,0 +1,17 @@
+﻿Hello {StudentName},
+
+Here are your invoice details for {AcademyName}:
+
+📄 Invoice Number: {InvoiceNumber}
+👤 Student Name: {StudentName}
+📅 Month: {Month}
+📆 Year: {Year}
+📝 Total Sessions: {TotalSessions}
+⏱️ Total Hours: {TotalHours}
+💰 Total Amount: {TotalAmount}
+💵 Net Amount: {NetAmount} 
+
+You can download the invoice PDF here: {PdfUrl}
+
+Best regards,
+Team {AcademyName}

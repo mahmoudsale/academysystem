@@ -1,0 +1,62 @@
+﻿@model List<Academy.Model.Dto.Salary.TeacherResponseSalaryDto>
+@{
+    bool isArabic = System.Threading.Thread.CurrentThread.CurrentUICulture.Name.StartsWith("ar");
+}
+<table class="table table-hover text-nowrap" id="salaryTable">
+    <thead>
+        <tr>
+            @if (User.IsInRole("Admin"))
+            {
+                <th class="text-center align-middle">
+                    <input type="checkbox" id="selectAllSalaries" />
+                </th>
+            }
+            <th>@myLocalizer.GetLocalizedString("Date")</th>
+            <th>@myLocalizer.GetLocalizedString("Fixed")</th>
+            <th>@myLocalizer.GetLocalizedString("Classes")</th>
+            <th>@myLocalizer.GetLocalizedString("Hours")</th>
+            <th>@myLocalizer.GetLocalizedString("Deducted")</th>
+            <th>@myLocalizer.GetLocalizedString("Gift")</th>
+            <th>@myLocalizer.GetLocalizedString("Total")</th>
+            <th>@myLocalizer.GetLocalizedString("Status")</th> 
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var salary in Model)
+            {
+                <tr>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <td class="text-center align-middle">
+                            <input type="checkbox" name="selectedSalaries" value="@salary.Id" />
+                        </td>
+                    }
+                    <td class="align-middle">@salary.Month/@salary.Year</td>
+                    <td class="align-middle">@salary.FixedSalary?.ToString("F2")</td>
+                    <td class="align-middle">@salary.TotalSessions</td>
+                    <td class="align-middle">@salary.TotalHours.ToString("F2")</td>
+                    <td class="align-middle">0.00</td>
+                    <td class="align-middle">0.00</td>
+                    <td class="align-middle">@salary.TotalSalary.ToString("F2")</td>
+                    <td class="align-middle">
+                        <span class="badge bg-@(salary.StatusId == StudentInvoiceStatus.Paid ? "success" : "warning")">
+                            @(isArabic? salary.StatusAr: salary.StatusEng)
+                        </span>
+                    </td>
+                </tr>
+            }
+
+        }
+        else
+        {
+            <tr>
+                <td colspan="10" class="text-center py-5 text-muted">
+                    @myLocalizer.GetLocalizedString("No records found.")
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

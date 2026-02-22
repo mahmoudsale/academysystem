@@ -1,0 +1,16 @@
+@model Tuple<List<Academy.MVC.Models.MessageViewModel>, int>
+
+@{
+    var messages = Model.Item1;
+    var unreadCount = Model.Item2;
+}
+
+<li class="nav-item">
+    <a class="nav-link" asp-action="Chat" asp-controller="Home">
+        <i class="fas fa-comments"></i>
+        @if (unreadCount > 0)
+        {
+            <span class="badge bg-danger">@unreadCount</span>
+        }
+    </a>
+</li>

@@ -1,0 +1,209 @@
+﻿@model Academy.Model.Dto.MonthlyAchievement.MonthlyAchievementDto
+@{
+    ViewData["Title"] = @myLocalizer.GetLocalizedString("CreateMonthlyReport");
+}
+<form asp-controller="MonthlyAchivement" asp-action="Create" method="post">
+    <div class="card bg-white border rounded shadow-sm h-50">
+        <div class="card-body">
+            <div asp-validation-summary="ModelOnly" id="validationSummary"
+                 class="alert alert-warning border-start border-4 border-warning"
+                 role="alert">
+            </div>
+            <div class="row">
+
+                <!-- Section Header -->
+                <div class="col-md-12 mb-3">
+                    <h5 class="font-weight-bold border-bottom pb-2">@myLocalizer.GetLocalizedString("Report Information")</h5>
+                </div>
+
+                <!-- Month and Year -->
+                <div class="form-group col-md-6">
+                    <label asp-for="Month"></label>
+                    <select asp-for="Month" class="form-control select2" asp-items="Model.MonthsList">
+                        <option value="">@myLocalizer.GetLocalizedString("Please Select")</option>
+                    </select>
+                    <span asp-validation-for="Month" class="text-danger"></span>
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label asp-for="Year"></label>
+                    <select asp-for="Year" class="form-control select2" asp-items="Model.YearsList">
+                        <option value="">@myLocalizer.GetLocalizedString("Please Select")</option>
+                    </select> 
+                    <span asp-validation-for="Year" class="text-danger"></span>
+                </div>
+
+                <!-- Student -->
+                <div class="form-group col-md-6">
+                    <label asp-for="StudentId"></label>
+                    <select asp-for="StudentId" class="form-control select2" asp-items="Model.StudentList">
+                        <option value="">@myLocalizer.GetLocalizedString("Please Select")</option>
+                    </select>
+                    <span asp-validation-for="StudentId" class="text-danger"></span>
+                </div>
+
+                <!-- Teacher -->
+                <div class="form-group col-md-6">
+                    <label asp-for="TeacherId"></label>
+                    <select asp-for="TeacherId" class="form-control select2" asp-items="Model.TeacherList">
+                        <option value="">@myLocalizer.GetLocalizedString("Please Select")</option>
+                    </select>
+                    <span asp-validation-for="TeacherId" class="text-danger"></span>
+                </div>
+                 
+
+                <!-- Memorization -->
+                <div class="col-md-12 mb-3">
+                    <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Memorization")</h6>
+                </div>
+                <div class="form-group col-md-12">
+                    <label asp-for="MemorizationInitialNote"></label>
+                    <textarea asp-for="MemorizationInitialNote" class="form-control"></textarea>
+                </div>
+
+                <!-- Revision -->
+                <div class="col-md-12 mb-3">
+                    <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Revision")</h6>
+                </div>
+                <div class="form-group col-md-12">
+                    <label asp-for="RevisionInitialNote"></label>
+                    <textarea asp-for="RevisionInitialNote" class="form-control"></textarea>
+                </div>
+
+                <!-- Recitation -->
+                <div class="col-md-12 mb-3">
+                    <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Recitation")</h6>
+                </div>
+                <div class="form-group col-md-12">
+                    <label asp-for="RecitationInitialNote"></label>
+                    <textarea asp-for="RecitationInitialNote" class="form-control"></textarea>
+                </div>
+
+                <!-- QaidaBaghdadyah -->
+                <div class="col-md-12 mb-3">
+                    <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("QaidaBaghdadyah")</h6>
+                </div>
+                <div class="form-group col-md-12">
+                    <label asp-for="QaidaBaghdadyahInitialNote"></label>
+                    <textarea asp-for="QaidaBaghdadyahInitialNote" class="form-control"></textarea>
+                </div>
+
+                <!-- TajweedRules -->
+                <div class="col-md-12 mb-3">
+                    <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("TajweedRules")</h6>
+                </div>
+                <div class="form-group col-md-12">
+                    <label asp-for="TajweedRulesInitialNote"></label>
+                    <textarea asp-for="TajweedRulesInitialNote" class="form-control"></textarea>
+                </div>
+
+                <!-- Aqidah -->
+                <div class="col-md-12 mb-3">
+                    <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Aqidah")</h6>
+                </div>
+                <div class="form-group col-md-12">
+                    <label asp-for="AqidahInitialNote"></label>
+                    <textarea asp-for="AqidahInitialNote" class="form-control"></textarea>
+                </div>
+
+                <!-- Fiqh -->
+                <div class="col-md-12 mb-3">
+                    <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Fiqh")</h6>
+                </div>
+                <div class="form-group col-md-12">
+                    <label asp-for="FiqhInitialNote"></label>
+                    <textarea asp-for="FiqhInitialNote" class="form-control"></textarea>
+                </div>
+
+                <!-- Sirah -->
+                <div class="col-md-12 mb-3">
+                    <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Sirah")</h6>
+                </div>
+                <div class="form-group col-md-12">
+                    <label asp-for="SirahInitialNote"></label>
+                    <textarea asp-for="SirahInitialNote" class="form-control"></textarea>
+                </div>
+
+                <!-- Hadith -->
+                <div class="col-md-12 mb-3">
+                    <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Hadith")</h6>
+                </div>
+                <div class="form-group col-md-12">
+                    <label asp-for="HadithInitialNote"></label>
+                    <textarea asp-for="HadithInitialNote" class="form-control"></textarea>
+                </div>
+
+                <!-- Tafseer -->
+                <div class="col-md-12 mb-3">
+                    <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Tafseer")</h6>
+                </div>
+                <div class="form-group col-md-12">
+                    <label asp-for="TafseerInitialNote"></label>
+                    <textarea asp-for="TafseerInitialNote" class="form-control"></textarea>
+                </div>
+
+                <!-- Dua -->
+                <div class="col-md-12 mb-3">
+                    <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Dua")</h6>
+                </div>
+                <div class="form-group col-md-12">
+                    <label asp-for="DuaInitialNote"></label>
+                    <textarea asp-for="DuaInitialNote" class="form-control"></textarea>
+                </div>
+
+                <!-- AlarabiyaBaynYadaik -->
+                <div class="col-md-12 mb-3">
+                    <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("AlarabiyaBaynYadaik")</h6>
+                </div>
+                <div class="form-group col-md-12">
+                    <label asp-for="AlarabiyaBaynYadaikInitialNote"></label>
+                    <textarea asp-for="AlarabiyaBaynYadaikInitialNote" class="form-control"></textarea>
+                </div>
+
+                <!-- Nahw -->
+                <div class="col-md-12 mb-3">
+                    <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Nahw")</h6>
+                </div>
+                <div class="form-group col-md-12">
+                    <label asp-for="NahwInitialNote"></label>
+                    <textarea asp-for="NahwInitialNote" class="form-control"></textarea>
+                </div>
+
+                <!-- Sarf -->
+                <div class="col-md-12 mb-3">
+                    <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Sarf") </h6>
+                </div>
+                <div class="form-group col-md-12">
+                    <label asp-for="SarfInitialNote"></label>
+                    <textarea asp-for="SarfInitialNote" class="form-control"></textarea>
+                </div>
+
+                <!-- Other -->
+                <div class="col-md-12 mb-3">
+                    <h6 class="font-weight-bold border-bottom pb-1">@myLocalizer.GetLocalizedString("Other")</h6>
+                </div>
+                <div class="form-group col-md-12">
+                    <label asp-for="OtherInitialNote"></label>
+                    <textarea asp-for="OtherInitialNote" class="form-control"></textarea>
+                </div>
+
+                <!-- Student Notes -->
+                <div class="form-group col-md-6">
+                    <label asp-for="StudentNote">Student Note</label>
+                    <textarea asp-for="StudentNote" class="form-control"></textarea>
+                </div> 
+
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <button type="submit" class="btn btn-success btn-sm">@myLocalizer.GetLocalizedString("Save")</button>
+            <a asp-action="Index" asp-controller="MonthlyAchivement" class="btn btn-default btn-sm">@myLocalizer.GetLocalizedString("Back To List")</a>
+        </div>
+    </div>
+</form>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

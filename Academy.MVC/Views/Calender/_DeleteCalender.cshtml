@@ -1,0 +1,11 @@
+﻿@model int
+
+
+<form id="deleteCalenderForm" asp-action="DoDeleteCalender" asp-controller="Calender">
+    <input type="hidden" name="Id" asp-for="@Model" />
+
+    <div class="text-center p-3">
+        <h4>@myLocalizer.GetLocalizedString("DeleteCalenderConfirmation")</h4>
+    </div>
+
+</form>

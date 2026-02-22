@@ -1,0 +1,123 @@
+@model Academy.Model.Dto.Document.DocumentDto
+@{
+    ViewData["Title"] = @myLocalizer.GetLocalizedString("Create Document");
+}
+<form id="createDocumentForm" enctype="multipart/form-data">
+    <div class="card bg-white border rounded shadow-sm h-50">
+        <div class="card-body">
+            <div asp-validation-summary="ModelOnly" id="validationSummary"
+                 class="alert alert-warning border-start border-4 border-warning"
+                 role="alert">
+            </div>
+            <div class="row">
+                <!-- Section Header -->
+                <div class="col-md-12 mb-3">
+                    <h5 class="font-weight-bold border-bottom pb-2">@myLocalizer.GetLocalizedString("Document Information")</h5>
+                </div>
+
+                <!-- Title Arabic -->
+                <div class="form-group col-md-6">
+                    <label asp-for="TitleAr"></label>
+                    <input asp-for="TitleAr" class="form-control" />
+                    <span asp-validation-for="TitleAr" class="text-danger"></span>
+                </div>
+
+                <!-- Title English -->
+                <div class="form-group col-md-6">
+                    <label asp-for="TitleEng"></label>
+                    <input asp-for="TitleEng" class="form-control" />
+                    <span asp-validation-for="TitleEng" class="text-danger"></span>
+                </div>
+
+                <!-- Description Arabic -->
+                <div class="form-group col-md-6">
+                    <label asp-for="DescriptionAr"></label>
+                    <textarea asp-for="DescriptionAr" class="form-control"></textarea>
+                    <span asp-validation-for="DescriptionAr" class="text-danger"></span>
+                </div>
+
+                <!-- Description English -->
+                <div class="form-group col-md-6">
+                    <label asp-for="DescriptionEng"></label>
+                    <textarea asp-for="DescriptionEng" class="form-control"></textarea>
+                    <span asp-validation-for="DescriptionEng" class="text-danger"></span>
+                </div>
+
+                <!-- Document Category -->
+                <div class="form-group col-md-6">
+                    <label asp-for="DocumentCategoryId"></label>
+                    <select asp-for="DocumentCategoryId" class="form-control select2" asp-items="Model.DocumentCategoryList">
+                        <option value="">Please Select</option>
+                    </select>
+                    <span asp-validation-for="DocumentCategoryId" class="text-danger"></span>
+                </div>
+
+                <!-- File Name -->
+                <div class="form-group col-md-6">
+                    <label asp-for="FileName"></label>
+                    <input asp-for="FileName" class="form-control" />
+                    <span asp-validation-for="FileName" class="text-danger"></span>
+                </div>
+                 
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress mt-3" id="uploadProgress" style="display: none;">
+                <div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <button type="button" id="submitBtn" class="btn btn-success btn-sm">@myLocalizer.GetLocalizedString("Save")</button>
+            <a asp-action="Index" asp-controller="Document" class="btn btn-default btn-sm">@myLocalizer.GetLocalizedString("BackToList")</a>
+        </div>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+            $('#submitBtn').on('click', function () {
+                var form = $('#createDocumentForm')[0];
+                var formData = new FormData(form);
+
+                // Show progress bar
+                $('#uploadProgress').show();
+                $('#submitBtn').prop('disabled', true);
+
+                $.ajax({
+                    url: '/Document/Create',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    xhr: function () {
+                        var xhr = new window.XMLHttpRequest();
+                        xhr.upload.addEventListener('progress', function (evt) {
+                            if (evt.lengthComputable) {
+                                var percentComplete = evt.loaded / evt.total;
+                                percentComplete = parseInt(percentComplete * 100);
+                                $('.progress-bar').css('width', percentComplete + '%').attr('aria-valuenow', percentComplete);
+                            }
+                        }, false);
+                        return xhr;
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            window.location.href = '/Document/Index';
+                        } else {
+                            $('#validationSummary').html('<div class="alert alert-danger">' + response.message + '</div>');
+                            $('#uploadProgress').hide();
+                            $('#submitBtn').prop('disabled', false);
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        $('#validationSummary').html('<div class="alert alert-danger">An error occurred while uploading the file.</div>');
+                        $('#uploadProgress').hide();
+                        $('#submitBtn').prop('disabled', false);
+                    }
+                });
+            });
+        });
+    </script>
+}

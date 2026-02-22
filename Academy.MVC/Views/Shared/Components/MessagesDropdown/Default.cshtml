@@ -1,0 +1,45 @@
+@model Academy.MVC.Models.MessagesDropdownViewModel
+
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="messagesDropdown" role="button" data-toggle="dropdown"
+        aria-expanded="false">
+        <i class="fas fa-comments"></i>
+        @if (Model.UnreadMessagesCount > 0)
+        {
+            <span class="badge bg-danger">@Model.UnreadMessagesCount</span>
+        }
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="messagesDropdown" id="messagesDropdownMenu">
+        @if (Model.Conversations.Any())
+        {
+            @foreach (var conversation in Model.Conversations)
+            {
+                <li>
+                    <a class="dropdown-item" asp-action="Chat" asp-controller="Home" asp-route-userId="@conversation.ConversationUserId">
+                        <div class="d-flex align-items-center">
+                            <img src="/images/default-avatar.png" alt="Avatar" class="rounded-circle me-2"
+                                 style="width: 40px; height: 40px;">
+                            <div>
+                                <strong>@conversation.ContactName</strong><br>
+                                <small>@conversation.LastMessageText</small><br>
+                                <small class="text-muted">@conversation.TimeAgo</small>
+                            </div>
+                            @if (conversation.UnreadCount > 0)
+                            {
+                                <span class="badge bg-danger ms-auto">@conversation.UnreadCount</span>
+                            }
+                        </div>
+                    </a>
+                </li>
+            }
+        }
+        else
+        {
+            <li><a class="dropdown-item" href="#">No messages</a></li>
+        }
+        <li>
+            <hr class="dropdown-divider">
+        </li>
+        <li><a class="dropdown-item" asp-action="Chat" asp-controller="Home">View all messages</a></li>
+    </ul>
+</li>

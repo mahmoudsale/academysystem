@@ -1,0 +1,236 @@
+﻿@model Academy.Model.Dto.SiteSetting.SiteSettingDto
+
+<form asp-controller="SiteSetting" asp-action="Index" method="post" enctype="multipart/form-data" novalidate>
+    <div class="card bg-white border rounded shadow-sm h-50">
+        <div class="card-body">
+             
+
+            <!-- 🔔 Validation Summary -->
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <!-- Nav Tabs -->
+            <ul class="nav nav-tabs mb-4" id="settingTabs" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="tab-academy" data-toggle="tab" href="#academy" role="tab">@myLocalizer.GetLocalizedString("AcademyInfo")</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="tab-email" data-toggle="tab" href="#email" role="tab">@myLocalizer.GetLocalizedString("EmailAndWhatsApp")</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="tab-session" data-toggle="tab" href="#session" role="tab">@myLocalizer.GetLocalizedString("SessionSettings")</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="tab-bank" data-toggle="tab" href="#bank" role="tab">@myLocalizer.GetLocalizedString("BankAccounts")</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="tab-misc" data-toggle="tab" href="#misc" role="tab">@myLocalizer.GetLocalizedString("Miscellaneous")</a>
+                </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="settingTabsContent">
+
+                <!-- 🏫 Academy Info -->
+                <div class="tab-pane fade show active" id="academy" role="tabpanel">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label asp-for="AcademyName"></label>
+                            <input asp-for="AcademyName" class="form-control" />
+                            <span asp-validation-for="AcademyName" class="text-danger"></span>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label asp-for="AcademyEmail"></label>
+                            <input asp-for="AcademyEmail" class="form-control" />
+                            <span asp-validation-for="AcademyEmail" class="text-danger"></span>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label asp-for="AcademyPhoneNumber"></label>
+                            <input asp-for="AcademyPhoneNumber" class="form-control" />
+                            <span asp-validation-for="AcademyPhoneNumber" class="text-danger"></span>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label asp-for="CityId"></label>
+                            <select asp-for="CityId" class="form-control select2" asp-items="Model.CityList">
+                                <option value="">@myLocalizer.GetLocalizedString("Please Select")</option>
+                            </select>
+                            <span asp-validation-for="CityId" class="text-danger"></span>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label asp-for="AcademyLogo"></label>
+                            <input asp-for="AcademyLogo" class="form-control" />
+                            <span asp-validation-for="AcademyLogo" class="text-danger"></span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 📧 Email & WhatsApp -->
+                <div class="tab-pane fade" id="email" role="tabpanel">
+                    <div class="row">
+                        <div class="form-group col-md-12 form-check mt-3">
+                            <input asp-for="IsWhatsAppEnabled" class="form-check-input" type="checkbox" />
+                            <label asp-for="IsWhatsAppEnabled" class="form-check-label"></label>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label asp-for="WhatsAppSenderPhoneNumber"></label>
+                            <input asp-for="WhatsAppSenderPhoneNumber" class="form-control" placeholder="+966501234567" />
+                            <span asp-validation-for="WhatsAppSenderPhoneNumber" class="text-danger"></span>
+                            <small class="form-text text-muted">رقم الهاتف المسجل في واتساب بيزنس (مثال: +966501234567)</small>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label asp-for="WhatsAppAccessToken"></label>
+                            <textarea asp-for="WhatsAppAccessToken" class="form-control" rows="2"></textarea>
+                            <span asp-validation-for="WhatsAppAccessToken" class="text-danger"></span>
+                            <small class="form-text text-muted">Access Token من فيسبوك ديفيلوبرز</small>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label asp-for="WhatsAppPhoneNumberId"></label>
+                            <input asp-for="WhatsAppPhoneNumberId" class="form-control" />
+                            <span asp-validation-for="WhatsAppPhoneNumberId" class="text-danger"></span>
+                            <small class="form-text text-muted">Phone Number ID من فيسبوك ديفيلوبرز</small>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label asp-for="WhatsAppApiVersion"></label>
+                            <input asp-for="WhatsAppApiVersion" class="form-control" value="v18.0" />
+                            <span asp-validation-for="WhatsAppApiVersion" class="text-danger"></span>
+                            <small class="form-text text-muted">إصدار API (افتراضي: v18.0)</small>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label asp-for="WhatsAppBusinessAccountId"></label>
+                            <input asp-for="WhatsAppBusinessAccountId" class="form-control" />
+                            <span asp-validation-for="WhatsAppBusinessAccountId" class="text-danger"></span>
+                            <small class="form-text text-muted">Business Account ID من فيسبوك ديفيلوبرز</small>
+                        </div>
+                        <div class="form-group col-md-12 form-check mt-3">
+                            <input asp-for="IsEmailMessageEnabled" class="form-check-input" type="checkbox" />
+                            <label asp-for="IsEmailMessageEnabled" class="form-check-label"></label>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label asp-for="SenderEmailAddress"></label>
+                            <input asp-for="SenderEmailAddress" class="form-control" />
+                            <span asp-validation-for="SenderEmailAddress" class="text-danger"></span>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label asp-for="SenderEmailPassword"></label>
+                            <input asp-for="SenderEmailPassword"  class="form-control" />
+                            <span asp-validation-for="SenderEmailPassword" class="text-danger"></span>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label asp-for="SenderEmailSmtpServer"></label>
+                            <input asp-for="SenderEmailSmtpServer" type="text" class="form-control" />
+                            <span asp-validation-for="SenderEmailSmtpServer" class="text-danger"></span>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label asp-for="SmtpPortNumber"></label>
+                            <input asp-for="SmtpPortNumber" type="text" class="form-control" />
+                            <span asp-validation-for="SmtpPortNumber" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ⏱ Session Settings -->
+                <div class="tab-pane fade" id="session" role="tabpanel">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label asp-for="AllowedMinutesBeforeSessionStart"></label>
+                            <input asp-for="AllowedMinutesBeforeSessionStart" class="form-control" type="number" />
+                            <span asp-validation-for="AllowedMinutesBeforeSessionStart" class="text-danger"></span>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label asp-for="AllowedMinutesBeforeCancellation"></label>
+                            <input asp-for="AllowedMinutesBeforeCancellation" class="form-control" type="number" />
+                            <span asp-validation-for="AllowedMinutesBeforeCancellation" class="text-danger"></span>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label asp-for="AllowedMinutesBeforeReminder"></label>
+                            <input asp-for="AllowedMinutesBeforeReminder" class="form-control" type="number" />
+                            <span asp-validation-for="AllowedMinutesBeforeReminder" class="text-danger"></span>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label asp-for="AllowedMinutesBeforeAutomaticSessionCancellation"></label>
+                            <input asp-for="AllowedMinutesBeforeAutomaticSessionCancellation" class="form-control" type="number" />
+                            <span asp-validation-for="AllowedMinutesBeforeAutomaticSessionCancellation" class="text-danger"></span>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label asp-for="AllowedMinutesBeforeEndSessionNotEnded"></label>
+                            <input asp-for="AllowedMinutesBeforeEndSessionNotEnded" class="form-control" type="number" />
+                            <span asp-validation-for="AllowedMinutesBeforeEndSessionNotEnded" class="text-danger"></span>
+                        </div>
+                        <div class="form-group col-md-6 form-check mt-3">
+                            <input asp-for="AllowTeacherToSendSessionReminder" class="form-check-input" type="checkbox" />
+                            <label asp-for="AllowTeacherToSendSessionReminder" class="form-check-label"></label>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label asp-for="GenerateSessionsForNextWeeksCount"></label>
+                            <input asp-for="GenerateSessionsForNextWeeksCount" class="form-control" type="number" />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label asp-for="StartMonthForTeacherFromDay"></label>
+                            <input asp-for="StartMonthForTeacherFromDay" class="form-control" type="number" />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label asp-for="EndMonthForTeacherToDay"></label>
+                            <input asp-for="EndMonthForTeacherToDay" class="form-control" type="number" />
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label asp-for="SessionPolicyForStudentAr"></label>
+                            <textarea asp-for="SessionPolicyForStudentAr" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label asp-for="SessionPolicyStudentEng"></label>
+                            <textarea asp-for="SessionPolicyStudentEng" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label asp-for="SessionPolicyArForTeacher"></label>
+                            <textarea asp-for="SessionPolicyArForTeacher" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label asp-for="SessionPolicyEngForTeacher"></label>
+                            <textarea asp-for="SessionPolicyEngForTeacher" class="form-control" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🏦 Bank Accounts -->
+                <div class="tab-pane fade" id="bank" role="tabpanel">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label asp-for="BankAccount1"></label>
+                            <input asp-for="BankAccount1" class="form-control" />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label asp-for="BankAccount2"></label>
+                            <input asp-for="BankAccount2" class="form-control" />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label asp-for="BankAccount3"></label>
+                            <input asp-for="BankAccount3" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ⚙ Miscellaneous -->
+                <div class="tab-pane fade" id="misc" role="tabpanel">
+                    <div class="row">
+                        <div class="form-group col-md-3 form-check mt-3">
+                            <input asp-for="EnableCloudervice" class="form-check-input" type="checkbox" />
+                            <label asp-for="EnableCloudervice" class="form-check-label"></label>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card-footer text-right">
+            <button type="submit" class="btn btn-success btn-sm">@myLocalizer.GetLocalizedString("Save")</button>
+            <a asp-action="Index" asp-controller="Dashboard" class="btn btn-secondary btn-sm">@myLocalizer.GetLocalizedString("Cancel")</a>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

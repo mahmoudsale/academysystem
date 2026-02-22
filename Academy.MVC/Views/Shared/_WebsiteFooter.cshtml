@@ -1,0 +1,114 @@
+﻿@{
+    bool isArabic = System.Threading.Thread.CurrentThread.CurrentUICulture.Name.StartsWith("ar");
+}
+
+<footer class="bg-dark text-white py-5" dir="@(isArabic ? "rtl" : "ltr")">
+    <div class="container">
+        <div class="row text-@(isArabic ? "right" : "left")">
+
+            <!-- Contact Info -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h5 class="mb-3">@myLocalizer.GetLocalizedString("Contact Us")</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-envelope"></i>
+                        <a href="@Academy.Model.GlobalSiteSettings.Settings.AcademyEmail" class="text-white text-decoration-none ms-2">
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="@Academy.Model.GlobalSiteSettings.Settings.AcademyPhoneNumber" class="text-white text-decoration-none ms-2"> 
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:@Academy.Model.GlobalSiteSettings.Settings.AcademyPhoneNumber" class="text-white text-decoration-none ms-2">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-lg-3 col-md-6 mb-4 text-center">
+                <h5 class="mb-4">@myLocalizer.GetLocalizedString("Quick Links")</h5>
+                <ul class="list-unstyled">
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-center"
+                            href="@Url.Action("Home", "Website")">@myLocalizer.GetLocalizedString("Home")</a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-center"
+                            href="@Url.Action("Teachers", "Website")">@myLocalizer.GetLocalizedString("Teachers")</a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-center"
+                            href="@Url.Action("Courses", "Website")">@myLocalizer.GetLocalizedString("Courses")</a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-center"
+                            href="@Url.Action("Posts", "Website")">@myLocalizer.GetLocalizedString("Blog")</a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-center"
+                            href="@Url.Action("Fees", "Website")">@myLocalizer.GetLocalizedString("Fees")</a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-center"
+                            href="@Url.Action("ContactUs", "Website")">@myLocalizer.GetLocalizedString("Contact Us")</a>
+                    </li>
+
+                </ul>
+            </div>
+
+            <!-- Social Media Icons -->
+            <div class="col-lg-3 col-md-6 mb-4 text-@(isArabic ? "left" : "right")">
+                <h5 class="mb-3">@myLocalizer.GetLocalizedString("Follow Us")</h5>
+
+                <div
+                    class="d-flex flex-wrap gap-3 social-media-buttons @(isArabic ? "justify-content-start" : "justify-content-end")">
+                    <a href="#" class="btn btn-outline-light rounded-circle mr-2 mb-2" style="width:45px; height:45px;">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="btn btn-outline-light rounded-circle mr-2 mb-2" style="width:45px; height:45px;">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="btn btn-outline-light rounded-circle mr-2 mb-2" style="width:45px; height:45px;">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="@Academy.Model.GlobalSiteSettings.Settings.AcademyPhoneNumber" target="_blank"
+                        class="btn btn-outline-light rounded-circle mr-2 mb-2" style="width:45px; height:45px;">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="mailto:@Academy.Model.GlobalSiteSettings.Settings.AcademyEmail" class="btn btn-outline-light rounded-circle mr-2 mb-2"
+                        style="width:45px; height:45px;">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Login -->
+            <div class="col-lg-3 col-md-6 mb-4 text-@(isArabic ? "left" : "right")">
+                <a href="/Account/Login" class="btn btn-outline-light btn-lg px-4 py-2">
+                    @myLocalizer.GetLocalizedString("Login")
+                </a>
+            </div>
+
+        </div>
+
+        <hr class="my-4 border-warning">
+
+        <div class="text-center">
+            <p class="mb-0">
+                © @DateTime.Now.Year @Academy.Model.GlobalSiteSettings.Settings.AcademyName.
+                @myLocalizer.GetLocalizedString("All rights reserved.")
+            </p>
+
+        </div>
+    </div>
+</footer>
+
+<!-- Scroll to Top Button -->
+<a href="#" class="btn btn-primary rounded-circle position-fixed scroll-to-top"
+    style="bottom: 20px; @(isArabic ? "left" : "right"): 20px; display:none;">
+    <i class="fas fa-arrow-up"></i>
+</a>

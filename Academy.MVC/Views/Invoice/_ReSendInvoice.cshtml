@@ -1,0 +1,73 @@
+﻿@model Academy.Model.Dto.StudentInvoice.StudentInvoiceResponseDto
+
+<div class="invoice-container p-4" style="font-family: Arial, sans-serif; font-size: 14px; color: #333;">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="mb-0">Student Invoice</h4>
+        <span><strong>Invoice Period:</strong> @Model.MonthId / @Model.YearId</span>
+    </div>
+
+    <!-- Student Info -->
+    <div class="mb-3">
+        <strong>Student Name:</strong> @Model.StudentName
+    </div>
+
+    <!-- Summary Table -->
+    <table class="table table-bordered" style="width:100%; border-collapse: collapse;">
+        <thead class="thead-light">
+            <tr>
+                <th class="text-center">@myLocalizer.GetLocalizedString("Description")</th>
+                <th class="text-center">@myLocalizer.GetLocalizedString("Previous")</th>
+                <th class="text-center">@myLocalizer.GetLocalizedString("Current")</th>
+                <th class="text-center">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Total Sessions</td>
+                <td class="text-center">@((Model.PrevCreditHours ?? 0))</td>
+                <td class="text-center">@((Model.TotalSessions ?? 0))</td>
+                <td class="text-center">@((Model.PrevCreditHours ?? 0) + (Model.TotalSessions ?? 0))</td>
+            </tr>
+            <tr>
+                <td>Total Hours</td>
+                <td class="text-center">@((Model.PrevCreditHours ?? 0).ToString("0.##"))</td>
+                <td class="text-center">@((Model.TotalHours ?? 0).ToString("0.##"))</td>
+                <td class="text-center">@(((Model.PrevCreditHours ?? 0) + (Model.TotalHours ?? 0)).ToString("0.##"))</td>
+            </tr>
+            <tr>
+                <td>Total Amount</td>
+                <td class="text-center">@((Model.PrevCreditAmount ?? 0).ToString("0.00"))</td>
+                <td class="text-center">@((Model.TotalAmount ?? 0).ToString("0.00"))</td>
+                <td class="text-center">@(((Model.PrevCreditAmount ?? 0) + (Model.TotalAmount ?? 0)).ToString("0.00"))</td>
+            </tr>
+            <tr>
+                <td>Credit Hours / Amount</td>
+                <td class="text-center">@((Model.PrevCreditHours ?? 0).ToString("0.##")) | @((Model.PrevCreditAmount ?? 0).ToString("0.00"))</td>
+                <td class="text-center">@((Model.CreditHours ?? 0).ToString("0.##")) | @((Model.CreditAmount ?? 0).ToString("0.00"))</td>
+                <td class="text-center">@(((Model.PrevCreditHours ?? 0) + (Model.CreditHours ?? 0)).ToString("0.##")) | @(((Model.PrevCreditAmount ?? 0) + (Model.CreditAmount ?? 0)).ToString("0.00"))</td>
+            </tr>
+            <tr>
+                <td>Debit Hours / Amount</td>
+                <td class="text-center">@((Model.PrevDebitHours ?? 0).ToString("0.##")) | @((Model.PrevDebitAmount ?? 0).ToString("0.00"))</td>
+                <td class="text-center">@((Model.DebitHours ?? 0).ToString("0.##")) | @((Model.DebitAmount ?? 0).ToString("0.00"))</td>
+                <td class="text-center">@(((Model.PrevDebitHours ?? 0) + (Model.DebitHours ?? 0)).ToString("0.##")) | @(((Model.PrevDebitAmount ?? 0) + (Model.DebitAmount ?? 0)).ToString("0.00"))</td>
+            </tr>
+            <tr>
+                <td><strong>Net Amount</strong></td>
+                <td colspan="3" class="text-center"><strong>@((Model.NetAmount ?? 0).ToString("0.00"))</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Invoice Status</strong></td>
+                <td colspan="3" class="text-center">@Model.InvoiceStatusAr</td>
+            </tr>
+            @if (!string.IsNullOrEmpty(Model.Notes))
+            {
+                <tr>
+                    <td><strong>Notes</strong></td>
+                    <td colspan="3">@Model.Notes</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,242 @@
+﻿@model Academy.Model.Dto.Dashboard.DashboardSummary
+
+<div class="dashboard-summary-container">
+    <div class="row">
+        <!-- Enhanced Dashboard Summary Card -->
+        <div class="col-12 col-md-8">
+            <div class="dashboard-card shadow-lg border-0 rounded-4 overflow-hidden h-100">
+                <!-- Header with gradient background -->
+                <div class="text-dark d-flex align-items-center">
+                    <div class="header-icon me-3">
+                        <i class="fas fa-chart-line fa-2x"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-0 fw-bold">@myLocalizer.GetLocalizedString("DashboardSessionSummary")</h5>
+                    </div>
+                </div>
+
+                <div class="dashboard-body p-4">
+                    <div class="row g-3">
+
+                        <!-- Total Classes -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-6">
+                            <div class="metric-card total-classes animate-fade-in">
+                                <div class="metric-icon">
+                                    <i class="fas fa-book-open text-primary"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3 class="metric-value">@Model.TotalSessions</h3>
+                                    <p class="metric-label">@myLocalizer.GetLocalizedString("Total Classes")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Attended -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-6">
+                            <div class="metric-card attended animate-fade-in" style="animation-delay: 0.1s;">
+                                <div class="metric-icon">
+                                    <i class="fas fa-check-circle text-success"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3 class="metric-value">@Model.Attended</h3>
+                                    <p class="metric-label">@myLocalizer.GetLocalizedString("Attended")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pending -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-6">
+                            <div class="metric-card pending animate-fade-in" style="animation-delay: 0.2s;">
+                                <div class="metric-icon">
+                                    <i class="fas fa-clock text-warning"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3 class="metric-value">@Model.Pending</h3>
+                                    <p class="metric-label">@myLocalizer.GetLocalizedString("Pending")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Student Absent -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-6">
+                            <div class="metric-card student-absent animate-fade-in" style="animation-delay: 0.3s;">
+                                <div class="metric-icon">
+                                    <i class="fas fa-user-times text-danger"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3 class="metric-value">@Model.StudentAbsent</h3>
+                                    <p class="metric-label">@myLocalizer.GetLocalizedString("Student Absent")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Teacher Absent -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-6">
+                            <div class="metric-card teacher-absent animate-fade-in" style="animation-delay: 0.4s;">
+                                <div class="metric-icon">
+                                    <i class="fas fa-user-slash text-danger"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3 class="metric-value">@Model.TeacherAbsent</h3>
+                                    <p class="metric-label">@myLocalizer.GetLocalizedString("Teacher Absent")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Student Apologized -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-6">
+                            <div class="metric-card student-apologized animate-fade-in" style="animation-delay: 0.5s;">
+                                <div class="metric-icon">
+                                    <i class="fas fa-hand-paper text-info"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3 class="metric-value">@Model.StudentApplogized </h3>
+                                    <p class="metric-label">@myLocalizer.GetLocalizedString("Student Apologized")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Teacher Apologized -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-6">
+                            <div class="metric-card teacher-apologized animate-fade-in" style="animation-delay: 0.6s;">
+                                <div class="metric-icon">
+                                    <i class="fas fa-user-check text-info"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3 class="metric-value">@Model.TeacherApologized</h3>
+                                    <p class="metric-label">@myLocalizer.GetLocalizedString("Teacher Apologized")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Admin Cancelled -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-6">
+                            <div class="metric-card admin-cancelled animate-fade-in" style="animation-delay: 0.7s;">
+                                <div class="metric-icon">
+                                    <i class="fas fa-ban text-danger"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3 class="metric-value">@Model.AdminCancelled</h3>
+                                    <p class="metric-label">@myLocalizer.GetLocalizedString("Admin Cancelled")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rescheduled -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-6">
+                            <div class="metric-card rescheduled animate-fade-in" style="animation-delay: 0.8s;">
+                                <div class="metric-icon">
+                                    <i class="fas fa-calendar-check text-primary"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3 class="metric-value">@Model.Rescheduled</h3>
+                                    <p class="metric-label">@myLocalizer.GetLocalizedString("Rescheduled")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Alternate -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-6">
+                            <div class="metric-card alternate animate-fade-in" style="animation-delay: 0.9s;">
+                                <div class="metric-icon">
+                                    <i class="fas fa-exchange-alt text-secondary"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3 class="metric-value">@Model.Alternate</h3>
+                                    <p class="metric-label">@myLocalizer.GetLocalizedString("Alternate")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Unpaid -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-6">
+                            <div class="metric-card unpaid animate-fade-in" style="animation-delay: 1.0s;">
+                                <div class="metric-icon">
+                                    <i class="fas fa-exclamation-triangle text-danger"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3 class="metric-value">@Model.Unpaid</h3>
+                                    <p class="metric-label">@myLocalizer.GetLocalizedString("Unpaid")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Running -->
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-6">
+                            <div class="metric-card running animate-fade-in" style="animation-delay: 1.1s;">
+                                <div class="metric-icon">
+                                    <i class="fas fa-play-circle text-success"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3 class="metric-value">@Model.Running</h3>
+                                    <p class="metric-label">@myLocalizer.GetLocalizedString("Running")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Invoice Summary -->
+        <div class="col-12 col-md-4">
+            <div class="dashboard-card shadow-lg border-0 rounded-4 overflow-hidden h-100">
+                <div class="text-dark d-flex align-items-center">
+                    <div class="header-icon me-3">
+                        <i class="fas fa-file-invoice-dollar fa-2x"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-0 fw-bold">@myLocalizer.GetLocalizedString("StudentInvoiceSummary")</h5>
+                    </div>
+                </div>
+
+                <div class="dashboard-body p-4">
+                    <div class="row g-3">
+
+                        <!-- Not Sent Invoice -->
+                        <div class="col-6 col-sm-6 col-md-12">
+                            <div class="metric-card total-classes animate-fade-in">
+                                <div class="metric-icon">
+                                    <i class="fas fa-file-invoice-dollar text-warning"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3 class="metric-value">@Model.NotSentInvoice</h3>
+                                    <p class="metric-label">@myLocalizer.GetLocalizedString("NotSentInvoice")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sent Invoice -->
+                        <div class="col-6 col-sm-6 col-md-12">
+                            <div class="metric-card attended animate-fade-in" style="animation-delay: 0.1s;">
+                                <div class="metric-icon">
+                                    <i class="fas fa-paper-plane text-info"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3 class="metric-value">@Model.SentInvoice</h3>
+                                    <p class="metric-label">@myLocalizer.GetLocalizedString("SentInvoice")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Paid Invoices -->
+                        <div class="col-6 col-sm-6 col-md-12">
+                            <div class="metric-card pending animate-fade-in" style="animation-delay: 0.2s;">
+                                <div class="metric-icon">
+                                    <i class="fas fa-money-bill-wave text-success"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3 class="metric-value">@Model.PaidInvoice</h3>
+                                    <p class="metric-label">@myLocalizer.GetLocalizedString("PaidInvoices")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

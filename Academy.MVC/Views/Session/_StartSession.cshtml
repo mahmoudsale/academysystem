@@ -1,0 +1,18 @@
+﻿@model Academy.Model.Dto.Session.StartSessionDto
+
+<div class="p-1">
+    <form id="startSessionForm" method="post" asp-action="StartSession" asp-controller="Session">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-group">
+            <label asp-for="StartNote" class="fw-bold"></label>
+            <textarea asp-for="StartNote"
+                      class="form-control"
+                      id="StartNote"
+                      rows="2" ></textarea>
+            <span asp-validation-for="StartNote" class="text-danger"></span>
+        </div>
+         
+    </form>
+</div>
+ 
